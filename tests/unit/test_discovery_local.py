@@ -26,7 +26,7 @@ def _link_folder(target: Path, link: Path) -> None:
     `DirEntry.is_symlink()` is false for a junction, so these tests cover `_is_link`'s reparse-point check on Windows.
     """
     if sys.platform == 'win32':
-        import _winapi  # pylint: disable=import-outside-toplevel
+        import _winapi  # pylint: disable=import-outside-toplevel,import-error  # Windows-only module
         _winapi.CreateJunction(str(target), str(link))
     else:
         os.symlink(target, link, target_is_directory=True)
