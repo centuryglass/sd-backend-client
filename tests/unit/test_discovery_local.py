@@ -1,6 +1,7 @@
 """Tests local backend detection over fixture install layouts built in a temporary folder, with no network access."""
 import json
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,6 +17,19 @@ from sd_backend_client.discovery.detected_backend import DEFAULT_COMFYUI_URL, DE
 POSIX = 'linux'
 WINDOWS = 'win32'
 CUDA_TORCH = '2.3.1+cu121'
+
+
+def _link_folder(target: Path, link: Path) -> None:
+    """Link `link` to the `target` folder: a directory junction on Windows, a symlink elsewhere.
+
+    Junctions need no privilege, and Stability Matrix links model folders with them. On Python 3.12+
+    `DirEntry.is_symlink()` is false for a junction, so these tests cover `_is_link`'s reparse-point check on Windows.
+    """
+    if sys.platform == 'win32':
+        import _winapi  # pylint: disable=import-outside-toplevel
+        _winapi.CreateJunction(str(target), str(link))
+    else:
+        os.symlink(target, link, target_is_directory=True)
 
 
 def _write(path: Path, text: str = '') -> Path:
@@ -408,13 +422,13 @@ class BackendDetectorTest(unittest.TestCase):
         _write(comfyui / 'models' / 'checkpoints' / 'a' / 'b' / 'c' / 'model.safetensors')
         self.assertEqual(self._codes(self._only_install(self._detect())), {FindingCode.NO_MODELS})
 
-    def test_models_through_symlinked_folder(self) -> None:
+    def test_models_through_linked_folder(self) -> None:
         """A models folder that is itself a link is followed."""
         comfyui = _make_comfyui(self.root / 'ComfyUI', models=False)
         _make_environment(comfyui / 'venv', 'posix')
         _write(self.root / 'shared' / 'model.gguf')
         (comfyui / 'models').mkdir()
-        os.symlink(self.root / 'shared', comfyui / 'models' / 'unet', target_is_directory=True)
+        _link_folder(self.root / 'shared', comfyui / 'models' / 'unet')
         self.assertEqual(self._codes(self._only_install(self._detect(roots=[comfyui]))), set())
 
     def test_models_through_linked_subfolder(self) -> None:
@@ -423,9 +437,8 @@ class BackendDetectorTest(unittest.TestCase):
         _make_environment(webui / 'venv', 'posix')
         _write(self.root / 'shared' / 'StableDiffusion' / 'SDXL' / 'model.safetensors')
         (webui / 'models' / 'Stable-diffusion').mkdir(parents=True)
-        os.symlink(self.root / 'shared' / 'StableDiffusion', webui / 'models' / 'Stable-diffusion' / 'sd',
-                   target_is_directory=True)
-        os.symlink(webui / 'models', webui / 'models' / 'Stable-diffusion' / 'loop', target_is_directory=True)
+        _link_folder(self.root / 'shared' / 'StableDiffusion', webui / 'models' / 'Stable-diffusion' / 'sd')
+        _link_folder(webui / 'models', webui / 'models' / 'Stable-diffusion' / 'loop')
         self.assertEqual(self._codes(self._only_install(self._detect(roots=[webui]))), set())
 
     def test_models_through_extra_model_paths(self) -> None:
@@ -464,13 +477,13 @@ class BackendDetectorTest(unittest.TestCase):
         install = self._only_install(self._detect())
         self.assertEqual(install.path, self.root / 'a' / 'b' / 'ComfyUI')
 
-    def test_symlink_loop_not_followed(self) -> None:
+    def test_link_loop_not_followed(self) -> None:
         """Linked folders aren't descended into, so a loop ends and an install reached only through a link isn't
         found."""
         (self.root / 'a').mkdir()
-        os.symlink(self.root, self.root / 'a' / 'loop', target_is_directory=True)
+        _link_folder(self.root, self.root / 'a' / 'loop')
         _make_comfyui(self.root / 'outside' / 'ComfyUI')
-        os.symlink(self.root / 'outside', self.root / 'a' / 'link', target_is_directory=True)
+        _link_folder(self.root / 'outside', self.root / 'a' / 'link')
         self.assertEqual(self._detect(roots=[self.root / 'a']).installs, [])
 
     def test_skipped_folders(self) -> None:
@@ -539,9 +552,10 @@ class BackendDetectorTest(unittest.TestCase):
     def test_comfyui_server_unlinked(self) -> None:
         """A ComfyUI server running from somewhere else stays in `servers`."""
         _make_comfyui(self.root / 'ComfyUI')
-        result = self._detect(connect=_servers({DEFAULT_COMFYUI_URL: _comfyui_backend(['/other/main.py'])}))
+        elsewhere = self.root / 'other'
+        result = self._detect(connect=_servers({DEFAULT_COMFYUI_URL: _comfyui_backend([str(elsewhere / 'main.py')])}))
         self.assertIsNone(self._only_install(result).server)
-        self.assertEqual([server.install_path for server in result.servers], [Path('/other')])
+        self.assertEqual([server.install_path for server in result.servers], [elsewhere])
 
     def test_webui_server_linked_by_port(self) -> None:
         """A WebUI server links to the one install whose `--port` matches, or that uses the default port."""
