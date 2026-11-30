@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union Type A/B</title>
+<style>
+  :root { --bg: #16181c; --panel: #20242a; --text: #e6e6e6; --muted: #9aa0a8; --good: #6cc070; --bad: #e07a6a;
+          --line: #333a42; --accent: #7aa7e0; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line);
+           padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  header label { color: var(--muted); }
+  select, input { background: var(--bg); color: var(--text); border: 1px solid var(--line); padding: 3px 6px; }
+  main { padding: 12px 16px 60px; }
+  h2 { margin: 28px 0 6px; font-size: 18px; }
+  h3 { margin: 14px 0 4px; font-size: 14px; color: var(--accent); }
+  .settings { color: var(--muted); font-size: 12px; white-space: pre-wrap; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; }
+  figure { margin: 0; background: var(--panel); padding: 4px; border-radius: 4px; }
+  figure img { display: block; width: var(--size, 256px); height: auto; cursor: zoom-in; }
+  figcaption { font-size: 12px; color: var(--muted); max-width: var(--size, 256px); }
+  figcaption b { color: var(--text); }
+  .better { color: var(--good); } .worse { color: var(--bad); }
+  .err { color: var(--bad); font-size: 12px; max-width: 420px; white-space: pre-wrap; }
+  .blink img { outline: 2px solid var(--accent); }
+  #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; z-index: 10;
+              align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
+  #lightbox img { max-width: 96vw; max-height: 88vh; }
+  #lightbox .cap { color: var(--muted); }
+  table { border-collapse: collapse; font-size: 12px; }
+  td, th { border: 1px solid var(--line); padding: 3px 8px; text-align: right; }
+  th { color: var(--muted); font-weight: normal; }
+  td:first-child, th:first-child { text-align: left; }
+  .note { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <label>Run <select id="run"></select></label>
+  <label>Seed <select id="seed"></select></label>
+  <label>Size <input id="size" type="range" min="160" max="640" step="32" value="256"></label>
+  <label><input id="showDetected" type="checkbox"> detected maps</label>
+  <label><input id="showDiff" type="checkbox" checked> diff</label>
+  <span class="note">Click an image to enlarge; in the lightbox, left/right steps through the row and space flips
+    typed/untyped.</span>
+</header>
+<main id="main"></main>
+<div id="lightbox"><img alt=""><div class="cap"></div></div>
+<script src="output/runs.js"></script>
+<script>
+const runs = (window.UNION_RUNS || []).slice().reverse();
+const $ = id => document.getElementById(id);
+const main = $('main');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const src = p => 'output/' + p;
+
+function load(key, fallback) { try { return localStorage.getItem('unionab.' + key) ?? fallback; } catch { return fallback; } }
+function save(key, value) { try { localStorage.setItem('unionab.' + key, value); } catch { /* no storage */ } }
+
+if (!runs.length) {
+  main.innerHTML = '<p>No runs yet. Run <code>python experiments/union_type/run.py</code> from the repo root.</p>';
+}
+for (const run of runs) $('run').add(new Option(`${run.name}${run.finished ? '' : ' (in progress)'}`, run.name));
+$('run').value = load('run', runs[0]?.name);
+if (!$('run').value && runs.length) $('run').value = runs[0].name;
+$('size').value = load('size', 256);
+$('showDetected').checked = load('detected', 'false') === 'true';
+$('showDiff').checked = load('diff', 'true') === 'true';
+
+function figure(path, caption, group) {
+  if (!path) return '';
+  return `<figure data-group="${esc(group || '')}"><img loading="lazy" src="${esc(src(path))}" alt=""
+    data-cap="${esc(caption.replace(/<[^>]+>/g, ''))}"><figcaption>${caption}</figcaption></figure>`;
+}
+
+function fidelityLabel(value, reference) {
+  if (value == null) return '';
+  let cls = '';
+  if (reference != null) cls = value < reference - 0.5 ? 'better' : value > reference + 0.5 ? 'worse' : '';
+  return ` · fid <span class="${cls}">${value}</span>`;
+}
+
+function render() {
+  const run = runs.find(r => r.name === $('run').value);
+  if (!run) return;
+  save('run', run.name);
+  document.documentElement.style.setProperty('--size', $('size').value + 'px');
+  save('size', $('size').value);
+  save('detected', $('showDetected').checked);
+  save('diff', $('showDiff').checked);
+  const seeds = run.settings.seeds.map(String);
+  const seedSelect = $('seed');
+  const previousSeed = seedSelect.value;
+  seedSelect.innerHTML = '';
+  seedSelect.add(new Option('all', 'all'));
+  for (const s of seeds) seedSelect.add(new Option(s, s));
+  seedSelect.value = [...seedSelect.options].some(o => o.value === previousSeed) ? previousSeed : 'all';
+  const shownSeeds = seedSelect.value === 'all' ? seeds : [seedSelect.value];
+  const s = run.settings;
+
+  let html = `<div class="settings">prompt: ${esc(s.prompt)}
+source: ${esc(s.source.prompt)}  (seed ${s.source.seed})
+${esc(s.source.checkpoint)} · ${s.source.size}px · ${s.source.steps} steps · cfg ${s.source.cfg} · ` +
+    `${esc(s.source.sampler)}/${esc(s.source.scheduler)} · strength ${s.strength} · ${s.start}-${s.end}
+fid = mean |preprocess(output) - control map| (0-255, lower follows the control more closely; ` +
+    `green/red vs untyped). Δ = mean |typed - untyped|.</div>`;
+  html += `<h2>Source</h2><div class="row">${figure(run.source, 'source')}${figure(run.mask, 'repaint mask')}`;
+  for (const seed of shownSeeds) {
+    const b = run.baselines[seed] || {};
+    html += figure(b.txt2img, `no ControlNet · seed ${seed}`) + figure(b.inpaint, `inpaint, no ControlNet · seed ${seed}`);
+  }
+  html += '</div>';
+
+  html += summaryTable(run, shownSeeds);
+
+  for (const t of run.types) {
+    html += `<h2>${t.id} · ${esc(t.name)} <span class="note">(${esc(t.comfy_type)}, ${esc(t.preprocessor)})</span></h2>`;
+    for (const seed of shownSeeds) {
+      html += `<div class="row">${figure(t.map, 'control map')}`;
+      for (const [model, entry] of Object.entries(t.models)) {
+        const e = entry.seeds[seed];
+        if (!e) continue;
+        const group = `${t.id}-${model}-${seed}`;
+        for (const variant of ['untyped', 'typed']) {
+          const v = e[variant] || {};
+          if (v.error) { html += `<div class="err"><b>${model} ${variant}</b>: ${esc(v.error)}</div>`; continue; }
+          const ref = variant === 'typed' ? e.untyped?.fidelity : null;
+          html += figure(v.image, `<b>${model} ${variant}</b> · seed ${seed}${fidelityLabel(v.fidelity, ref)}`, group);
+          if ($('showDetected').checked) html += figure(v.detected, `${model} ${variant} detected`);
+        }
+        if ($('showDiff').checked && e.diff) html += figure(e.diff, `${model} |typed-untyped| ×4 · Δ ${e.typed_vs_untyped}`);
+      }
+      html += '</div>';
+    }
+  }
+
+  if (run.probes.length) {
+    html += '<h2>Probes</h2>';
+    for (const p of run.probes) {
+      html += `<h3>${esc(p.name)}</h3><div class="note">${esc(p.description)} · ${esc(p.model)} on ` +
+        `${esc(p.checkpoint)} · type sent: ${esc(p.type_sent)}` +
+        `${p.typed_vs_untyped != null ? ' · Δ ' + p.typed_vs_untyped : ''}</div><div class="row">`;
+      for (const variant of ['untyped', 'typed']) {
+        const r = p.results[variant];
+        if (!r) continue;
+        if (r.image) html += figure(r.image, `<b>${variant}</b>`, 'probe-' + p.name);
+        else html += `<div class="err"><b>${variant}</b>: ${esc(r.error_type)}\n${esc(r.error)}` +
+          `${r.cause ? '\ncause: ' + esc(r.cause) : ''}</div>`;
+      }
+      html += '</div>';
+    }
+  }
+  main.innerHTML = html;
+}
+
+function summaryTable(run, seeds) {
+  let rows = '';
+  for (const t of run.types) {
+    for (const [model, entry] of Object.entries(t.models)) {
+      const cells = seeds.map(seed => {
+        const e = entry.seeds[seed];
+        if (!e) return '<td></td><td></td><td></td><td></td>';
+        const u = e.untyped?.fidelity, ty = e.typed?.fidelity;
+        const cls = u != null && ty != null ? (ty < u - 0.5 ? 'better' : ty > u + 0.5 ? 'worse' : '') : '';
+        return `<td>${e.baseline_fidelity ?? ''}</td><td>${u ?? (e.untyped?.error ? 'ERR' : '')}</td>` +
+          `<td class="${cls}">${ty ?? (e.typed?.error ? 'ERR' : '')}</td><td>${e.typed_vs_untyped ?? ''}</td>`;
+      }).join('');
+      rows += `<tr><td>${t.id} ${esc(t.name)}</td><td>${model}</td>${cells}</tr>`;
+    }
+  }
+  const head = seeds.map(s => `<th>s${s} no-CN fid</th><th>untyped</th><th>typed</th><th>Δ</th>`).join('');
+  return `<h2>Summary</h2><table><tr><th>type</th><th>model</th>${head}</tr>${rows}</table>`;
+}
+
+// Lightbox: arrows step through the images on the page; space flips between typed and untyped of the same group.
+const box = $('lightbox');
+let current = null;
+function images() { return [...main.querySelectorAll('figure img')]; }
+function show(img) {
+  current = img;
+  box.querySelector('img').src = img.src;
+  box.querySelector('.cap').textContent = img.dataset.cap;
+  box.style.display = 'flex';
+}
+main.addEventListener('click', e => { if (e.target.tagName === 'IMG') show(e.target); });
+box.addEventListener('click', () => { box.style.display = 'none'; current = null; });
+document.addEventListener('keydown', e => {
+  if (!current) return;
+  const all = images();
+  const i = all.indexOf(current);
+  if (e.key === 'Escape') { box.style.display = 'none'; current = null; }
+  else if (e.key === 'ArrowRight' && i < all.length - 1) show(all[i + 1]);
+  else if (e.key === 'ArrowLeft' && i > 0) show(all[i - 1]);
+  else if (e.key === ' ') {
+    e.preventDefault();
+    const group = current.closest('figure').dataset.group;
+    if (!group) return;
+    const peers = all.filter(img => img.closest('figure').dataset.group === group);
+    if (peers.length > 1) show(peers[(peers.indexOf(current) + 1) % peers.length]);
+  }
+});
+
+for (const id of ['run', 'seed', 'size', 'showDetected', 'showDiff']) $(id).addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
