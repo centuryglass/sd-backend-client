@@ -41,6 +41,8 @@ from sd_backend_client.errors import AuthError, BackendConnectionError, BackendL
     GenerationError, LaunchCancelledError, SDBackendError, ServerError, UnexpectedResponseError, \
     WorkflowValidationError
 from sd_backend_client.launch.managed_comfyui import ManagedComfyUI, ManagedState
+from sd_backend_client.launch.model_folders import ModelFolderLayout, ModelSource, has_checkpoints, model_sources, \
+    write_extra_model_paths
 
 __version__ = importlib.metadata.version('sd-backend-client')
 
@@ -89,6 +91,11 @@ __all__ = [
     # Running a local install
     'ManagedComfyUI',
     'ManagedState',
+    'ModelSource',
+    'ModelFolderLayout',
+    'model_sources',
+    'write_extra_model_paths',
+    'has_checkpoints',
     # Generation handles
     'GenerationHandle',
     'GenerationStatus',
