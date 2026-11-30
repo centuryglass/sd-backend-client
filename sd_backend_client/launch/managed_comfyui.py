@@ -33,6 +33,8 @@ OUTPUT_TAIL_LINES = 50
 # ComfyUI arguments that `ManagedComfyUI` sets itself. `--listen`'s value is optional.
 _PORT_ARG = '--port'
 _LISTEN_ARG = '--listen'
+# ComfyUI accepts this one more than once, and loads each file it names in addition to the install's own.
+EXTRA_MODEL_PATHS_ARG = '--extra-model-paths-config'
 
 # Terminal escape sequences, such as the color codes ComfyUI's log uses: CSI, OSC, and other two-character escapes.
 _TERMINAL_ESCAPE_PATTERN = re.compile(r'\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[@-Z\\-_]')
@@ -144,7 +146,8 @@ class ManagedComfyUI:
 
     def __init__(self, launch_command: Sequence[str | os.PathLike[str]], cwd: str | os.PathLike[str], port: int,
                  host: str = DEFAULT_HOST, env: Optional[Mapping[str, str]] = None,
-                 on_log: Optional[LogCallback] = None, on_state: Optional[StateCallback] = None, *,
+                 on_log: Optional[LogCallback] = None, on_state: Optional[StateCallback] = None,
+                 extra_model_paths_configs: Sequence[str | os.PathLike[str]] = (), *,
                  process_factory: ProcessFactory = _popen, health_check: HealthCheck = comfyui_argv,
                  clock: Callable[[], float] = time.monotonic,
                  sleep: Optional[Callable[[float], None]] = None) -> None:
@@ -169,6 +172,9 @@ class ManagedComfyUI:
             Called with each line of output, without the line break or terminal escape sequences.
         on_state: Callable[[ManagedState], None], optional
             Called with each new state.
+        extra_model_paths_configs: Sequence[str | os.PathLike[str]], optional
+            Extra model paths files, such as one `write_extra_model_paths` wrote, each passed to ComfyUI with
+            `--extra-model-paths-config`. ComfyUI also keeps reading the install's own `extra_model_paths.yaml`.
         process_factory, health_check, clock, sleep
             Replace the process launcher, the readiness check, `time.monotonic` and the wait between readiness polls.
             Tests use these to run without a server. The default wait ends early when the process exits.
@@ -183,7 +189,10 @@ class ManagedComfyUI:
         if not 0 < port < 65536:
             raise ValueError(f'port must be between 1 and 65535, got {port}')
         self._program = os.fspath(launch_command[0])
-        self._arguments = server_arguments([os.fspath(arg) for arg in launch_command[1:]], host, port)
+        arguments = [os.fspath(arg) for arg in launch_command[1:]]
+        for config in extra_model_paths_configs:
+            arguments.extend((EXTRA_MODEL_PATHS_ARG, os.fspath(config)))
+        self._arguments = server_arguments(arguments, host, port)
         self._expected_argv_tail = _script_arguments(self._arguments)
         self._cwd = os.fspath(cwd)
         self._env = dict(os.environ if env is None else env)
@@ -208,7 +217,7 @@ class ManagedComfyUI:
 
     @property
     def command(self) -> list[str]:
-        """The full command `start` runs, with the `--listen` and `--port` arguments set."""
+        """The full command `start` runs, with the `--listen`, `--port` and extra model paths arguments added."""
         return [self._program, *self._arguments]
 
     @property

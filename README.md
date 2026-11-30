@@ -359,6 +359,31 @@ check `detect().servers` or pick a free port first. `wait_until_ready` raises it
 lines, if the process exits before serving. `on_log` and `on_state` run on a reader thread, so a GUI app hands them
 over to its own thread. `stop` only ever ends the process this instance started.
 
+### Using models from other installs
+
+```python
+from pathlib import Path
+
+from sd_backend_client import ManagedComfyUI, detect, has_checkpoints, model_sources, write_extra_model_paths
+
+own_install = Path('ComfyUI')  # The install your app manages.
+config = Path('app-data') / 'extra_model_paths.yaml'  # A file your app owns.
+write_extra_model_paths(config, model_sources(detect(own_install=own_install)))
+comfyui = ManagedComfyUI(['python', str(own_install / 'main.py')], own_install, port=8189,
+                         extra_model_paths_configs=[config])
+comfyui.start()
+comfyui.wait_until_ready(timeout=300)
+if not has_checkpoints(comfyui.connect()):
+    print('No checkpoints found: add one, or choose a folder that has some.')
+```
+
+A ComfyUI started this way also reads the checkpoints, LoRAs, VAEs, ControlNet models and other files that A1111,
+Forge, Stability Matrix and other ComfyUI installs already have, without copying, moving or linking them.
+[`model_sources`](https://centuryglass.github.io/sd-backend-client/reference/launch/#sd_backend_client.model_sources) returns each detected install's models folder, and Stability Matrix's shared `Models/` folder.
+Build a [`ModelSource`](https://centuryglass.github.io/sd-backend-client/reference/launch/#sd_backend_client.ModelSource) yourself for a folder the user picks.
+[`write_extra_model_paths`](https://centuryglass.github.io/sd-backend-client/reference/launch/#sd_backend_client.write_extra_model_paths) writes them to a file of yours, which ComfyUI reads alongside the install's own
+`extra_model_paths.yaml`, so entries a user added there by hand are never touched.
+
 ## Compatibility
 
 Responses from these servers, recorded in October 2026, are replayed by the unit tests
