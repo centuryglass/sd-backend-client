@@ -1,4 +1,4 @@
-"""CI packaging gate: fail when the built sdist or wheel is missing a subpackage or the py.typed marker.
+"""CI packaging gate: fail when the built sdist or wheel is missing a subpackage, py.typed or a reference data file.
 
 setuptools only packages what `[tool.setuptools.packages.find]` and `[tool.setuptools.package-data]` in pyproject.toml
 select, so a new subpackage or data file can be left out of the distribution while every test still passes against
@@ -6,6 +6,8 @@ the checkout. This compares the archives in a dist directory against the checkou
 - Every directory under sd_backend_client/ holding an __init__.py must appear, with its __init__.py, in both the
   wheel and the sdist.
 - sd_backend_client/py.typed must appear in both, so type checkers read the installed package's annotations.
+- Every TOML file under sd_backend_client/reference/data/ must appear in both, since the lookup API reads them at
+  runtime and an empty reference would otherwise ship unnoticed.
 
 Usage: python scripts/check_dist.py [DIST_DIR]   (default: dist)
 """
@@ -23,6 +25,8 @@ def _required_files() -> set[str]:
     required = {f'{PACKAGE}/py.typed'}
     for init_file in (PROJECT_DIR / PACKAGE).rglob('__init__.py'):
         required.add(init_file.relative_to(PROJECT_DIR).as_posix())
+    for data_file in (PROJECT_DIR / PACKAGE / 'reference' / 'data').rglob('*.toml'):
+        required.add(data_file.relative_to(PROJECT_DIR).as_posix())
     return required
 
 

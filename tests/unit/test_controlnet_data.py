@@ -1,7 +1,8 @@
-"""The ControlNet reference data in `data/controlnet/` loads, links up and covers every name the recorded servers use.
+"""The bundled ControlNet reference data loads, links up and covers every name the recorded servers use.
 
-`scripts/controlnet_data.py` holds the schema and the cross-record checks; this file runs them, and checks the data
-against `fixtures/recorded/` so a new recording with an unknown preprocessor or model fails here.
+The schema is `sd_backend_client/reference/controlnet_records.py` and the cross-record checks are in
+`scripts/controlnet_data.py`; this file runs them, and checks the data against `fixtures/recorded/` so a new recording
+with an unknown preprocessor or model fails here. `test_controlnet_reference.py` covers the lookup API.
 """
 import importlib.util
 import json
@@ -11,6 +12,11 @@ from pathlib import Path
 from types import ModuleType
 
 import pytest
+from pydantic import ValidationError
+
+from sd_backend_client.reference import controlnet_records
+from sd_backend_client.reference.controlnet_records import BACKENDS
+from sd_backend_client.reference.controlnet_reference import ControlNetReference, load_records
 
 from .recorded_replay import RECORDED_DIR
 
@@ -57,7 +63,7 @@ controlnet_data = _load_script()
 @pytest.fixture(scope='module', name='data')
 def fixture_data():
     """Every record, loaded once."""
-    return controlnet_data.load_all()
+    return load_records()
 
 
 def _recordings() -> dict[str, dict]:
@@ -114,8 +120,7 @@ def test_link_errors_name_one_sided_links(data):
     """A model dropped from its preprocessor's `models` is reported, naming both records."""
     broken = data.preprocessors['canny'].model_copy(update={'models': []})
     errors = controlnet_data.link_errors(
-        controlnet_data.ControlNetData(data.control_types, {**data.preprocessors, 'canny': broken}, data.models,
-                                       data.sources))
+        ControlNetReference(data.control_types, {**data.preprocessors, 'canny': broken}, data.models, data.sources))
     assert any('models/control_v11p_sd15_canny' in error and '"canny"' in error for error in errors)
 
 
@@ -137,7 +142,7 @@ def test_shared_names_are_disambiguated(data):
 def test_recorded_preprocessors_have_records(data):
     """Every preprocessor name in the recorded fixtures belongs to a record, apart from NOT_PREPROCESSORS."""
     known = {(backend, name) for record in data.preprocessors.values()
-             for backend in controlnet_data.BACKENDS for name in getattr(record.names, backend)}
+             for backend in BACKENDS for name in getattr(record.names, backend)}
     missing = sorted({(backend, name) for backend, name in _recorded_preprocessor_names()
                       if (backend, name) not in known and name not in NOT_PREPROCESSORS})
     assert missing == []
@@ -170,31 +175,31 @@ def test_unidentified_model_files_are_tracked(data):
 
 def test_schema_rejects_unknown_keys():
     """A misspelled field fails validation instead of being dropped."""
-    with pytest.raises(controlnet_data.ValidationError):
-        controlnet_data.Preprocessor.model_validate({'id': 'x', 'label': 'X', 'contrl_types': []})
+    with pytest.raises(ValidationError):
+        controlnet_records.PreprocessorRecord.model_validate({'id': 'x', 'label': 'X', 'contrl_types': []})
 
 
-@pytest.mark.parametrize('label, summary', [('A' * (controlnet_data.LABEL_MAX_CHARS + 1), ''),
+@pytest.mark.parametrize('label, summary', [('A' * (controlnet_records.LABEL_MAX_CHARS + 1), ''),
                                             ('Label.', ''),
-                                            ('Label', 'S' * (controlnet_data.SUMMARY_MAX_CHARS + 1)),
+                                            ('Label', 'S' * (controlnet_records.SUMMARY_MAX_CHARS + 1)),
                                             ('Label', 'two\nlines')])
 def test_schema_enforces_text_tiers(label, summary):
     """Labels and summaries stay within their tier limits."""
-    with pytest.raises(controlnet_data.ValidationError):
-        controlnet_data.ControlType.model_validate({'id': 'x', 'label': label, 'summary': summary})
+    with pytest.raises(ValidationError):
+        controlnet_records.ControlTypeRecord.model_validate({'id': 'x', 'label': label, 'summary': summary})
 
 
 def test_schema_requires_prose_past_stub():
     """A drafted record needs its summary, description and how_it_works."""
-    with pytest.raises(controlnet_data.ValidationError):
-        controlnet_data.ControlType.model_validate({'id': 'x', 'label': 'X', 'summary': 'S.',
+    with pytest.raises(ValidationError):
+        controlnet_records.ControlTypeRecord.model_validate({'id': 'x', 'label': 'X', 'summary': 'S.',
                                                     'research_status': 'drafted'})
 
 
 def test_local_code_sources_use_project_paths():
     """A local_code source names its project and commit, and never a local filesystem path."""
     base = {'title': 'T', 'kind': 'local_code', 'accessed': '2026-11-22', 'project': 'p', 'commit': 'c'}
-    controlnet_data.Source.model_validate({**base, 'path': 'scripts/x.py'})
+    controlnet_records.SourceRecord.model_validate({**base, 'path': 'scripts/x.py'})
     for bad in ({**base, 'path': '/home/user/x.py'}, {**base, 'path': ''}):
-        with pytest.raises(controlnet_data.ValidationError):
-            controlnet_data.Source.model_validate(bad)
+        with pytest.raises(ValidationError):
+            controlnet_records.SourceRecord.model_validate(bad)

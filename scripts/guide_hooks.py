@@ -1,8 +1,9 @@
 """MkDocs hooks for the guide site (`guide/mkdocs.yml`): add the generated ControlNet pages and expand record links.
 
-The pages come from `scripts/guide_pages.py`, which builds them from `data/controlnet/`. They exist only in the build,
-so the TOML stays the only copy of each fact. The build fails when the records fail to load or a cross-record check
-fails, and when any page names an unknown record in a `[[kind:id]]` link.
+The pages come from `scripts/guide_pages.py`, which builds them from the package's ControlNet reference records
+(`sd_backend_client/reference/data/controlnet/`), so the package must be installed (`pip install -e .`). The pages
+exist only in the build, so the TOML stays the only copy of each fact. The build fails when the records fail to load
+or a cross-record check fails, and when any page names an unknown record in a `[[kind:id]]` link.
 
 Nav entries in `guide/mkdocs.yml` that name a generated directory with a trailing slash (`controlnet/models/`) are
 replaced with that directory's index and one entry per record.
@@ -20,13 +21,14 @@ from mkdocs.structure.pages import Page  # pylint: disable=import-error
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # pylint: disable=wrong-import-position,import-error
-from controlnet_data import ControlNetData, DataLoadError  # noqa: E402
 from guide_pages import RecordLinkError, expand_record_links, generate_pages, load_checked, nav_sections  # noqa: E402
 
-_data: list[ControlNetData] = []
+from sd_backend_client.reference.controlnet_reference import ControlNetReference, ReferenceDataError  # noqa: E402
+
+_data: list[ControlNetReference] = []
 
 
-def _loaded() -> ControlNetData:
+def _loaded() -> ControlNetReference:
     """The records `on_config` loaded for this build."""
     return _data[-1]
 
@@ -47,7 +49,7 @@ def on_config(config: MkDocsConfig, **_kwargs: Any) -> MkDocsConfig:
     """Load and check the records, then fill in the nav's generated sections."""
     try:
         data = load_checked()
-    except (DataLoadError, ValueError) as err:
+    except (ReferenceDataError, ValueError) as err:
         raise PluginError(str(err)) from err
     _data.clear()
     _data.append(data)
@@ -61,7 +63,7 @@ def on_files(files: Files, config: MkDocsConfig, **_kwargs: Any) -> Files:
     docs_dir = Path(config.docs_dir)
     for path, markdown in generate_pages(_loaded(), docs_dir).items():
         if files.get_file_from_path(path) is not None:
-            raise PluginError(f'{path} is generated from data/controlnet/; remove it from {docs_dir}')
+            raise PluginError(f'{path} is generated from the ControlNet reference records; remove it from {docs_dir}')
         files.append(File.generated(config, path, content=markdown))
     return files
 

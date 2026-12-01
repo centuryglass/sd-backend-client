@@ -36,6 +36,7 @@ nav:
       - Clients: reference/clients.md
       - Generation parameters: reference/parameters.md
       - ControlNet: reference/controlnet.md
+      - ControlNet reference data: reference/controlnet-reference.md
       - Discovery: reference/discovery.md
       - Local detection: reference/detection.md
       - Running a local install: reference/launch.md

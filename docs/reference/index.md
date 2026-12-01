@@ -15,8 +15,10 @@ only the public names.
 | --- | --- |
 | [Clients](clients.md) | `__version__`, `Backend`, `connect_to_backend`, `A1111Webservice`, `ComfyUiWebservice` |
 | [Generation parameters](parameters.md) | `DiffusionParams`, `DiffusionRequestBody`, `ResizeMode`, `InpaintFillOption`, `ScriptRequestData`, `ComfyUIDiffusionParams`, `DiffusionUpscalingParams` |
-| [ControlNet](controlnet.md) | `ControlNetUnit`, `ControlNetModel`, `ControlNetPreprocessor`, `PreprocessorParams`, `ParameterDef`, `ControlTypeDef` |
-| [Discovery](discovery.md) | `BackendOption`, `BackendCapabilities` |
+| [ControlNet](controlnet.md) | `ControlNetUnit`, `ControlNetModel`, `ControlNetPreprocessor`, `PreprocessorParams`, `ControlTypeDef`, `PREPROCESSOR_NONE`, `CONTROLNET_MODEL_NONE` and the WebUI unit-level setting keys |
+| [ControlNet reference data](controlnet-reference.md) | `find_control_type`, `find_preprocessor`, `find_controlnet_model`, `controlnet_reference`, `ControlNetReference` and the record models |
+| [Discovery](discovery.md) | `BackendOption`, `BackendCapabilities`, `ParameterDef` |
 | [Local detection](detection.md) | `detect`, `SearchLocations`, `default_search_locations`, `DetectionResult`, `DetectedInstall`, `DetectedServer`, `Finding`, `FindingCode`, `FindingSeverity`, `BackendKind`, `InstallOwner` |
+| [Running a local install](launch.md) | `ManagedComfyUI`, `ManagedState`, `ModelSource`, `ModelFolderLayout`, `model_sources`, `write_extra_model_paths`, `has_checkpoints` |
 | [Generation handles](generation.md) | `GenerationHandle`, `GenerationStatus`, `GenerationProgress`, `GenerationResult`, `ProgressCallback` |
 | [Errors](errors.md) | `SDBackendError` and its subclasses |

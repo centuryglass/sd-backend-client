@@ -1,7 +1,8 @@
 # The Stable Diffusion guide: a site for artists, separate from the API reference in the root mkdocs.yml, published
 # at https://centuryglass.github.io/sd-backend-client/guide/. `mkdocs serve -f guide/mkdocs.yml` previews it and
 # `mkdocs build --strict -f guide/mkdocs.yml` is CI's check. Its ControlNet record pages are generated from
-# data/controlnet/ by scripts/guide_hooks.py.
+# the package's records in sd_backend_client/reference/data/controlnet/ by scripts/guide_hooks.py, so the package must
+# be installed (`pip install -e .`).
 #
 # site_dir puts the build inside the API site's, so .github/workflows/docs.yml uploads both as one Pages artifact.
 # Build the API site first: its build empties site/, guide included.
@@ -66,7 +67,7 @@ hooks:
   - ../scripts/guide_hooks.py
 
 watch:
-  - ../data/controlnet
+  - ../sd_backend_client/reference
   - ../scripts/controlnet_data.py
   - ../scripts/guide_pages.py
 

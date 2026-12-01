@@ -43,6 +43,11 @@ from sd_backend_client.errors import AuthError, BackendConnectionError, BackendL
 from sd_backend_client.launch.managed_comfyui import ManagedComfyUI, ManagedState
 from sd_backend_client.launch.model_folders import ModelFolderLayout, ModelSource, has_checkpoints, model_sources, \
     write_extra_model_paths
+from sd_backend_client.reference.controlnet_records import AnnotatorFile, BackendNames, ControlNetModelRecord, \
+    ControlTypeChoosing, ControlTypeRecord, ControlTypeUse, ModelFile, PreprocessorHardware, PreprocessorRecord, \
+    PreprocessorSetting, SourceRecord
+from sd_backend_client.reference.controlnet_reference import ControlNetReference, controlnet_reference, \
+    find_control_type, find_controlnet_model, find_preprocessor
 
 __version__ = importlib.metadata.version('sd-backend-client')
 
@@ -73,6 +78,23 @@ __all__ = [
     'CONTROL_MODE_PARAM_KEY',
     'RESIZE_MODE_PARAM_KEY',
     'PREPROCESSOR_RES_PARAM_KEY',
+    # ControlNet reference data
+    'find_control_type',
+    'find_preprocessor',
+    'find_controlnet_model',
+    'controlnet_reference',
+    'ControlNetReference',
+    'ControlTypeRecord',
+    'PreprocessorRecord',
+    'ControlNetModelRecord',
+    'SourceRecord',
+    'BackendNames',
+    'ControlTypeUse',
+    'ControlTypeChoosing',
+    'PreprocessorHardware',
+    'PreprocessorSetting',
+    'AnnotatorFile',
+    'ModelFile',
     # Discovery
     'BackendOption',
     'BackendCapabilities',
