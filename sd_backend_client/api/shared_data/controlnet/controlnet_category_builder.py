@@ -6,6 +6,7 @@ from typing import Optional
 from sd_backend_client.api.shared_data.controlnet.controlnet_constants import (
     STATIC_CONTROL_TYPE_DEFS, ControlTypeDef,
 )
+from sd_backend_client.api.shared_data.controlnet.controlnet_descriptions import describe_control_type
 from sd_backend_client.api.webui.controlnet_webui_constants import ControlTypeResponse, PREPROCESSOR_MODEL_FREE
 
 # TODO: temp constants, remove or relocate after figuring out how to properly reduce the use of 'None' strings to minimum
@@ -82,10 +83,11 @@ class ControlNetCategoryBuilder:
 
     def get_control_types(self) -> dict[str, ControlTypeDef]:
         """Returns all control types that have at least one preprocessor that's not 'none', and either at least one
-           model that's not 'None' or are model-free ControlNet types."""
+           model that's not 'None' or are model-free ControlNet types, each with its `description` set."""
         non_empty_types: dict[str, ControlTypeDef] = {}
         for name, type_def in self._control_types.items():
             if len(type_def['module_list']) > 1 and (len(type_def['model_list']) > 1
                                                      or name in PREPROCESSOR_MODEL_FREE):
                 non_empty_types[name] = deepcopy(type_def)
+                non_empty_types[name]['description'] = describe_control_type(name)
         return non_empty_types

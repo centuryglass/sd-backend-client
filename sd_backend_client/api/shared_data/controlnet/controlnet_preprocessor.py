@@ -25,8 +25,16 @@ class ControlNetPreprocessor(BaseModel):
     category_name: str = ""
     """Category label for grouping with similar preprocessors."""
 
+    display_name: str = ''
+    """A label the server gives the preprocessor, or '' when `name` is the label."""
+
     description: str = ""
-    """Description string provided by a server API."""
+    """One sentence on what the preprocessor does, suited to a tooltip, or '' when nothing describes it.
+
+    Discovery fills it with the `summary` of the record `find_preprocessor` returns for `name`, which also holds a
+    label and longer usage notes. A preprocessor with no record gets the summary of the control type its name (or
+    ComfyUI node category) matches. On ComfyUI, a description the server gives the node follows after a blank line.
+    """
 
     has_image_input: bool = True
     """Whether this preprocessor accepts an image input when converted into a ComfyUI node."""

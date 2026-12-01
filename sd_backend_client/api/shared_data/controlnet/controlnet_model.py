@@ -5,6 +5,8 @@ from typing import Any
 from pydantic import GetCoreSchemaHandler
 from pydantic_core import core_schema
 
+from sd_backend_client.api.shared_data.controlnet.controlnet_descriptions import describe_model
+
 # Misc. regular expressions to use for attempting to extract relevant segments from a full ControlNet model name
 # and construct a display name. We can't assume that any of these are present, but when they are they should be safe
 # to use.  Patterns are based off of links on https://github.com/Mikubill/sd-webui-controlnet/wiki/Model-download,
@@ -64,6 +66,7 @@ class ControlNetModel:
         if len(extra_info) > 0:
             display_name += f' ({", ".join(extra_info)})'
         self._display_name = display_name
+        self._description = describe_model(full_model_name)
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, ControlNetModel):
@@ -96,3 +99,13 @@ class ControlNetModel:
     def display_name(self) -> str:
         """Returns the model's display name, used to reference it in the UI."""
         return self._display_name
+
+    @property
+    def description(self) -> str:
+        """One sentence on what the model does, suited to a tooltip, or '' when nothing describes it.
+
+        The text is the `summary` of the record `find_controlnet_model` returns for `full_model_name`, which also
+        holds a label and longer usage notes. A model with no single matching record gets the summary of the control
+        type its name matches, or ''.
+        """
+        return self._description

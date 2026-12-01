@@ -75,7 +75,7 @@ def test_comfyui_parses_each_parameter_type():
     assert params['label'].required is False and resolution.required is True
 
     assert preprocessor.has_image_input and preprocessor.has_mask_input
-    assert preprocessor.description == 'AnyLine Lineart'
+    assert preprocessor.display_name == 'AnyLine Lineart'
     assert preprocessor.category_name == PREPROCESSOR_CATEGORY
 
 
@@ -134,7 +134,7 @@ def test_comfyui_filters_non_preprocessor_and_unusable_nodes():
     }
     preprocessors = _by_name(comfy_preprocessors(nodes))
     assert list(preprocessors) == ['CannyEdgePreprocessor']
-    assert preprocessors['CannyEdgePreprocessor'].description == 'CannyEdge'
+    assert preprocessors['CannyEdgePreprocessor'].display_name == 'CannyEdge'
     assert preprocessors['CannyEdgePreprocessor'].has_mask_input is False
 
 
@@ -267,7 +267,9 @@ def test_category_builder_uses_patterns_only_from_the_static_table():
     builder = ControlNetCategoryBuilder(['canny', 'extra_canny', 'depth'],
                                         ['api_model', 'extra_canny_model', 'depth_model'],
                                         None, api_types)  # type: ignore[arg-type]
-    assert builder.get_control_types()['Canny'] == {
+    canny = builder.get_control_types()['Canny']
+    del canny['description']
+    assert canny == {
         'module_list': ['None', 'canny', 'extra_canny'],
         'model_list': ['None', 'api_model', 'extra_canny_model'],
         'default_option': 'canny',
