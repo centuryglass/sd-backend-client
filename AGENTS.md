@@ -155,6 +155,14 @@ The request body is a **node graph**, not JSON fields. This is the most involved
 URL. Its tests (`tests/unit/test_discovery_local.py`) build install layouts in a temporary folder and pass a fake
 `connect`.
 
+### ControlNet reference data: `reference/`
+
+`reference/data/controlnet/` holds sourced TOML records for control types, preprocessors and models, shipped in the
+wheel through `pyproject.toml`'s package-data. `reference/controlnet_records.py` is their schema, and
+`reference/controlnet_reference.py` loads them on first use and matches backend names to records (`find_*`). The
+cross-record checks live in `scripts/controlnet_data.py`, outside the package. The records' README covers the layout
+and writing rules.
+
 ### `util/`
 
 `geometry.py` (`Size`), `api_defaults.py` (defaults shared by the parameter models), and `visual/image_utils.py`
@@ -229,9 +237,9 @@ don't need rewriting to conform, and nothing enforces these rules mechanically.
 - Generation tests save PNGs to `SD_TEST_OUTPUT_DIR` (default `tests/output/`, gitignored), where `tests/review.html`
   shows them. A test that saves a new or renamed image needs an entry in that page's `GROUPS`. Write any other test
   output to a temporary directory, never the working tree.
-- **Re-recording `tests/unit/fixtures/recorded/` can fail `tests/unit/test_controlnet_data.py`,** which needs a
-  `data/controlnet/` record for every preprocessor and model the recordings list. `data/controlnet/README.md` covers
-  adding one.
+- **Re-recording `tests/unit/fixtures/recorded/` can fail `tests/unit/test_controlnet_data.py` and
+  `tests/unit/test_controlnet_reference.py`,** which need a `sd_backend_client/reference/data/controlnet/` record for every preprocessor and
+  model the recordings list. That folder's `README.md` covers adding one.
 - **Prevent flaky tests instead of quarantining them.**
   - Unit tests don't touch the network, a backend, or wall-clock time.
   - No retry markers. Beyond the conftest skips above, the only allowed markers are `skip`, with a reason and an
@@ -278,12 +286,13 @@ CI's `docs` job runs `mkdocs build --strict`, which fails on any warning.
 into `site/guide/`, so `docs.yml` uploads both sites as one Pages artifact, and it runs after the API build, which
 empties `site/`. CI's `docs` job builds it with `--strict` too: `mkdocs build --strict -f guide/mkdocs.yml`.
 
-- **Its ControlNet record pages are generated from `data/controlnet/`** by `scripts/guide_pages.py`, through the
-  `scripts/guide_hooks.py` hook. They aren't committed; fix a page by editing its record.
+- **Its ControlNet record pages are generated from `sd_backend_client/reference/data/controlnet/`** by `scripts/guide_pages.py`, through
+  the `scripts/guide_hooks.py` hook, which imports the package: install it (`pip install -e .`) to build the guide.
+  The pages aren't committed; fix a page by editing its record.
 - **Pages link to records with `[[type:id]]`, `[[pre:id]]`, `[[model:id]]` and `[[source:id]]` tokens.** An unknown id
   fails the build, so renaming a record means fixing the hand-written pages in `guide/docs/` that cite it.
 - **Hand-written guide pages make claims only the linked records support,** like the records' own writing rules in
-  `data/controlnet/README.md`.
+  `sd_backend_client/reference/data/controlnet/README.md`.
 
 ## Lint
 

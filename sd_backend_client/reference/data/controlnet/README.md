@@ -3,15 +3,18 @@
 A sourced reference for SD1.5 and SDXL ControlNet control types, preprocessors and models. It feeds UI text (labels,
 tooltips), artist guides and explanations of how each tool works. Every record is a page of the
 [Stable Diffusion guide](https://centuryglass.github.io/sd-backend-client/guide/controlnet/), generated at build time
-by `scripts/guide_pages.py` (see `guide/mkdocs.yml`), so a record change shows up there once it reaches `main`. This directory sits outside the package. Anything
-the package ships, such as #146's one-sentence descriptions, is derived from the `summary` of `verified` records here.
+by `scripts/guide_pages.py` (see `guide/mkdocs.yml`), so a record change shows up there once it reaches `main`.
+
+The records ship in the wheel, and the package's public lookups (`find_control_type`, `find_preprocessor`,
+`find_controlnet_model`, `controlnet_reference`) return them, so a record change reaches library users in the next
+release. Every `.toml` file here is package data (`pyproject.toml`); this README isn't.
 
 Open questions on `drafted` records are tracked in [#176](https://github.com/centuryglass/sd-backend-client/issues/176).
 
 ## Layout
 
 ```
-data/controlnet/
+sd_backend_client/reference/data/controlnet/
   README.md              # this file
   sources.toml           # every cited source, by id
   control_types/<id>.toml
@@ -28,9 +31,10 @@ data/controlnet/
 
 ## Schema
 
-The pydantic models in [`scripts/controlnet_data.py`](../../scripts/controlnet_data.py) are the schema, with each
-field documented there. `tests/unit/test_controlnet_data.py` runs it in CI. Run
-`python scripts/controlnet_data.py` to load everything and print a status count.
+The pydantic models in [`controlnet_records.py`](../../controlnet_records.py) are the schema, with each field
+documented there. [`scripts/controlnet_data.py`](../../../../scripts/controlnet_data.py) holds the checks that span
+records, and `tests/unit/test_controlnet_data.py` runs both in CI. Run `python scripts/controlnet_data.py` to load
+everything and print a status count.
 
 Each model forbids unknown keys, so a misspelled field fails to load.
 

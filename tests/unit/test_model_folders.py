@@ -70,7 +70,7 @@ def test_sections_and_shape():
 
 def test_no_sources_writes_only_the_header():
     """An empty source list gives a file with no sections."""
-    assert _read_back(extra_model_paths_yaml([])) == []
+    assert not _read_back(extra_model_paths_yaml([]))
 
 
 @pytest.mark.parametrize('path', [PurePosixPath('models'), PurePosixPath('/sd/line\nbreak')])

@@ -47,9 +47,11 @@ Changelog = "https://github.com/centuryglass/sd-backend-client/blob/main/CHANGEL
 [tool.setuptools.packages.find]
 include = ["sd_backend_client*"]
 
-# PEP 561 marker: type checkers read the installed package's annotations only when it is in the wheel.
+# py.typed is the PEP 561 marker: type checkers read the installed package's annotations only when it is in the wheel.
+# The TOML files are the ControlNet reference records that sd_backend_client.reference loads at runtime;
+# scripts/check_dist.py fails CI when any is missing from the wheel or sdist.
 [tool.setuptools.package-data]
-sd_backend_client = ["py.typed"]
+sd_backend_client = ["py.typed", "reference/data/controlnet/**/*.toml"]
 
 # CI's typecheck job runs `mypy` with these settings (AGENTS.md, "Type checking").
 [tool.mypy]

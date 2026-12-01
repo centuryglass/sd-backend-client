@@ -14,7 +14,8 @@ and gives the name each of them uses, so you can find a tool in your own dropdow
 ## Where this comes from
 
 Every page about a specific control type, preprocessor or model is generated from a sourced record in the
-[`data/controlnet/`](https://github.com/centuryglass/sd-backend-client/tree/main/data/controlnet) folder of the
+[`sd_backend_client/reference/data/controlnet/`](https://github.com/centuryglass/sd-backend-client/tree/main/sd_backend_client/reference/data/controlnet)
+folder of the
 sd-backend-client repository. Each record page ends with its sources, and [Sources](controlnet/sources.md) lists
 them all. A page marked "Drafted record" still has open questions, listed on the page.
 

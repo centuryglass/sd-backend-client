@@ -232,6 +232,25 @@ backend.submit_txt2img(params).wait().images[0].save('controlled.png')
 `parameter_values`; [`preprocessor.parameters`](https://centuryglass.github.io/sd-backend-client/reference/controlnet/#sd_backend_client.ControlNetPreprocessor.parameters) lists each key with its type,
 default and range. [`examples/preprocess.py`](examples/preprocess.py) shows a complete script.
 
+### What each preprocessor and model does
+
+The package ships a sourced reference for SD 1.5 and SDXL control types, preprocessors and models: labels, tooltip
+summaries, descriptions, usage advice and file hashes. Pass a name from discovery to
+[`find_preprocessor`](https://centuryglass.github.io/sd-backend-client/reference/controlnet-reference/#sd_backend_client.find_preprocessor),
+[`find_controlnet_model`](https://centuryglass.github.io/sd-backend-client/reference/controlnet-reference/#sd_backend_client.find_controlnet_model)
+or [`find_control_type`](https://centuryglass.github.io/sd-backend-client/reference/controlnet-reference/#sd_backend_client.find_control_type)
+to get its record, or `None` when there is none:
+
+```python
+from sd_backend_client import find_controlnet_model
+
+record = find_controlnet_model('control_v11p_sd15_canny [d14c016b]')
+print(record.label, '-', record.summary)
+```
+
+The [ControlNet guide](https://centuryglass.github.io/sd-backend-client/guide/controlnet/) is built from the same
+records.
+
 ## Discovering what a server offers
 
 What these methods return:

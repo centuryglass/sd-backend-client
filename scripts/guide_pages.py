@@ -1,4 +1,4 @@
-"""Markdown for the guide site's generated ControlNet pages, built from the records in `data/controlnet/`.
+"""Markdown for the guide site's generated ControlNet pages, built from the package's ControlNet reference records.
 
 The guide (`guide/mkdocs.yml`) gets one page per record plus index, name lookup and sources pages, all generated at
 build time so the TOML stays the only copy of each fact. This module is pure: it turns loaded records into
@@ -15,11 +15,14 @@ import posixpath
 import re
 import sys
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Mapping, Sequence
 
 # scripts/ isn't a package; the guide hook and the unit tests put it on sys.path before importing this module.
-from controlnet_data import (  # pylint: disable=import-error
-    ControlNetData, ControlType, Model, Names, Preprocessor, all_errors, load_all)
+from controlnet_data import all_errors  # pylint: disable=import-error
+
+from sd_backend_client.reference.controlnet_records import BackendNames, ControlNetModelRecord, ControlTypeRecord, \
+    PreprocessorRecord
+from sd_backend_client.reference.controlnet_reference import ControlNetReference, load_records
 
 SECTION = 'controlnet'
 TYPES_DIR = f'{SECTION}/types'
@@ -34,7 +37,6 @@ EXAMPLES_DIR = f'{SECTION}/examples'
 EXAMPLE_EXTENSIONS = ('webp', 'png', 'jpg')
 
 OPEN_QUESTIONS_ISSUE = 'https://github.com/centuryglass/sd-backend-client/issues/176'
-REPO_BLOB = 'https://github.com/centuryglass/sd-backend-client/blob/main'
 
 BASE_MODEL_LABELS = {'sd15': 'SD 1.5', 'sdxl': 'SDXL'}
 ADAPTER_LABELS = {
@@ -87,7 +89,7 @@ def model_path(record_id: str) -> str:
     return f'{MODELS_DIR}/{record_id}.md'
 
 
-def expand_record_links(markdown: str, page_path: str, data: ControlNetData) -> str:
+def expand_record_links(markdown: str, page_path: str, data: ControlNetReference) -> str:
     """Replace each `[[kind:id]]` token with a markdown link relative to `page_path`, labelled with the record's label.
 
     Raises `RecordLinkError` naming every token whose id is unknown.
@@ -145,7 +147,7 @@ def _size(size_bytes: int | None) -> str:
     return f'{size_bytes / 1024 ** 2:.1f} MB'
 
 
-def _base_models(ids: list[str]) -> str:
+def _base_models(ids: Sequence[str]) -> str:
     return ', '.join(BASE_MODEL_LABELS[base] for base in ids)
 
 
@@ -177,14 +179,14 @@ def _example(kind_dir: str, record_id: str, label: str, docs_dir: Path | None) -
     return []
 
 
-def _sources(source_ids: list[str]) -> list[str]:
+def _sources(source_ids: Sequence[str]) -> list[str]:
     """A record's sources section."""
     if not source_ids:
         return []
     return ['## Sources', ''] + [f'- [[source:{source_id}]]' for source_id in source_ids] + ['']
 
 
-def _names_table(names: Names, name_parameters: dict | None = None) -> list[str]:
+def _names_table(names: BackendNames, name_parameters: dict | None = None) -> list[str]:
     """Each backend's names for a control type or preprocessor, as a table."""
     rows = []
     for backend, label in BACKEND_LABELS.items():
@@ -201,7 +203,7 @@ def _names_table(names: Names, name_parameters: dict | None = None) -> list[str]
     return ['## Names in your backend', '', '| Backend | Name |', '|---|---|'] + rows + ['']
 
 
-def _record_rows(ids: list[str], records: dict, columns: list[tuple[str, Callable]]) -> list[str]:
+def _record_rows(ids: Sequence[str], records: Mapping, columns: list[tuple[str, Callable]]) -> list[str]:
     """A table with one row per record id, its first column linking to the record."""
     header = '| ' + ' | '.join(title for title, _ in columns) + ' |'
     rule = '|' + '---|' * len(columns)
@@ -212,15 +214,15 @@ def _record_rows(ids: list[str], records: dict, columns: list[tuple[str, Callabl
     return lines + ['']
 
 
-def _type_link(record: ControlType) -> str:
+def _type_link(record: ControlTypeRecord) -> str:
     return f'[[type:{record.id}]]'
 
 
-def _pre_link(record: Preprocessor) -> str:
+def _pre_link(record: PreprocessorRecord) -> str:
     return f'[[pre:{record.id}]]'
 
 
-def _model_link(record: Model) -> str:
+def _model_link(record: ControlNetModelRecord) -> str:
     return f'[[model:{record.id}]]'
 
 
@@ -236,7 +238,7 @@ MODEL_COLUMNS: list[tuple[str, Callable]] = [
 ]
 
 
-def control_type_page(record: ControlType, data: ControlNetData, docs_dir: Path | None = None) -> str:
+def control_type_page(record: ControlTypeRecord, data: ControlNetReference, docs_dir: Path | None = None) -> str:
     """The page for one control type."""
     lines = [f'# {record.label}', '', f'**{record.summary}**', '']
     lines += _status_note(record, 'control type')
@@ -280,7 +282,7 @@ def _parameter_value(value) -> str:
     return str(value)
 
 
-def _parameters(record: Preprocessor) -> list[str]:
+def _parameters(record: PreprocessorRecord) -> list[str]:
     """A preprocessor's settings: a summary table, then each setting's effect and backend names."""
     if not record.parameters:
         return []
@@ -310,7 +312,7 @@ def _parameters(record: Preprocessor) -> list[str]:
     return lines
 
 
-def _hardware(record: Preprocessor) -> list[str]:
+def _hardware(record: PreprocessorRecord) -> list[str]:
     """What a preprocessor needs to run, and the files it downloads."""
     hardware = record.hardware
     facts = []
@@ -332,7 +334,7 @@ def _hardware(record: Preprocessor) -> list[str]:
     return lines
 
 
-def preprocessor_page(record: Preprocessor, data: ControlNetData, docs_dir: Path | None = None) -> str:
+def preprocessor_page(record: PreprocessorRecord, data: ControlNetReference, docs_dir: Path | None = None) -> str:
     """The page for one preprocessor."""
     lines = [f'# {record.label}', '', f'**{record.summary}**', '']
     lines += _status_note(record, 'preprocessor')
@@ -358,7 +360,7 @@ def preprocessor_page(record: Preprocessor, data: ControlNetData, docs_dir: Path
     return '\n'.join(lines)
 
 
-def _ordered_models(model_ids: list[str], data: ControlNetData) -> list[str]:
+def _ordered_models(model_ids: Sequence[str], data: ControlNetReference) -> list[str]:
     """Model ids with SD 1.5 models first, keeping the record's order within each base model."""
     return sorted(model_ids, key=lambda model_id: 'sd15' not in data.models[model_id].base_models)
 
@@ -369,7 +371,7 @@ def _webui_name(filename: str, webui_hash: str) -> str:
     return f'{stem} [{webui_hash}]' if webui_hash else stem
 
 
-def model_page(record: Model, data: ControlNetData, docs_dir: Path | None = None) -> str:
+def model_page(record: ControlNetModelRecord, data: ControlNetReference, docs_dir: Path | None = None) -> str:
     """The page for one model."""
     lines = [f'# {record.label}', '', f'**{record.summary}**', '']
     lines += _status_note(record, 'model')
@@ -423,7 +425,7 @@ def _by_label(records: dict) -> list[str]:
     return sorted(records, key=lambda record_id: records[record_id].label.lower())
 
 
-def control_types_index(data: ControlNetData) -> str:
+def control_types_index(data: ControlNetReference) -> str:
     """The list of every control type."""
     lines = ['# Control types', '',
              'A control type is one kind of guidance: what a ControlNet keeps from your control image. Each page '
@@ -435,7 +437,7 @@ def control_types_index(data: ControlNetData) -> str:
     return '\n'.join(lines + [''])
 
 
-def preprocessors_index(data: ControlNetData) -> str:
+def preprocessors_index(data: ControlNetReference) -> str:
     """Every preprocessor, grouped by control type."""
     lines = ['# Preprocessors', '',
              'A preprocessor turns your image into the control image a model reads, such as an edge map or a '
@@ -450,7 +452,7 @@ def preprocessors_index(data: ControlNetData) -> str:
     return '\n'.join(lines)
 
 
-def models_index(data: ControlNetData) -> str:
+def models_index(data: ControlNetReference) -> str:
     """Every model, grouped by control type."""
     lines = ['# Models', '',
              'A model is the trained network that reads a control image during generation. Each one is built '
@@ -466,7 +468,7 @@ def models_index(data: ControlNetData) -> str:
     return '\n'.join(lines)
 
 
-def name_lookup_rows(data: ControlNetData) -> list[tuple[str, str, str]]:
+def name_lookup_rows(data: ControlNetReference) -> list[tuple[str, str, str]]:
     """(name, where it appears, record token) for every backend name, file name and WebUI model name."""
     rows: list[tuple[str, str, str]] = []
     for kind, token, records in (('control type', 'type', data.control_types),
@@ -487,7 +489,7 @@ def name_lookup_rows(data: ControlNetData) -> list[tuple[str, str, str]]:
     return rows
 
 
-def name_lookup_page(data: ControlNetData) -> str:
+def name_lookup_page(data: ControlNetReference) -> str:
     """One filterable table of every name a backend shows, mapping it to its record."""
     lines = ['# Name lookup', '',
              'Every name a backend shows for a control type, preprocessor or model, and every model file name, '
@@ -502,7 +504,7 @@ def name_lookup_page(data: ControlNetData) -> str:
     return '\n'.join(lines + [''])
 
 
-def sources_page(data: ControlNetData) -> str:
+def sources_page(data: ControlNetReference) -> str:
     """Every cited source, each with an anchor named by its id."""
     lines = ['# Sources', '',
              'Every source the ControlNet records cite. Each record page lists its own sources, which link here. '
@@ -518,7 +520,7 @@ def sources_page(data: ControlNetData) -> str:
     return '\n'.join(lines)
 
 
-def generate_pages(data: ControlNetData, docs_dir: Path | None = None) -> dict[str, str]:
+def generate_pages(data: ControlNetReference, docs_dir: Path | None = None) -> dict[str, str]:
     """Every generated page's markdown by path, with `[[kind:id]]` tokens still unexpanded.
 
     `docs_dir` is the guide's docs directory, searched for example images; without it no page shows one.
@@ -539,7 +541,7 @@ def generate_pages(data: ControlNetData, docs_dir: Path | None = None) -> dict[s
     return pages
 
 
-def nav_sections(data: ControlNetData) -> dict[str, list]:
+def nav_sections(data: ControlNetReference) -> dict[str, list]:
     """MkDocs nav entries for each generated directory, keyed by the directory with a trailing slash."""
     sections = {}
     for directory, records, path_of in ((TYPES_DIR, data.control_types, type_path),
@@ -551,12 +553,12 @@ def nav_sections(data: ControlNetData) -> dict[str, list]:
     return sections
 
 
-def load_checked() -> ControlNetData:
+def load_checked() -> ControlNetReference:
     """Load every record and run the cross-record checks, raising `ValueError` listing any errors."""
-    data = load_all()
+    data = load_records()
     errors = all_errors(data)
     if errors:
-        raise ValueError('data/controlnet/ has errors:\n' + '\n'.join(errors))
+        raise ValueError('the ControlNet reference data has errors:\n' + '\n'.join(errors))
     return data
 
 
