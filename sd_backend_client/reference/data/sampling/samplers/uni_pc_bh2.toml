@@ -1,0 +1,6 @@
+id = "uni_pc_bh2"
+label = "UniPC BH2"
+research_status = "stub"
+
+[names]
+comfyui = ["uni_pc_bh2"]

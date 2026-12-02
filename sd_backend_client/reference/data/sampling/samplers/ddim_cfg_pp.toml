@@ -1,0 +1,7 @@
+id = "ddim_cfg_pp"
+label = "DDIM CFG++"
+research_status = "stub"
+
+[names]
+webui = ["DDIM CFG++", "ddim_cfgpp"]
+forge = ["DDIM CFG++", "ddim_cfgpp"]

@@ -1,0 +1,6 @@
+id = "dpmpp_sde_gpu"
+label = "DPM++ SDE GPU"
+research_status = "stub"
+
+[names]
+comfyui = ["dpmpp_sde_gpu"]

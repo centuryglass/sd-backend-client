@@ -1,0 +1,9 @@
+id = "dpmpp_2s_ancestral_rf"
+label = "DPM++ 2S a RF"
+research_status = "stub"
+open_questions = [
+    "Forge Neo lists this as \"DPM++ 2s a RF\" and reForge as \"DPM++ 2S Ancestral Comfy RF\", with the same alias; confirm both run the same implementation.",
+]
+
+[names]
+forge = ["DPM++ 2s a RF", "sample_dpmpp_2s_ancestral_RF", "DPM++ 2S Ancestral Comfy RF"]

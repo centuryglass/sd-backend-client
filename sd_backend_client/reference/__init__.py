@@ -1,5 +1,7 @@
-"""Reference data shipped with the package: sourced text about ControlNet control types, preprocessors and models.
+"""Reference data shipped with the package: sourced records about ControlNet, samplers and schedulers.
 
-`controlnet_records` is the schema, `controlnet_reference` loads the bundled TOML in `data/controlnet/` and matches
-backend names to records. The data's layout and writing rules are in `data/controlnet/README.md`.
+Each dataset is a folder of TOML records under `data/`, with a README covering its layout and writing rules.
+`record_base` holds the parts every dataset shares. `controlnet_records` is the ControlNet schema, and
+`controlnet_reference` loads its records and matches backend names to them. `sampling_records` and
+`sampling_reference` are the sampler and scheduler schema and loader, internal until their structure is reviewed.
 """

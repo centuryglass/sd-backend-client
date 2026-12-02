@@ -1,0 +1,8 @@
+id = "lms"
+label = "LMS"
+research_status = "stub"
+
+[names]
+webui = ["LMS", "k_lms"]
+forge = ["LMS", "k_lms"]
+comfyui = ["lms"]

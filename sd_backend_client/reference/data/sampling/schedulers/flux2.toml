@@ -1,0 +1,6 @@
+id = "flux2"
+label = "Flux2"
+research_status = "stub"
+
+[names]
+forge = ["flux2", "Flux2"]

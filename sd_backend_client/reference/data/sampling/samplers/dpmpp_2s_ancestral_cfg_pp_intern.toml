@@ -1,0 +1,6 @@
+id = "dpmpp_2s_ancestral_cfg_pp_intern"
+label = "DPM++ 2S Ancestral CFG++ Intern"
+research_status = "stub"
+
+[names]
+forge = ["DPM++ 2S Ancestral CFG++ Intern", "dpmpp_2s_ancestral_cfg_pp_intern"]

@@ -1,0 +1,6 @@
+id = "turbo"
+label = "Turbo"
+research_status = "stub"
+
+[names]
+forge = ["turbo", "Turbo"]

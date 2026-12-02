@@ -1,0 +1,6 @@
+id = "euler_ancestral_turbo"
+label = "Euler A Turbo"
+research_status = "stub"
+
+[names]
+forge = ["Euler A Turbo", "euler_ancestral_turbo"]

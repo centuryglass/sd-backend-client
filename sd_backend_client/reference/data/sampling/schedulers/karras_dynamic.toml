@@ -1,0 +1,6 @@
+id = "karras_dynamic"
+label = "Karras Dynamic"
+research_status = "stub"
+
+[names]
+forge = ["karras dynamic", "Karras Dynamic"]

@@ -1,0 +1,8 @@
+id = "beta"
+label = "Beta"
+research_status = "stub"
+
+[names]
+webui = ["beta", "Beta"]
+forge = ["beta", "Beta"]
+comfyui = ["beta"]

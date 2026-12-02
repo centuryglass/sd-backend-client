@@ -1,0 +1,10 @@
+id = "sa_solver"
+label = "SA-Solver"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `sa_solver` by name only; confirm the Forge-family \"SA-Solver\" runs the same algorithm.",
+]
+
+[names]
+forge = ["SA-Solver"]
+comfyui = ["sa_solver"]

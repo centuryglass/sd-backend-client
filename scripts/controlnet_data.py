@@ -13,9 +13,7 @@ from typing import Mapping, Sequence
 from sd_backend_client.reference.controlnet_records import BACKENDS, ControlNetModelRecord, ControlTypeRecord, \
     PreprocessorRecord
 from sd_backend_client.reference.controlnet_reference import ControlNetReference, ReferenceDataError, load_records
-
-# Characters the writing rules exclude from every text field: em and en dashes.
-FORBIDDEN_CHARACTERS = ('—', '–')
+from sd_backend_client.reference.record_base import forbidden_character_errors, verified_status_errors
 
 _Record = ControlTypeRecord | PreprocessorRecord | ControlNetModelRecord
 
@@ -83,26 +81,13 @@ def link_errors(data: ControlNetReference) -> list[str]:
 
 def status_errors(data: ControlNetReference) -> list[str]:
     """Every `verified` record without a non-tutorial source, or with open questions left."""
-    errors: list[str] = []
-    for owner, record in _all_records(data):
-        if record.research_status != 'verified':
-            continue
-        if record.open_questions:
-            errors.append(f'{owner}: verified, but has open_questions')
-        if not any(data.sources[ref].kind != 'tutorial' for ref in record.sources if ref in data.sources):
-            errors.append(f'{owner}: verified, but has no non-tutorial source')
-    return errors
+    return [error for owner, record in _all_records(data)
+            for error in verified_status_errors(owner, record, data.sources)]
 
 
 def text_errors(data: ControlNetReference) -> list[str]:
     """Every record whose text contains a character the writing rules exclude."""
-    errors: list[str] = []
-    for owner, record in _all_records(data):
-        text = record.model_dump_json()
-        for character in FORBIDDEN_CHARACTERS:
-            if character in text:
-                errors.append(f'{owner}: contains {character!r}; use ASCII hyphens')
-    return errors
+    return [error for owner, record in _all_records(data) for error in forbidden_character_errors(owner, record)]
 
 
 def name_collision_errors(data: ControlNetReference) -> list[str]:

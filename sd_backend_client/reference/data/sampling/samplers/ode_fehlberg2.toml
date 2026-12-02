@@ -1,0 +1,6 @@
+id = "ode_fehlberg2"
+label = "ODE (Fehlberg2)"
+research_status = "stub"
+
+[names]
+forge = ["ODE (Fehlberg2)", "ode_fehlberg2"]

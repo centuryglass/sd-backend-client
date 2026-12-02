@@ -1,0 +1,6 @@
+id = "bong_tangent"
+label = "Bong Tangent"
+research_status = "stub"
+
+[names]
+forge = ["bong_tangent", "Bong Tangent"]

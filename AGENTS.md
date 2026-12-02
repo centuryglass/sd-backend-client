@@ -155,13 +155,19 @@ The request body is a **node graph**, not JSON fields. This is the most involved
 URL. Its tests (`tests/unit/test_discovery_local.py`) build install layouts in a temporary folder and pass a fake
 `connect`.
 
-### ControlNet reference data: `reference/`
+### Reference data: `reference/`
 
-`reference/data/controlnet/` holds sourced TOML records for control types, preprocessors and models, shipped in the
-wheel through `pyproject.toml`'s package-data. `reference/controlnet_records.py` is their schema, and
-`reference/controlnet_reference.py` loads them on first use and matches backend names to records (`find_*`). The
-cross-record checks live in `scripts/controlnet_data.py`, outside the package. The records' README covers the layout
-and writing rules.
+`reference/data/` holds sourced TOML datasets shipped in the wheel through `pyproject.toml`'s package-data, each with
+a README covering its layout and writing rules. `reference/record_base.py` holds the text tiers, sources and loader
+they share.
+
+- `data/controlnet/`: control types, preprocessors and models. `controlnet_records.py` is the schema, and
+  `controlnet_reference.py` loads them on first use and matches backend names to records (`find_*`). Cross-record
+  checks: `scripts/controlnet_data.py`.
+- `data/sampling/`: samplers and schedulers. `sampling_records.py` is the schema and `sampling_reference.py` the
+  loader, both internal and provisional until
+  [#205](https://github.com/centuryglass/sd-backend-client/issues/205). Cross-record checks:
+  `scripts/sampling_data.py`.
 
 ### `util/`
 
@@ -237,9 +243,10 @@ don't need rewriting to conform, and nothing enforces these rules mechanically.
 - Generation tests save PNGs to `SD_TEST_OUTPUT_DIR` (default `tests/output/`, gitignored), where `tests/review.html`
   shows them. A test that saves a new or renamed image needs an entry in that page's `GROUPS`. Write any other test
   output to a temporary directory, never the working tree.
-- **Re-recording `tests/unit/fixtures/recorded/` can fail `tests/unit/test_controlnet_data.py` and
-  `tests/unit/test_controlnet_reference.py`,** which need a `sd_backend_client/reference/data/controlnet/` record for every preprocessor and
-  model the recordings list. That folder's `README.md` covers adding one.
+- **Re-recording `tests/unit/fixtures/recorded/` can fail `tests/unit/test_controlnet_data.py`,
+  `tests/unit/test_controlnet_reference.py` and `tests/unit/test_sampling_data.py`,** which need a record under
+  `sd_backend_client/reference/data/` for every preprocessor, model, sampler and scheduler the recordings list. Each
+  dataset's `README.md` covers adding one.
 - **Prevent flaky tests instead of quarantining them.**
   - Unit tests don't touch the network, a backend, or wall-clock time.
   - No retry markers. Beyond the conftest skips above, the only allowed markers are `skip`, with a reason and an

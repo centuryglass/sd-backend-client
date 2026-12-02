@@ -1,0 +1,8 @@
+id = "dpmpp_2m_sde"
+label = "DPM++ 2M SDE"
+research_status = "stub"
+
+[names]
+webui = ["DPM++ 2M SDE", "k_dpmpp_2m_sde"]
+forge = ["DPM++ 2M SDE", "k_dpmpp_2m_sde"]
+comfyui = ["dpmpp_2m_sde"]

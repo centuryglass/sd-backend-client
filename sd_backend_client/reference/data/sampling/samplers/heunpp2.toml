@@ -1,0 +1,10 @@
+id = "heunpp2"
+label = "HeunPP2"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `heunpp2` by name only; confirm the Forge-family \"HeunPP2\" runs the same algorithm.",
+]
+
+[names]
+forge = ["HeunPP2", "heunpp2"]
+comfyui = ["heunpp2"]

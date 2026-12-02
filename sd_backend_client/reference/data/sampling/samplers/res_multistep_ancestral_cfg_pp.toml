@@ -1,0 +1,10 @@
+id = "res_multistep_ancestral_cfg_pp"
+label = "RES Multistep Ancestral CFG++"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `res_multistep_ancestral_cfg_pp` by name only; confirm the Forge-family \"RES Multistep Ancestral CFG++\" runs the same algorithm.",
+]
+
+[names]
+forge = ["RES Multistep Ancestral CFG++", "res_multistep_ancestral_cfg_pp"]
+comfyui = ["res_multistep_ancestral_cfg_pp"]

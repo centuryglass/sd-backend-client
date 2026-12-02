@@ -1,0 +1,9 @@
+id = "kohaku_lonyu_yog"
+label = "Kohaku LoNyu Yog"
+research_status = "stub"
+open_questions = [
+    "Forge Neo and reForge list this under different names with the same alias; confirm both run the same implementation.",
+]
+
+[names]
+forge = ["Kohaku LoNyu Yog", "Kohaku_LoNyu_Yog"]

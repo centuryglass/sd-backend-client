@@ -1,0 +1,11 @@
+id = "dpmpp_2m_sde_heun"
+label = "DPM++ 2M SDE Heun"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `dpmpp_2m_sde_heun` by name only; confirm the Forge-family \"DPM++ 2M SDE Heun\" runs the same algorithm.",
+]
+
+[names]
+webui = ["DPM++ 2M SDE Heun", "k_dpmpp_2m_sde_heun"]
+forge = ["DPM++ 2M SDE Heun", "k_dpmpp_2m_sde_heun"]
+comfyui = ["dpmpp_2m_sde_heun"]

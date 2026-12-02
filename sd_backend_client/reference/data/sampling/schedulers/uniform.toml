@@ -1,0 +1,7 @@
+id = "uniform"
+label = "Uniform"
+research_status = "stub"
+
+[names]
+webui = ["uniform", "Uniform"]
+forge = ["uniform", "Uniform"]

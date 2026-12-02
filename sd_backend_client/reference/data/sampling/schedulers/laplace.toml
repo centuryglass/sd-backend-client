@@ -1,0 +1,6 @@
+id = "laplace"
+label = "Laplace"
+research_status = "stub"
+
+[names]
+forge = ["laplace", "Laplace"]

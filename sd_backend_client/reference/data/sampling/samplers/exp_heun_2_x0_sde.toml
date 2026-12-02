@@ -1,0 +1,10 @@
+id = "exp_heun_2_x0_sde"
+label = "EXP Heun 2 x0 SDE"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `exp_heun_2_x0_sde` by name only; confirm the Forge-family \"EXP Heun 2 x0 SDE\" runs the same algorithm.",
+]
+
+[names]
+forge = ["EXP Heun 2 x0 SDE", "exp_heun2_sde"]
+comfyui = ["exp_heun_2_x0_sde"]

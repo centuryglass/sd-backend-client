@@ -1,0 +1,8 @@
+id = "ddim"
+label = "DDIM"
+research_status = "stub"
+
+[names]
+webui = ["DDIM", "ddim"]
+forge = ["DDIM", "ddim"]
+comfyui = ["ddim"]

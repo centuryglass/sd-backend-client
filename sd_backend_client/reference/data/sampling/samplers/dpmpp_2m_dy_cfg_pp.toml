@@ -1,0 +1,6 @@
+id = "dpmpp_2m_dy_cfg_pp"
+label = "DPM++ 2M DY CFG++"
+research_status = "stub"
+
+[names]
+forge = ["DPM++ 2M DY CFG++", "dpmpp_2m_dy_cfg_pp"]

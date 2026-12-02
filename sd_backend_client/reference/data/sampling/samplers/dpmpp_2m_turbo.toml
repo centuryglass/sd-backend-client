@@ -1,0 +1,6 @@
+id = "dpmpp_2m_turbo"
+label = "DPM++ 2M Turbo"
+research_status = "stub"
+
+[names]
+forge = ["DPM++ 2M Turbo", "dpmpp_2m_turbo"]

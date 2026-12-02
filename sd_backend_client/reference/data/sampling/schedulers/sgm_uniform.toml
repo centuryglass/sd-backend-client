@@ -1,0 +1,8 @@
+id = "sgm_uniform"
+label = "SGM Uniform"
+research_status = "stub"
+
+[names]
+webui = ["sgm_uniform", "SGM Uniform", "SGMUniform"]
+forge = ["sgm_uniform", "SGM Uniform", "SGMUniform"]
+comfyui = ["sgm_uniform"]

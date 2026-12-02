@@ -1,0 +1,6 @@
+id = "phi"
+label = "Phi"
+research_status = "stub"
+
+[names]
+forge = ["phi", "Phi"]

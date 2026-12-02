@@ -1,0 +1,7 @@
+id = "automatic"
+label = "Automatic"
+research_status = "stub"
+
+[names]
+webui = ["automatic", "Automatic"]
+forge = ["automatic", "Automatic"]

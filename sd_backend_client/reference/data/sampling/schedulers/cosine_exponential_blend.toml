@@ -1,0 +1,6 @@
+id = "cosine_exponential_blend"
+label = "Cosine-exponential Blend"
+research_status = "stub"
+
+[names]
+forge = ["cosine-exponential blend", "Cosine-exponential Blend"]

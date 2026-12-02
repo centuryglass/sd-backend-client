@@ -1,0 +1,6 @@
+id = "cfgpp_ud10_ab"
+label = "CFG++ UD10 AB"
+research_status = "stub"
+
+[names]
+comfyui = ["cfgpp_ud10_ab"]

@@ -1,0 +1,7 @@
+id = "align_your_steps"
+label = "Align Your Steps"
+research_status = "stub"
+
+[names]
+webui = ["align_your_steps", "Align Your Steps"]
+forge = ["align_your_steps", "Align Your Steps"]

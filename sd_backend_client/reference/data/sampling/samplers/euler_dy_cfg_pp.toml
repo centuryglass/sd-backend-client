@@ -1,0 +1,6 @@
+id = "euler_dy_cfg_pp"
+label = "Euler DY CFG++"
+research_status = "stub"
+
+[names]
+forge = ["Euler DY CFG++", "euler_dy_cfg_pp"]

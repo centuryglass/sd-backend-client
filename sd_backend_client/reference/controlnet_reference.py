@@ -7,19 +7,15 @@ or a zip.
 """
 import functools
 import re
-import tomllib
 from dataclasses import dataclass, field
 from importlib.resources import files
 from importlib.resources.abc import Traversable
 from types import MappingProxyType
-from typing import Mapping, Optional, TypeVar
-
-from pydantic import BaseModel, ValidationError
+from typing import Mapping, Optional
 
 from sd_backend_client.reference.controlnet_records import BACKENDS, ControlNetModelRecord, ControlTypeRecord, \
     PreprocessorRecord, ReferenceBackend, Scalar, SourceRecord
-
-_RecordT = TypeVar('_RecordT', bound=BaseModel)
+from sd_backend_client.reference.record_base import ReferenceDataError, load_keyed_file, load_record_dir
 
 # WebUI ControlNet extensions append ` [<webui_hash>]` to model names. Forge Neo and ComfyUI list file names only.
 _WEBUI_MODEL_NAME = re.compile(r'^(?P<name>.*?)(?: \[(?P<hash>[0-9a-f]{8})\])?$')
@@ -44,37 +40,9 @@ class ControlNetReference:
     """Cited sources by id."""
 
 
-class ReferenceDataError(RuntimeError):
-    """One or more reference data files failed to parse or validate. The message lists every failure."""
-
-
 def data_dir() -> Traversable:
     """The bundled `data/controlnet/` directory."""
     return files('sd_backend_client.reference') / 'data' / 'controlnet'
-
-
-def _load_toml(entry: Traversable) -> dict:
-    return tomllib.loads(entry.read_text(encoding='utf-8'))
-
-
-def _load_kind(directory: Traversable, model: type[_RecordT], errors: list[str]) -> dict[str, _RecordT]:
-    """Every record in one kind's directory, by id, appending each failure to `errors`."""
-    records: dict[str, _RecordT] = {}
-    entries = sorted((entry for entry in directory.iterdir() if entry.name.endswith('.toml')),
-                     key=lambda entry: entry.name)
-    for entry in entries:
-        relative = f'{directory.name}/{entry.name}'
-        try:
-            record = model.model_validate(_load_toml(entry))
-        except (OSError, tomllib.TOMLDecodeError, ValidationError) as err:
-            errors.append(f'{relative}: {err}')
-            continue
-        record_id = getattr(record, 'id')
-        if record_id != entry.name.removesuffix('.toml'):
-            errors.append(f'{relative}: id "{record_id}" does not match the file name')
-            continue
-        records[record_id] = record
-    return records
 
 
 def load_records(directory: Optional[Traversable] = None) -> ControlNetReference:
@@ -87,18 +55,10 @@ def load_records(directory: Optional[Traversable] = None) -> ControlNetReference
     """
     directory = data_dir() if directory is None else directory
     errors: list[str] = []
-    sources: dict[str, SourceRecord] = {}
-    try:
-        for source_id, source_dict in _load_toml(directory.joinpath('sources.toml')).items():
-            try:
-                sources[source_id] = SourceRecord.model_validate(source_dict)
-            except ValidationError as err:
-                errors.append(f'sources.toml [{source_id}]: {err}')
-    except (OSError, tomllib.TOMLDecodeError) as err:
-        errors.append(f'sources.toml: {err}')
-    control_types = _load_kind(directory.joinpath('control_types'), ControlTypeRecord, errors)
-    preprocessors = _load_kind(directory.joinpath('preprocessors'), PreprocessorRecord, errors)
-    models = _load_kind(directory.joinpath('models'), ControlNetModelRecord, errors)
+    sources = load_keyed_file(directory.joinpath('sources.toml'), SourceRecord, errors)
+    control_types = load_record_dir(directory.joinpath('control_types'), ControlTypeRecord, errors)
+    preprocessors = load_record_dir(directory.joinpath('preprocessors'), PreprocessorRecord, errors)
+    models = load_record_dir(directory.joinpath('models'), ControlNetModelRecord, errors)
     if errors:
         raise ReferenceDataError('\n'.join(errors))
     return ControlNetReference(MappingProxyType(control_types), MappingProxyType(preprocessors),

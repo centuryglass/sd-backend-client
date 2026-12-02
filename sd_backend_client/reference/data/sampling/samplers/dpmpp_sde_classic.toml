@@ -1,0 +1,6 @@
+id = "dpmpp_sde_classic"
+label = "DPM++ SDE Classic"
+research_status = "stub"
+
+[names]
+forge = ["DPM++ SDE Classic", "dpmpp_sde_classic"]

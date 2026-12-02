@@ -1,0 +1,6 @@
+id = "ode_bosh3"
+label = "ODE (Bosh3)"
+research_status = "stub"
+
+[names]
+forge = ["ODE (Bosh3)", "ode_bosh3"]

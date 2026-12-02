@@ -1,0 +1,8 @@
+id = "normal"
+label = "Normal"
+research_status = "stub"
+
+[names]
+webui = ["normal", "Normal"]
+forge = ["normal", "Normal"]
+comfyui = ["normal"]

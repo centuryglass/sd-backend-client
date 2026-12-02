@@ -1,0 +1,6 @@
+id = "heun_comfy"
+label = "Heun Comfy"
+research_status = "stub"
+
+[names]
+forge = ["Heun Comfy", "heun_comfy"]

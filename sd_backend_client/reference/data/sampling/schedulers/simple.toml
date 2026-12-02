@@ -1,0 +1,8 @@
+id = "simple"
+label = "Simple"
+research_status = "stub"
+
+[names]
+webui = ["simple", "Simple"]
+forge = ["simple", "Simple"]
+comfyui = ["simple"]

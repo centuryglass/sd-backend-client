@@ -1,0 +1,10 @@
+id = "er_sde"
+label = "ER SDE"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `er_sde` by name only; confirm the Forge-family \"ER SDE\" runs the same algorithm.",
+]
+
+[names]
+forge = ["ER SDE", "er_sde"]
+comfyui = ["er_sde"]

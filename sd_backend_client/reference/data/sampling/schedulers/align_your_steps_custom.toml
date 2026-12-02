@@ -1,0 +1,6 @@
+id = "align_your_steps_custom"
+label = "Align Your Steps Custom"
+research_status = "stub"
+
+[names]
+forge = ["align_your_steps_custom", "Align Your Steps Custom"]
