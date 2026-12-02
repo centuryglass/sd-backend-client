@@ -1,6 +1,34 @@
 id = "uni_pc_bh2"
 label = "UniPC BH2"
-research_status = "stub"
+summary = "UniPC tuned for guided sampling; its authors found it better than plain UniPC with prompts, except at very few steps."
+description = """UniPC BH2 is UniPC with a different setting for how each step's update is weighted. The UniPC authors \
+found this form better for guided sampling, the way text-to-image models run, while the default form did better in \
+unguided tests at 5 or 6 steps. It costs the same as UniPC, one model call per step, and adds no noise. ComfyUI lists it as its own sampler; \
+A1111, Forge and reForge expose it as the UniPC variant setting."""
+how_it_works = """UniPC's update includes a function B(h) of the step size. The default, bh1, uses B(h) = h; this form \
+uses B(h) = e^h - 1. Everything else, the predictor, the corrector, and the order of 3 lowered for the first and last \
+steps, matches UniPC."""
+sources = ["unipc_paper", "comfyui_uni_pc", "comfyui_samplers", "a1111_shared_options", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No comparison on Stable Diffusion models shows how much bh2 differs from bh1 in practice; a committed comparison grid would settle its tier.",
+]
+tier = "standard"
+family = "uni_pc"
+variant_of = "uni_pc"
+variant_kinds = ["other"]
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "unipc_paper"
+year = 2023
 
 [names]
 comfyui = ["uni_pc_bh2"]
+
+[[usage.notes]]
+id = "webui_variant_setting"
+text = "In A1111, Forge and reForge, choose UniPC and set the UniPC variant setting to bh2 for the same choice."
+backends = ["webui", "forge"]

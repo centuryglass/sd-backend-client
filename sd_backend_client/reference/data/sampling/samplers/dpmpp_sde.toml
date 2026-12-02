@@ -1,8 +1,65 @@
 id = "dpmpp_sde"
 label = "DPM++ SDE"
-research_status = "stub"
+summary = "A slower sampler that adds noise each step; gives high-quality images in as few as 10 to 15 steps."
+description = """DPM++ SDE runs the model twice per step and adds fresh noise as it goes, so the image does not settle \
+and changes noticeably as the step count changes. In a community comparison it gave the best image quality of the \
+samplers tested, and the guide recommends it with the Karras schedule at 10 to 15 steps when quality matters more than \
+reproducibility. Its noise follows a fixed pattern per seed, so the same settings repeat the same image."""
+how_it_works = """DPM++ SDE is k-diffusion's stochastic form of DPM-Solver++. Each step makes a two-stage move, like \
+DPM++ 2S, with the second model call partway along. Both stages overshoot their target noise level and add noise back. \
+The noise comes from a Brownian tree seeded from the generation seed, so noise at any two noise levels is consistent \
+with one underlying random path. That keeps results repeatable for a given seed even though the sampler is stochastic."""
+sources = ["dpm_solver_pp_paper", "kdiff_sampling", "kdiff_commit_noise_samplers", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "a1111_samplers_kdiffusion", "a1111_shared_options", "sda_samplers_guide", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "Find the discussion or pull request that introduced the sampler for a fuller origin than the k-diffusion commit.",
+]
+tier = "standard"
+base_models = ["sd15"]
+family = "dpmpp_sde"
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "kdiff_commit_noise_samplers"
+year = 2022
 
 [names]
 webui = ["DPM++ SDE", "k_dpmpp_sde"]
 forge = ["DPM++ SDE", "k_dpmpp_sde"]
 comfyui = ["dpmpp_sde"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
+names = { webui = "eta_ancestral", forge = "eta_ancestral", comfyui = "eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { webui = "s_noise", forge = "s_noise", comfyui = "s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "r"
+label = "Midpoint Ratio"
+summary = "Where along each step the second model call is made."
+names = { comfyui = "r" }
+type = "float"
+default = 0.5
+
+[[usage.notes]]
+id = "automatic_karras"
+text = "With the scheduler on Automatic, the WebUI uses the Karras schedule for DPM++ SDE."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "step_range"
+text = "A community guide suggests 10 to 15 steps with the Karras schedule."
+base_models = ["sd15"]

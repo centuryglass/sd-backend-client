@@ -1,8 +1,76 @@
 id = "uni_pc"
 label = "UniPC"
-research_status = "stub"
+summary = "A fast sampler built for very low step counts; a good pick at 20 to 30 steps and usable well below that."
+description = """UniPC is designed to give good images in very few steps, as low as 5 to 10 in its authors' tests, at \
+the same per-step cost as Euler. It adds no noise, so the same seed gives the same image and more steps refine it. A \
+community guide recommends it at 20 to 30 steps alongside DPM++ 2M, and found its image quality slightly behind Euler at \
+low step counts and level with it at high ones. In A1111, Forge and reForge it ignores the scheduler setting."""
+how_it_works = """UniPC, from Zhao et al. (2023), pairs a multistep predictor with a corrector. Each step predicts the \
+next image from the current and earlier clean-image estimates, and once the model has been called at that new point, \
+the corrector uses the fresh estimate to refine the step just taken, at no extra model calls. The default order is 3, \
+lowered for the first and last steps. Its B(h) choice sets the variant: this record is bh1, the backends' default."""
+sources = ["unipc_paper", "comfyui_uni_pc", "comfyui_samplers", "a1111_samplers_timesteps", "a1111_samplers_timesteps_impl", "a1111_shared_options", "neo_samplers_kdiffusion", "neo_samplers_extra", "sda_samplers_guide", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The tier rests on an SD1.5 community comparison; confirm it holds for SDXL and flow models with a committed comparison grid.",
+    "The UniPC paper finds bh2 better for guided sampling, which is how Stable Diffusion runs, yet every backend defaults to bh1; a comparison grid would show whether the default should be bh2.",
+    "A1111, Forge and reForge ignore the scheduler here but Forge Neo and ComfyUI honor it; `usage.ignores` can't be scoped to a backend (noted for #205).",
+]
+tier = "recommended"
+tier_sources = ["sda_samplers_guide"]
+tags = ["low_step_counts"]
+base_models = ["sd15"]
+family = "uni_pc"
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "unipc_paper"
+year = 2023
 
 [names]
 webui = ["UniPC", "unipc"]
 forge = ["UniPC", "unipc"]
 comfyui = ["uni_pc"]
+
+[[usage.settings]]
+id = "variant"
+label = "Variant"
+summary = "The B(h) form: bh1 suits very few steps, bh2 suits guided sampling."
+names = { webui = "uni_pc_variant", forge = "uni_pc_variant" }
+type = "enum"
+default = "bh1"
+choices = ["bh1", "bh2", "vary_coeff"]
+
+[[usage.settings]]
+id = "order"
+label = "Order"
+summary = "How many past steps each step draws on; must be below the step count."
+names = { webui = "uni_pc_order", forge = "uni_pc_order" }
+type = "int"
+default = 3
+range = [1.0, 50.0]
+
+[[usage.settings]]
+id = "skip_type"
+label = "Skip Type"
+summary = "How the WebUI spaces UniPC's steps, in place of the scheduler."
+names = { webui = "uni_pc_skip_type", forge = "uni_pc_skip_type" }
+type = "enum"
+default = "time_uniform"
+choices = ["time_uniform", "time_quadratic", "logSNR"]
+
+[[usage.notes]]
+id = "webui_ignores_scheduler"
+text = "A1111, Forge and reForge space UniPC's steps with the UniPC skip type setting and ignore the scheduler."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "neo_uses_scheduler"
+text = "Forge Neo runs the same UniPC as ComfyUI, which follows the scheduler and ignores the variant, order and skip type settings."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "step_range"
+text = "A community guide suggests 20 to 30 steps."

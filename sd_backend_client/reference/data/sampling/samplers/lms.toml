@@ -1,8 +1,39 @@
 id = "lms"
 label = "LMS"
-research_status = "stub"
+summary = "A classic multistep sampler as fast as Euler; settled less cleanly than Euler in community tests."
+description = """LMS reuses the model's readings from earlier steps to make each new step more accurate, so it costs \
+the same per step as Euler. In a community comparison, LMS with the Karras schedule had trouble settling and stopped \
+at a less refined image than Euler did. It adds no noise, so the same seed gives the same image."""
+how_it_works = """LMS is the linear multistep method, a textbook solver for ordinary differential equations. Instead of \
+extra model calls, each step combines the current direction with up to three earlier ones, weighted by coefficients \
+worked out from the spacing of the noise levels. The first steps use fewer past readings until enough have built up. \
+The last step jumps straight to the model's clean-image prediction."""
+sources = ["kdiff_sampling", "kdiff_commit_initial", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "a1111_samplers_kdiffusion", "sda_samplers_guide", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "Only one community comparison (SD1.5, Karras schedule) judges LMS; a committed comparison grid would settle whether it belongs in the legacy tier.",
+]
+tier = "standard"
+base_models = ["sd15"]
+family = "lms"
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "kdiff_commit_initial"
+year = 2022
 
 [names]
 webui = ["LMS", "k_lms"]
 forge = ["LMS", "k_lms"]
 comfyui = ["lms"]
+
+[[usage.settings]]
+id = "order"
+label = "Order"
+summary = "How many past steps each step draws on."
+names = { comfyui = "order" }
+type = "int"
+default = 4
+range = [1.0, 100.0]

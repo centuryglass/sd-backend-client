@@ -1,8 +1,53 @@
 id = "ddim"
 label = "DDIM"
-research_status = "stub"
+summary = "One of the original Stable Diffusion samplers; still capable at 10 to 15 steps, but newer samplers have replaced it."
+description = """DDIM was one of the two samplers the original Stable Diffusion release shipped with. It adds no noise \
+by default, so the same seed gives the same image. Community guides consider it outdated and replaced by the DPM++ \
+samplers, though one found it gave good image quality in as few as 8 to 15 steps. In the WebUI it spaces its steps \
+evenly and ignores the scheduler setting. In ComfyUI the `ddim` choice runs the Euler sampler."""
+how_it_works = """DDIM, from Song et al. (2020), rebuilds each step from three parts: the model's estimate of the \
+final image, the direction pointing back to the current noisy image, and optional random noise scaled by eta. With eta \
+at 0, the default, it is deterministic. Karras et al. (2022) classify deterministic DDIM's solver as Euler's method, \
+which is why ComfyUI implements it with its Euler sampler."""
+sources = ["ddim_paper", "edm_paper", "comfyui_samplers", "a1111_samplers_timesteps", "a1111_samplers_timesteps_impl", "a1111_shared_options", "neo_samplers_kdiffusion", "sda_samplers_guide", "mccormick_choosing_sampler", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The legacy tier rests on SD1.5 community comparisons; confirm with a committed comparison grid.",
+    "The WebUI form ignores the scheduler but ComfyUI's honors it; `usage.ignores` can't be scoped to a backend (noted for #205).",
+]
+tier = "legacy"
+tier_sources = ["sda_samplers_guide", "mccormick_choosing_sampler"]
+base_models = ["sd15"]
+similar_to = ["euler"]
+family = "ddim"
+category = "first_order"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "ddim_paper"
+year = 2020
 
 [names]
 webui = ["DDIM", "ddim"]
 forge = ["DDIM", "ddim"]
 comfyui = ["ddim"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much random noise each step adds; 0 keeps the sampler deterministic."
+names = { webui = "eta_ddim", forge = "eta_ddim" }
+type = "float"
+default = 0.0
+range = [0.0, 1.0]
+
+[[usage.notes]]
+id = "webui_ignores_scheduler"
+text = "The WebUI spaces DDIM's steps evenly over the model's timesteps and ignores the scheduler setting."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "comfyui_is_euler"
+text = "ComfyUI's ddim runs the Euler sampler, so it gives the same results as euler."
+backends = ["comfyui"]

@@ -1,8 +1,59 @@
 id = "dpm_fast"
 label = "DPM fast"
-research_status = "stub"
+summary = "An early DPM-Solver mode that spends the step count as a fixed model-call budget; did poorly in community tests."
+description = """DPM fast treats the step count as a budget of model calls and spaces its own steps, so the scheduler \
+choice has no effect beyond the start and end noise levels. In a community comparison it settled poorly and gave badly \
+broken images, so the DPM++ samplers are the usual choice instead. In the WebUI it also adds fresh noise each step, so \
+images change as the step count changes."""
+how_it_works = """DPM fast is the fixed-step DPM-Solver from Lu et al. (2022). It divides the run into equal steps in \
+log signal-to-noise terms and solves each with a third-order DPM-Solver step that calls the model three times, finishing \
+with a second- or first-order step to use up the budget exactly. With eta above 0 it moves past each step's target and \
+adds noise back, as an ancestral sampler does."""
+sources = ["dpm_solver_paper", "kdiff_sampling", "kdiff_commit_dpm_solver_fast", "comfyui_k_sampling", "comfyui_samplers", "a1111_samplers_kdiffusion", "a1111_samplers_common", "a1111_shared_options", "sda_samplers_guide", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The legacy tier rests on one SD1.5 community comparison run in the WebUI, where DPM fast runs with eta 1; confirm with a committed grid, including ComfyUI's deterministic form.",
+    "convergent is true for ComfyUI's eta 0 but false for the WebUI's eta 1; the schema holds one value (noted for #205).",
+]
+tier = "legacy"
+tier_sources = ["sda_samplers_guide"]
+base_models = ["sd15"]
+family = "dpm_fast"
+category = "single_step"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "dpm_solver_paper"
+year = 2022
 
 [names]
 webui = ["DPM fast", "k_dpm_fast"]
 forge = ["DPM fast", "k_dpm_fast"]
 comfyui = ["dpm_fast"]
+
+[usage]
+ignores = ["scheduler"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
+names = { webui = "eta_ancestral", forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+range = [0.0, 1.0]
+
+[[usage.notes]]
+id = "steps_are_model_calls"
+text = "The step count sets the total number of model calls; the sampler groups them into its own larger steps."
+
+[[usage.notes]]
+id = "webui_adds_noise"
+text = "The WebUI runs it with the ancestral eta setting (default 1), so it adds noise each step and the image keeps changing as steps rise."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "comfyui_deterministic"
+text = "ComfyUI runs it with eta 0, so it adds no noise and the image settles as steps rise."
+backends = ["comfyui"]

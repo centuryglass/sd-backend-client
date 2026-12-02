@@ -1,10 +1,53 @@
 id = "deis"
 label = "DEIS"
-research_status = "stub"
+summary = "A fast multistep sampler built for low step counts, at Euler's per-step cost."
+description = """DEIS is designed to reach good images in few steps; its authors report high-quality samples in as few \
+as 10 steps. It runs the model once per step, the same cost as Euler, and adds no noise, so the same seed gives the same \
+image and more steps refine it."""
+how_it_works = """DEIS, from Zhang and Chen (2022), solves the denoising equation with an exponential integrator: it \
+handles the part of each step that follows a known formula exactly, and approximates only the part that depends on the \
+model. That approximation fits a curve through the current and up to two earlier model readings, with weights worked \
+out once from the schedule's noise levels. ComfyUI and the Forge-family WebUIs run the same port of the zju-pi \
+diff-sampler code."""
+sources = ["deis_paper", "comfyui_k_sampling", "forge_samplers_kdiffusion", "forge_k_sampling", "reforge_alter_samplers", "reforge_k_sampling", "reforge_shared_options", "recorded_fixtures"]
+research_status = "drafted"
 open_questions = [
-    "Matched to ComfyUI's `deis` by name only; confirm the Forge-family \"DEIS\" runs the same algorithm.",
+    "No comparison on Stable Diffusion models places DEIS against DPM++ 2M or UniPC; a committed comparison grid would settle its tier.",
 ]
+tier = "standard"
+tags = ["low_step_counts"]
+family = "deis"
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "deis_paper"
+year = 2022
 
 [names]
 forge = ["DEIS", "deis"]
 comfyui = ["deis"]
+
+[[usage.settings]]
+id = "max_order"
+label = "Max Order"
+summary = "How many model readings each step draws on."
+names = { forge = "deis_max_order" }
+type = "int"
+default = 3
+range = [1.0, 4.0]
+
+[[usage.settings]]
+id = "mode"
+label = "Coefficient Mode"
+summary = "How the step weights are worked out from the schedule."
+names = { forge = "deis_mode" }
+type = "enum"
+default = "tab"
+choices = ["tab", "newton"]
+
+[[usage.notes]]
+id = "reforge_settings"
+text = "Only reForge exposes the max order and coefficient mode; the other backends fix them at 3 and tab."
+backends = ["forge"]
