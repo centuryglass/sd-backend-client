@@ -1,0 +1,6 @@
+id = "react_cosinusoidal_dynsf"
+label = "React Cosinusoidal DynSF"
+research_status = "stub"
+
+[names]
+forge = ["react_cosinusoidal_dynsf", "React Cosinusoidal DynSF"]

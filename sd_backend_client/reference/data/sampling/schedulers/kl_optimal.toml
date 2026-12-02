@@ -1,0 +1,8 @@
+id = "kl_optimal"
+label = "KL Optimal"
+research_status = "stub"
+
+[names]
+webui = ["kl_optimal", "KL Optimal"]
+forge = ["kl_optimal", "KL Optimal"]
+comfyui = ["kl_optimal"]

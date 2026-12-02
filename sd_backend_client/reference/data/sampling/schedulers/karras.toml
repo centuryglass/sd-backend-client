@@ -1,0 +1,8 @@
+id = "karras"
+label = "Karras"
+research_status = "stub"
+
+[names]
+webui = ["karras", "Karras"]
+forge = ["karras", "Karras"]
+comfyui = ["karras"]

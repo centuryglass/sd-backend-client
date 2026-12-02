@@ -1,0 +1,6 @@
+id = "dpmpp_3m_dy"
+label = "DPM++ 3M DY"
+research_status = "stub"
+
+[names]
+forge = ["DPM++ 3M DY", "dpmpp_3m_dy"]

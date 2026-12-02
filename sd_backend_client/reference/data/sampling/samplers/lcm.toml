@@ -1,0 +1,8 @@
+id = "lcm"
+label = "LCM"
+research_status = "stub"
+
+[names]
+webui = ["LCM", "k_lcm"]
+forge = ["LCM", "k_lcm"]
+comfyui = ["lcm"]

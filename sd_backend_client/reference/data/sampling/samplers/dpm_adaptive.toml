@@ -1,0 +1,8 @@
+id = "dpm_adaptive"
+label = "DPM adaptive"
+research_status = "stub"
+
+[names]
+webui = ["DPM adaptive", "k_dpm_ad"]
+forge = ["DPM adaptive", "k_dpm_ad"]
+comfyui = ["dpm_adaptive"]

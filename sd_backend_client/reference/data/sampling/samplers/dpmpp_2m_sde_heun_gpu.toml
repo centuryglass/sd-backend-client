@@ -1,0 +1,6 @@
+id = "dpmpp_2m_sde_heun_gpu"
+label = "DPM++ 2M SDE Heun GPU"
+research_status = "stub"
+
+[names]
+comfyui = ["dpmpp_2m_sde_heun_gpu"]

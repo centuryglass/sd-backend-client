@@ -1,0 +1,6 @@
+id = "res_solver"
+label = "RES Solver"
+research_status = "stub"
+
+[names]
+forge = ["RES Solver", "res_solver"]

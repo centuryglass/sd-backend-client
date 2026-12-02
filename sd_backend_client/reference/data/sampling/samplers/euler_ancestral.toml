@@ -1,0 +1,8 @@
+id = "euler_ancestral"
+label = "Euler a"
+research_status = "stub"
+
+[names]
+webui = ["Euler a", "k_euler_a", "k_euler_ancestral"]
+forge = ["Euler a", "k_euler_a", "k_euler_ancestral"]
+comfyui = ["euler_ancestral"]

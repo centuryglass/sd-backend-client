@@ -1,0 +1,6 @@
+id = "custom_sampler"
+label = "Custom Sampler"
+research_status = "stub"
+
+[names]
+forge = ["Custom Sampler", "custom_sampler"]

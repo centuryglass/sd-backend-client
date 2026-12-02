@@ -1,0 +1,7 @@
+id = "ddpm"
+label = "DDPM"
+research_status = "stub"
+
+[names]
+forge = ["DDPM", "ddpm"]
+comfyui = ["ddpm"]

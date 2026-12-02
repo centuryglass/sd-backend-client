@@ -1,0 +1,6 @@
+id = "invcosinusoidal_sf"
+label = "Invcosinusoidal SF"
+research_status = "stub"
+
+[names]
+forge = ["invcosinusoidal_sf", "Invcosinusoidal SF"]

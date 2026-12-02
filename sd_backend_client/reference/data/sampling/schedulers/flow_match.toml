@@ -1,0 +1,6 @@
+id = "flow_match"
+label = "Flow Match"
+research_status = "stub"
+
+[names]
+forge = ["flow_match", "FlowMatchEulerDiscrete"]

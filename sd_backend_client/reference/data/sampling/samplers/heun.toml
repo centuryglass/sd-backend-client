@@ -1,0 +1,8 @@
+id = "heun"
+label = "Heun"
+research_status = "stub"
+
+[names]
+webui = ["Heun", "k_heun"]
+forge = ["Heun", "k_heun"]
+comfyui = ["heun"]

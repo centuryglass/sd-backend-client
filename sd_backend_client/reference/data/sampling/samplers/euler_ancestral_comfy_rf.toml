@@ -1,0 +1,6 @@
+id = "euler_ancestral_comfy_rf"
+label = "Euler A Comfy RF"
+research_status = "stub"
+
+[names]
+forge = ["Euler A Comfy RF", "euler_ancestral_comfy_RF"]

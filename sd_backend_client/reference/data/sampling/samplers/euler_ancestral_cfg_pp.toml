@@ -1,0 +1,11 @@
+id = "euler_ancestral_cfg_pp"
+label = "Euler a CFG++"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `euler_ancestral_cfg_pp` by name only; confirm the Forge-family \"Euler a CFG++\" runs the same algorithm.",
+    "Matched to ComfyUI's `euler_ancestral_cfg_pp` by name only; confirm the Forge-family \"Euler Ancestral CFG++\" runs the same algorithm.",
+]
+
+[names]
+forge = ["Euler a CFG++", "euler_ancestral_cfg_pp", "Euler Ancestral CFG++"]
+comfyui = ["euler_ancestral_cfg_pp"]

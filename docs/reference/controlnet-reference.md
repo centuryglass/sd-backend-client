@@ -71,6 +71,8 @@ The text is English only.
 ::: sd_backend_client.PreprocessorHardware
 
 ::: sd_backend_client.PreprocessorSetting
+    options:
+      inherited_members: true
 
 ::: sd_backend_client.AnnotatorFile
 

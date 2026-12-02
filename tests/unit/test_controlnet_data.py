@@ -4,12 +4,8 @@ The schema is `sd_backend_client/reference/controlnet_records.py` and the cross-
 `scripts/controlnet_data.py`; this file runs them, and checks the data against `fixtures/recorded/` so a new recording
 with an unknown preprocessor or model fails here. `test_controlnet_reference.py` covers the lookup API.
 """
-import importlib.util
 import json
 import re
-import sys
-from pathlib import Path
-from types import ModuleType
 
 import pytest
 from pydantic import ValidationError
@@ -19,8 +15,7 @@ from sd_backend_client.reference.controlnet_records import BACKENDS
 from sd_backend_client.reference.controlnet_reference import ControlNetReference, load_records
 
 from .recorded_replay import RECORDED_DIR
-
-SCRIPT_PATH = Path(__file__).resolve().parents[2] / 'scripts' / 'controlnet_data.py'
+from .script_import import load_script
 
 # Names the recorded servers list among preprocessors that aren't preprocessors, so no record covers them.
 NOT_PREPROCESSORS = {
@@ -47,17 +42,7 @@ WEBUI_MODEL_NAME = re.compile(r'^(?P<stem>.*?)(?: \[(?P<hash>[0-9a-f]{8})\])?$')
 WEIGHT_EXTENSION = re.compile(r'\.(safetensors|pth|ckpt|bin)$')
 
 
-def _load_script() -> ModuleType:
-    """Import `scripts/controlnet_data.py`, which isn't on the import path."""
-    spec = importlib.util.spec_from_file_location('controlnet_data', SCRIPT_PATH)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
-
-
-controlnet_data = _load_script()
+controlnet_data = load_script('controlnet_data')
 
 
 @pytest.fixture(scope='module', name='data')

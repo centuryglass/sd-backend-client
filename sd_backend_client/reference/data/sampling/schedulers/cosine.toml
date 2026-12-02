@@ -1,0 +1,6 @@
+id = "cosine"
+label = "Cosine"
+research_status = "stub"
+
+[names]
+forge = ["cosine", "Cosine"]

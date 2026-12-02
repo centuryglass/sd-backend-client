@@ -1,0 +1,6 @@
+id = "euler_smea_dy_cfg_pp"
+label = "Euler SMEA DY CFG++"
+research_status = "stub"
+
+[names]
+forge = ["Euler SMEA DY CFG++", "euler_smea_dy_cfg_pp"]

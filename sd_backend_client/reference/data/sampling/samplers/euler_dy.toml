@@ -1,0 +1,6 @@
+id = "euler_dy"
+label = "Euler Dy"
+research_status = "stub"
+
+[names]
+forge = ["Euler Dy", "k_euler_dy"]

@@ -1,0 +1,10 @@
+id = "seeds_3"
+label = "SEEDS 3 DP"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `seeds_3` by name only; confirm the Forge-family \"SEEDS 3 DP\" runs the same algorithm.",
+]
+
+[names]
+forge = ["SEEDS 3 DP", "SEEDS_3"]
+comfyui = ["seeds_3"]

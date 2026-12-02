@@ -1,0 +1,6 @@
+id = "dpmpp_3m_sde_comfy"
+label = "DPM++ 3M SDE Comfy"
+research_status = "stub"
+
+[names]
+forge = ["DPM++ 3M SDE Comfy", "dpmpp_3m_sde_comfy"]

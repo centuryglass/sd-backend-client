@@ -1,0 +1,10 @@
+id = "ipndm_v"
+label = "IPNDM_V"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `ipndm_v` by name only; confirm the Forge-family \"IPNDM_V\" runs the same algorithm.",
+]
+
+[names]
+forge = ["IPNDM_V", "ipndm_v"]
+comfyui = ["ipndm_v"]

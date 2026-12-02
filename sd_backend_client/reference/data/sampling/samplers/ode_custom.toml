@@ -1,0 +1,6 @@
+id = "ode_custom"
+label = "ODE Custom"
+research_status = "stub"
+
+[names]
+forge = ["ODE Custom", "ode_custom"]

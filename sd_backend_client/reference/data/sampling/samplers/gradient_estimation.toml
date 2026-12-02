@@ -1,0 +1,10 @@
+id = "gradient_estimation"
+label = "Gradient Estimation"
+research_status = "stub"
+open_questions = [
+    "Matched to ComfyUI's `gradient_estimation` by name only; confirm the Forge-family \"Gradient Estimation\" runs the same algorithm.",
+]
+
+[names]
+forge = ["Gradient Estimation", "gradient_estimation"]
+comfyui = ["gradient_estimation"]

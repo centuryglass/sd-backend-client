@@ -1,0 +1,8 @@
+id = "dpm_fast"
+label = "DPM fast"
+research_status = "stub"
+
+[names]
+webui = ["DPM fast", "k_dpm_fast"]
+forge = ["DPM fast", "k_dpm_fast"]
+comfyui = ["dpm_fast"]

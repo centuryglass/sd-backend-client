@@ -1,0 +1,7 @@
+id = "plms"
+label = "PLMS"
+research_status = "stub"
+
+[names]
+webui = ["PLMS", "plms"]
+forge = ["PLMS", "plms"]

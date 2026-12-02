@@ -1,0 +1,6 @@
+id = "euler_negative"
+label = "Euler Negative"
+research_status = "stub"
+
+[names]
+forge = ["Euler Negative", "k_euler_negative"]

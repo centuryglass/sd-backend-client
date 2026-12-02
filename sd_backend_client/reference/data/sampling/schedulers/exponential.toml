@@ -1,0 +1,8 @@
+id = "exponential"
+label = "Exponential"
+research_status = "stub"
+
+[names]
+webui = ["exponential", "Exponential"]
+forge = ["exponential", "Exponential"]
+comfyui = ["exponential"]

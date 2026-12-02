@@ -1,0 +1,8 @@
+id = "uni_pc"
+label = "UniPC"
+research_status = "stub"
+
+[names]
+webui = ["UniPC", "unipc"]
+forge = ["UniPC", "unipc"]
+comfyui = ["uni_pc"]

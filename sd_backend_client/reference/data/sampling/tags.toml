@@ -1,0 +1,38 @@
+# The tag vocabulary for sampler and scheduler records, keyed by tag id. A record's `tags` may only name ids from
+# here. `derived` tags are worked out from traits by `DERIVED_TAG_RULES` in `sampling_records.py`, so records never
+# list them; the rest are hand-assigned, and a judgement tag needs a source as a tier does. See README.md, "Tags".
+
+[stochastic]
+label = "Stochastic"
+summary = "Adds fresh noise every step, so the image keeps changing as the step count rises."
+applies_to = ["sampler"]
+derived = true
+
+[slower_steps]
+label = "Slower Steps"
+summary = "Runs the model more than once per step, so each step takes longer than with most samplers."
+applies_to = ["sampler"]
+derived = true
+
+[needs_distilled_model]
+label = "Needs a Distilled Model"
+summary = "Works only with a distilled model or LoRA, such as LCM, TCD, Lightning, Turbo or Hyper."
+applies_to = ["sampler", "scheduler"]
+derived = true
+
+[needs_flow_model]
+label = "Needs a Flow Model"
+summary = "Made for rectified-flow models such as SD3 and Flux."
+applies_to = ["sampler", "scheduler"]
+derived = true
+
+[ignores_steps]
+label = "Ignores Step Count"
+summary = "Chooses its own number of steps, so the step setting has no effect."
+applies_to = ["sampler"]
+derived = true
+
+[low_step_counts]
+label = "Good at Low Step Counts"
+summary = "Gives usable images with fewer steps than most samplers need."
+applies_to = ["sampler", "scheduler"]

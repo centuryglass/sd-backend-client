@@ -1,0 +1,8 @@
+id = "euler"
+label = "Euler"
+research_status = "stub"
+
+[names]
+webui = ["Euler", "k_euler"]
+forge = ["Euler", "k_euler"]
+comfyui = ["euler"]

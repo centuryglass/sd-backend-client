@@ -1,0 +1,7 @@
+id = "restart"
+label = "Restart"
+research_status = "stub"
+
+[names]
+webui = ["Restart", "restart"]
+forge = ["Restart", "restart"]

@@ -1,0 +1,7 @@
+id = "polyexponential"
+label = "Polyexponential"
+research_status = "stub"
+
+[names]
+webui = ["polyexponential", "Polyexponential"]
+forge = ["polyexponential", "Polyexponential"]

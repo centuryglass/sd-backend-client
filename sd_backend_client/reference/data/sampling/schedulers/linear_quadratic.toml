@@ -1,0 +1,7 @@
+id = "linear_quadratic"
+label = "Linear Quadratic"
+research_status = "stub"
+
+[names]
+forge = ["linear_quadratic", "Linear Quadratic"]
+comfyui = ["linear_quadratic"]
