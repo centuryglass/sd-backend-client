@@ -2,6 +2,7 @@
 import logging
 from typing import Optional
 
+from sd_backend_client.api.shared_data.controlnet.controlnet_descriptions import describe_preprocessor
 from sd_backend_client.api.shared_data.controlnet.controlnet_preprocessor import ControlNetPreprocessor, ParameterDef
 from sd_backend_client.api.webui.controlnet_webui_constants import RESIZE_MODE_PARAM_KEY, RESIZE_MODE_LABEL, \
     RESIZE_MODE_DEFAULT, \
@@ -105,7 +106,10 @@ def get_all_preprocessors(preprocessor_names: list[str],
                                                max_val=threshold_def.max,
                                                step_val=threshold_def.step))
         # create preprocessor:
-        preprocessor = ControlNetPreprocessor(name=preprocessor_name, parameters=parameters)
+        # The client can't tell A1111 from the Forge family, so both name sets are searched.
+        preprocessor = ControlNetPreprocessor(name=preprocessor_name, parameters=parameters,
+                                              description=describe_preprocessor(preprocessor_name,
+                                                                                ('webui', 'forge')))
         if preprocessor_details is not None and preprocessor_name in preprocessor_details:
             preprocessor.model_free = preprocessor_details[preprocessor_name].model_free
         else:

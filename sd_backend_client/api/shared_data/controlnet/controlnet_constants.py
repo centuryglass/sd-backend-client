@@ -18,6 +18,13 @@ class ControlTypeDef(TypedDict):
     model_list: list[str]
     default_option: str
     default_model: str
+    description: NotRequired[str]
+    """One sentence on the control type, suited to a tooltip, or '' when nothing describes it, as for `All`.
+
+    Always present in `Backend.get_controlnet_type_categories` results, and absent in the WebUI's
+    /controlnet/control_types response, which this type also parses. The text is the `summary` of the record
+    `find_control_type` returns, which also holds a label and longer usage notes.
+    """
 
 
 class StaticControlTypeDef(TypedDict):

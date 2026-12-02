@@ -15,7 +15,7 @@
     "fixme": 2
   },
   "sd_backend_client/api/comfyui/controlnet_comfyui_utils.py": {
-    "inconsistent-quotes": 2,
+    "inconsistent-quotes": 1,
     "unused-variable": 1
   },
   "sd_backend_client/api/comfyui_webservice.py": {
