@@ -1,8 +1,36 @@
 id = "heun"
 label = "Heun"
-research_status = "stub"
+summary = "A more accurate Euler that runs the model twice per step; use about half the steps you would give Euler."
+description = """Heun improves on Euler by checking each step and correcting it, so it reaches a settled image in fewer \
+steps. The check costs a second model run, so each step takes about twice as long as an Euler step. Compare it with \
+Euler at double the step count: Heun at 15 steps costs about the same as Euler at 30. It adds no noise, so the image \
+settles as steps rise."""
+how_it_works = """Heun's method is a second-order solver for the denoising equation. Each step first takes an Euler \
+step to the next noise level, asks the model again at that point, and then averages the two directions to take the real \
+step. The last step, down to zero noise, is a plain Euler step. Karras et al. (2022) found it a good trade between \
+accuracy and model evaluations, reaching the same quality as Euler with fewer evaluations."""
+sources = ["edm_paper", "kdiff_sampling", "comfyui_k_sampling", "a1111_samplers_kdiffusion", "a1111_shared_options", "sda_samplers_guide", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "heun"
+category = "single_step"
+convergent = true
+model_calls_per_step = 2
+
+[origin]
+source = "edm_paper"
+year = 2022
 
 [names]
 webui = ["Heun", "k_heun"]
 forge = ["Heun", "k_heun"]
 comfyui = ["heun"]
+
+[[usage.settings]]
+id = "s_churn"
+label = "Sigma Churn"
+summary = "Adds noise back at each step; 0 keeps the sampler deterministic."
+names = { webui = "s_churn", forge = "s_churn" }
+type = "float"
+default = 0.0
+range = [0.0, 100.0]

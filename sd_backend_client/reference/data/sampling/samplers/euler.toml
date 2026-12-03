@@ -1,8 +1,48 @@
 id = "euler"
 label = "Euler"
-research_status = "stub"
+summary = "A simple, fast sampler whose image settles as steps rise; a dependable default for most models."
+description = """Euler is the simplest sampler: each step looks at the model's prediction once and moves straight toward it. \
+It adds no noise, so the same seed gives the same image, and raising the step count refines that image instead of \
+changing it. Images tend to be a little softer and less detailed than with DPM++ 2M at the same step count, which can \
+also mean fewer defects. It is a good choice when you want something predictable, and a baseline for comparing other \
+samplers."""
+how_it_works = """Euler treats denoising as an ordinary differential equation and solves it with Euler's method, the \
+first-order textbook solver. At each step it asks the model for the clean image, works out the direction from the \
+current noisy image toward it, and takes one straight step to the next noise level. k-diffusion implements Algorithm 2 \
+of Karras et al. (2022) with its optional noise injection (churn) turned off by default. ComfyUI's `ddim` sampler runs \
+this same function."""
+sources = ["edm_paper", "kdiff_sampling", "comfyui_k_sampling", "comfyui_samplers", "a1111_samplers_kdiffusion", "a1111_shared_options", "sda_samplers_guide", "mccormick_choosing_sampler", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The tier rests on community comparisons made with SD1.5 models; confirm it holds for SDXL and flow models with a committed comparison grid.",
+]
+tier = "recommended"
+tier_sources = ["mccormick_choosing_sampler", "sda_samplers_guide"]
+base_models = ["sd15"]
+similar_to = ["ddim"]
+family = "euler"
+category = "first_order"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "edm_paper"
+year = 2022
 
 [names]
 webui = ["Euler", "k_euler"]
 forge = ["Euler", "k_euler"]
 comfyui = ["euler"]
+
+[[usage.settings]]
+id = "s_churn"
+label = "Sigma Churn"
+summary = "Adds noise back at each step; 0 keeps the sampler deterministic."
+names = { webui = "s_churn", forge = "s_churn" }
+type = "float"
+default = 0.0
+range = [0.0, 100.0]
+
+[[usage.notes]]
+id = "softer_detail"
+text = "Gives softer, less detailed images than DPM++ 2M at the same step count, which can also mean fewer defects."

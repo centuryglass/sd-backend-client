@@ -1,6 +1,28 @@
 id = "ddpm"
 label = "DDPM"
-research_status = "stub"
+summary = "The original diffusion sampling method, which adds fresh noise each step; needs many steps and rarely suits everyday use."
+description = """DDPM is the sampling method from the paper that started diffusion models. It adds fresh random noise \
+at every step, so the image never fully settles and changes with the step count. Later samplers were built to need \
+far fewer steps: DDIM's authors report comparable images 10 to 50 times faster than DDPM."""
+how_it_works = """DDPM, from Ho et al. (2020), runs the diffusion process backwards one step at a time. Each step uses \
+the model's noise prediction to estimate the slightly less noisy image, then adds a fresh draw of random noise sized to \
+the gap between the two noise levels. ComfyUI and the Forge-family WebUIs run it on the scheduler's noise levels like \
+the other k-diffusion samplers, converting each level to the matching DDPM step."""
+sources = ["ddpm_paper", "ddim_paper", "comfyui_k_sampling", "forge_alter_samplers", "reforge_alter_samplers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source compares DDPM with other samplers at everyday step counts; a committed comparison grid would show whether it belongs in the legacy tier.",
+    "The step-conversion formula assumes a noise-prediction model; check whether it works on flow models such as SD3 and Flux.",
+]
+tier = "standard"
+family = "ddpm"
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "ddpm_paper"
+year = 2020
 
 [names]
 forge = ["DDPM", "ddpm"]

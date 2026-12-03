@@ -1,2 +1,295 @@
 # Every source the sampler and scheduler records cite, keyed by source id. Entries follow the ControlNet
 # README's "Sources" rules; see README.md, "Sources".
+
+# Papers
+
+[ddpm_paper]
+title = "Denoising Diffusion Probabilistic Models (Ho, Jain and Abbeel, 2020)"
+url = "https://arxiv.org/abs/2006.11239"
+kind = "paper"
+accessed = "2026-12-02"
+
+[ddim_paper]
+title = "Denoising Diffusion Implicit Models (Song, Meng and Ermon, 2020)"
+url = "https://arxiv.org/abs/2010.02502"
+kind = "paper"
+accessed = "2026-12-02"
+
+[pndm_paper]
+title = "Pseudo Numerical Methods for Diffusion Models on Manifolds (Liu et al., 2022)"
+url = "https://arxiv.org/abs/2202.09778"
+kind = "paper"
+accessed = "2026-12-02"
+
+[deis_paper]
+title = "Fast Sampling of Diffusion Models with Exponential Integrator (Zhang and Chen, 2022)"
+url = "https://arxiv.org/abs/2204.13902"
+kind = "paper"
+accessed = "2026-12-02"
+
+[edm_paper]
+title = "Elucidating the Design Space of Diffusion-Based Generative Models (Karras et al., 2022)"
+url = "https://arxiv.org/abs/2206.00364"
+kind = "paper"
+accessed = "2026-12-02"
+
+[dpm_solver_paper]
+title = "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps (Lu et al., 2022)"
+url = "https://arxiv.org/abs/2206.00927"
+kind = "paper"
+accessed = "2026-12-02"
+
+[dpm_solver_pp_paper]
+title = "DPM-Solver++: Fast Solver for Guided Sampling of Diffusion Probabilistic Models (Lu et al., 2022)"
+url = "https://arxiv.org/abs/2211.01095"
+kind = "paper"
+accessed = "2026-12-02"
+
+[unipc_paper]
+title = "UniPC: A Unified Predictor-Corrector Framework for Fast Sampling of Diffusion Models (Zhao et al., 2023)"
+url = "https://arxiv.org/abs/2302.04867"
+kind = "paper"
+accessed = "2026-12-02"
+
+[diff_sampler_readme]
+title = "diff-sampler README: solver table (zju-pi)"
+url = "https://github.com/zju-pi/diff-sampler"
+kind = "official_docs"
+accessed = "2026-12-02"
+
+# Community guides: usage and tier advice only
+
+[sda_samplers_guide]
+title = "Stable Diffusion Samplers: A Comprehensive Guide (Stable Diffusion Art)"
+url = "https://stable-diffusion-art.com/samplers/"
+kind = "tutorial"
+accessed = "2026-12-02"
+
+[mccormick_choosing_sampler]
+title = "Choosing a Sampler for Stable Diffusion (mccormickml.com, 2023)"
+url = "https://mccormickml.com/2023/04/11/choosing-stable-diffusion-sampler"
+kind = "tutorial"
+accessed = "2026-12-02"
+
+# k-diffusion: the code A1111 pins, and the commits that added each sampler
+
+[kdiff_sampling]
+title = "k-diffusion samplers (the version A1111 pins)"
+url = "https://github.com/crowsonkb/k-diffusion/blob/ab527a9a6d347f364e3d185ba6d714e22d80cb3c/k_diffusion/sampling.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "k-diffusion"
+commit = "ab527a9a6d347f364e3d185ba6d714e22d80cb3c"
+path = "k_diffusion/sampling.py"
+
+[kdiff_commit_initial]
+title = "k-diffusion commit: Initial commit"
+url = "https://github.com/crowsonkb/k-diffusion/commit/e95849c23340e78c4bca5ef6cea6dd60611acad8"
+kind = "repo_code"
+accessed = "2026-12-02"
+
+[kdiff_commit_dpm_solver_inspired]
+title = "k-diffusion commit: Add DPM-Solver inspired samplers"
+url = "https://github.com/crowsonkb/k-diffusion/commit/3c2435edbd61fa36922547446273662cd4cd0931"
+kind = "repo_code"
+accessed = "2026-12-02"
+
+[kdiff_commit_dpm_solver_fast]
+title = "k-diffusion commit: Add DPM-Solver-Fast and adaptive step size DPM-Solvers"
+url = "https://github.com/crowsonkb/k-diffusion/commit/a7ec1974d4ccb394c2dca275f42cd97490618924"
+kind = "repo_code"
+accessed = "2026-12-02"
+
+[kdiff_commit_dpmpp_2s_2m]
+title = "k-diffusion commit: Add DPM-Solver++(2S) and (2M)"
+url = "https://github.com/crowsonkb/k-diffusion/commit/2d2240ba480d4b6096497252d164bb06345fe61a"
+kind = "repo_code"
+accessed = "2026-12-02"
+
+[kdiff_commit_noise_samplers]
+title = "k-diffusion commit: Noise samplers (#46)"
+url = "https://github.com/crowsonkb/k-diffusion/commit/7621f11f786ec17119ae9cac8e88971b822a4bbe"
+kind = "repo_code"
+accessed = "2026-12-02"
+
+[kdiff_commit_dpmpp_2m_sde]
+title = "k-diffusion commit: Add DPM-Solver++(2M) SDE"
+url = "https://github.com/crowsonkb/k-diffusion/commit/962d62bc73444d005e5828f11ae5b053f287e12e"
+kind = "repo_code"
+accessed = "2026-12-02"
+
+[kdiff_commit_dpmpp_3m_sde]
+title = "k-diffusion commit: Add DPM-Solver++(3M) SDE"
+url = "https://github.com/crowsonkb/k-diffusion/commit/e9b1edc9aebc6f66483127a1b33427d78f99cee7"
+kind = "repo_code"
+accessed = "2026-12-02"
+
+# ComfyUI
+
+[comfyui_k_sampling]
+title = "ComfyUI k-diffusion samplers"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/46493d824fd7eac25a741e505159e4c9e0ef0ebd/comfy/k_diffusion/sampling.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "ComfyUI"
+commit = "46493d824fd7eac25a741e505159e4c9e0ef0ebd"
+path = "comfy/k_diffusion/sampling.py"
+
+[comfyui_samplers]
+title = "ComfyUI sampler names and KSampler dispatch"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/46493d824fd7eac25a741e505159e4c9e0ef0ebd/comfy/samplers.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "ComfyUI"
+commit = "46493d824fd7eac25a741e505159e4c9e0ef0ebd"
+path = "comfy/samplers.py"
+
+[comfyui_uni_pc]
+title = "ComfyUI UniPC sampler"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/46493d824fd7eac25a741e505159e4c9e0ef0ebd/comfy/extra_samplers/uni_pc.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "ComfyUI"
+commit = "46493d824fd7eac25a741e505159e4c9e0ef0ebd"
+path = "comfy/extra_samplers/uni_pc.py"
+
+[comfyui_custom_sampler_nodes]
+title = "ComfyUI custom sampler nodes and their inputs"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/46493d824fd7eac25a741e505159e4c9e0ef0ebd/comfy_extras/nodes_custom_sampler.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "ComfyUI"
+commit = "46493d824fd7eac25a741e505159e4c9e0ef0ebd"
+path = "comfy_extras/nodes_custom_sampler.py"
+
+# AUTOMATIC1111 WebUI
+
+[a1111_samplers_kdiffusion]
+title = "stable-diffusion-webui k-diffusion sampler table and sigma setup"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_kdiffusion.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_kdiffusion.py"
+
+[a1111_samplers_timesteps]
+title = "stable-diffusion-webui timestep sampler table (DDIM, PLMS, UniPC)"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_timesteps.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_timesteps.py"
+
+[a1111_samplers_timesteps_impl]
+title = "stable-diffusion-webui DDIM, PLMS and UniPC implementations"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_timesteps_impl.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_timesteps_impl.py"
+
+[a1111_samplers_common]
+title = "stable-diffusion-webui sampler base class (eta handling)"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_common.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_common.py"
+
+[a1111_shared_options]
+title = "stable-diffusion-webui sampler settings"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/shared_options.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/shared_options.py"
+
+# Forge-family WebUIs
+
+[forge_samplers_kdiffusion]
+title = "Stable Diffusion WebUI Forge sampler table"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/sd_samplers_kdiffusion.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/sd_samplers_kdiffusion.py"
+
+[forge_alter_samplers]
+title = "Stable Diffusion WebUI Forge extra samplers (DDPM)"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules_forge/alter_samplers.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules_forge/alter_samplers.py"
+
+[forge_k_sampling]
+title = "Stable Diffusion WebUI Forge k-diffusion copy"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/k_diffusion/sampling.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "k_diffusion/sampling.py"
+
+[reforge_alter_samplers]
+title = "reForge extra sampler table"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules_forge/forge_alter_samplers.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "modules_forge/forge_alter_samplers.py"
+
+[reforge_k_sampling]
+title = "reForge k-diffusion samplers"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/ldm_patched/k_diffusion/sampling.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "ldm_patched/k_diffusion/sampling.py"
+
+[reforge_shared_options]
+title = "reForge sampler settings"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules/shared_options.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "modules/shared_options.py"
+
+[neo_samplers_kdiffusion]
+title = "Forge Neo sampler table"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/modules/sd_samplers_kdiffusion.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "sd-webui-forge-classic (Forge Neo)"
+commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
+path = "modules/sd_samplers_kdiffusion.py"
+
+[neo_samplers_extra]
+title = "Forge Neo extra samplers (UniPC)"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/modules/sd_samplers_extra.py"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "sd-webui-forge-classic (Forge Neo)"
+commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
+path = "modules/sd_samplers_extra.py"
+
+# This repository
+
+[recorded_fixtures]
+title = "Recorded server responses (sd-backend-client test fixtures)"
+url = "https://github.com/centuryglass/sd-backend-client/tree/420751bd81022efafb3059ad4c4f2f34973ce180/tests/unit/fixtures/recorded/"
+kind = "local_code"
+accessed = "2026-12-02"
+project = "sd-backend-client"
+commit = "420751bd81022efafb3059ad4c4f2f34973ce180"
+path = "tests/unit/fixtures/recorded/"

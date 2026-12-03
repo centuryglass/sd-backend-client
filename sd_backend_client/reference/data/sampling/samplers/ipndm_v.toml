@@ -1,10 +1,42 @@
 id = "ipndm_v"
 label = "IPNDM_V"
-research_status = "stub"
+summary = "IPNDM with weights adjusted to uneven step sizes; scored worse than IPNDM in its own authors' benchmarks."
+description = """IPNDM_V is the variable-step form of IPNDM. Where IPNDM uses fixed weights that assume evenly sized \
+steps, this form recomputes them from the actual spacing of the schedule's noise levels. It costs the same, one model \
+call per step, and adds no noise. In the diff-sampler benchmarks it came from, it scored worse than IPNDM at every step \
+count listed."""
+how_it_works = """Like IPNDM, each step combines the current direction with up to three earlier ones, raising the \
+order as history builds up. The weights are the variable-step Adams-Bashforth coefficients, worked out each step from \
+the sizes of the current and previous steps. ComfyUI's code is taken from the zju-pi diff-sampler project, and the \
+Forge-family WebUIs run the same port."""
+sources = ["diff_sampler_readme", "comfyui_k_sampling", "forge_samplers_kdiffusion", "forge_k_sampling", "reforge_alter_samplers", "reforge_k_sampling", "reforge_shared_options", "recorded_fixtures"]
+research_status = "drafted"
 open_questions = [
-    "Matched to ComfyUI's `ipndm_v` by name only; confirm the Forge-family \"IPNDM_V\" runs the same algorithm.",
+    "Find where the variable-step form was introduced; the diff-sampler README lists it without a citation, so origin is unset.",
+    "The diff-sampler benchmarks are not Stable Diffusion text-to-image runs; a committed comparison grid would show whether the legacy or experimental tier fits.",
 ]
+tier = "standard"
+family = "ipndm"
+variant_of = "ipndm"
+variant_kinds = ["other"]
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
 
 [names]
 forge = ["IPNDM_V", "ipndm_v"]
 comfyui = ["ipndm_v"]
+
+[[usage.settings]]
+id = "max_order"
+label = "Max Order"
+summary = "How many model readings each step draws on."
+names = { forge = "ipndm_v_max_order" }
+type = "int"
+default = 4
+range = [1.0, 4.0]
+
+[[usage.notes]]
+id = "reforge_settings"
+text = "Only reForge exposes the max order; the other backends fix it at 4."
+backends = ["forge"]

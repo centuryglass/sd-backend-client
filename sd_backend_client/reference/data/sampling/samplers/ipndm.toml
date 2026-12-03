@@ -1,10 +1,43 @@
 id = "ipndm"
 label = "IPNDM"
-research_status = "stub"
+summary = "An improved PLMS-style multistep sampler at Euler's per-step cost; aimed at low step counts."
+description = """IPNDM is an improved form of the PNDM method behind PLMS. It runs the model once per step, the same \
+cost as Euler, and drops the extra model calls PLMS spends getting started. It adds no noise, so the same seed gives the \
+same image and more steps refine it."""
+how_it_works = """IPNDM was proposed in the DEIS paper (Zhang and Chen, 2022) as an improved PNDM that avoids its \
+expensive warm-up. Each step combines the current direction with up to three earlier ones using fixed Adams-Bashforth \
+weights, starting from a plain Euler step and raising the order as history builds up. The last step jumps straight to \
+the model's clean-image prediction. ComfyUI and the Forge-family WebUIs run the same port of the zju-pi diff-sampler \
+code."""
+sources = ["deis_paper", "pndm_paper", "diff_sampler_readme", "comfyui_k_sampling", "forge_samplers_kdiffusion", "forge_k_sampling", "reforge_alter_samplers", "reforge_k_sampling", "reforge_shared_options", "recorded_fixtures"]
+research_status = "drafted"
 open_questions = [
-    "Matched to ComfyUI's `ipndm` by name only; confirm the Forge-family \"IPNDM\" runs the same algorithm.",
+    "No comparison on Stable Diffusion models places IPNDM against DPM++ 2M or UniPC; a committed comparison grid would settle its tier and the low_step_counts tag.",
 ]
+tier = "standard"
+family = "ipndm"
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "deis_paper"
+year = 2022
 
 [names]
 forge = ["IPNDM", "ipndm"]
 comfyui = ["ipndm"]
+
+[[usage.settings]]
+id = "max_order"
+label = "Max Order"
+summary = "How many model readings each step draws on."
+names = { forge = "ipndm_max_order" }
+type = "int"
+default = 4
+range = [1.0, 4.0]
+
+[[usage.notes]]
+id = "reforge_settings"
+text = "Only reForge exposes the max order; the other backends fix it at 4."
+backends = ["forge"]

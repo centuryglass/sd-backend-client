@@ -1,8 +1,50 @@
 id = "dpmpp_2m_sde"
 label = "DPM++ 2M SDE"
-research_status = "stub"
+summary = "DPM++ 2M with fresh noise each step, at Euler's speed; trades a settled image for extra texture and variety."
+description = """DPM++ 2M SDE works like DPM++ 2M but adds fresh noise at every step, so the image keeps changing as \
+the step count changes instead of settling. It runs the model once per step, the same cost as DPM++ 2M. Its noise \
+follows a fixed pattern per seed, so the same settings repeat the same image. The WebUI pairs it with the Exponential \
+schedule when the scheduler is left on Automatic. With eta at 0 it becomes DPM++ 2M."""
+how_it_works = """DPM++ 2M SDE is k-diffusion's stochastic form of DPM-Solver++(2M). Each step calls the model once, \
+combines that clean-image prediction with the previous step's, and moves past the next noise level before adding noise \
+back, by an amount set by eta. The noise comes from a Brownian tree seeded from the generation seed. Its second-order \
+correction uses a midpoint rule; DPM++ 2M SDE Heun uses Heun's rule instead."""
+sources = ["kdiff_sampling", "kdiff_commit_dpmpp_2m_sde", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "a1111_samplers_kdiffusion", "a1111_shared_options", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "dpmpp_2m"
+variant_of = "dpmpp_2m"
+variant_kinds = ["sde"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "kdiff_commit_dpmpp_2m_sde"
+year = 2023
 
 [names]
 webui = ["DPM++ 2M SDE", "k_dpmpp_2m_sde"]
 forge = ["DPM++ 2M SDE", "k_dpmpp_2m_sde"]
 comfyui = ["dpmpp_2m_sde"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 turns it into DPM++ 2M."
+names = { webui = "eta_ancestral", forge = "eta_ancestral", comfyui = "eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { webui = "s_noise", forge = "s_noise", comfyui = "s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.notes]]
+id = "automatic_exponential"
+text = "With the scheduler on Automatic, the WebUI uses the Exponential schedule for DPM++ 2M SDE."
+backends = ["webui", "forge"]

@@ -1,11 +1,49 @@
 id = "dpmpp_2m_sde_heun"
 label = "DPM++ 2M SDE Heun"
-research_status = "stub"
-open_questions = [
-    "Matched to ComfyUI's `dpmpp_2m_sde_heun` by name only; confirm the Forge-family \"DPM++ 2M SDE Heun\" runs the same algorithm.",
-]
+summary = "DPM++ 2M SDE with a different correction rule; same speed and noise, slightly different results."
+description = """DPM++ 2M SDE Heun is DPM++ 2M SDE with a different formula for combining each step's model reading \
+with the previous one. It costs the same, one model call per step, and adds fresh noise each step in the same way, so \
+the image does not settle as steps rise. Despite the name it does not run the model twice per step as the Heun sampler \
+does. The WebUI pairs it with the Exponential schedule when the scheduler is left on Automatic."""
+how_it_works = """This is k-diffusion's DPM-Solver++(2M) SDE with its solver type set to Heun instead of midpoint. The \
+solver type changes only the weight given to the difference between the current and previous clean-image predictions \
+in the second-order correction. The WebUI and ComfyUI both run the same k-diffusion function with this setting."""
+sources = ["kdiff_sampling", "kdiff_commit_dpmpp_2m_sde", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "a1111_samplers_kdiffusion", "reforge_alter_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "dpmpp_2m"
+variant_of = "dpmpp_2m_sde"
+variant_kinds = ["other"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "kdiff_commit_dpmpp_2m_sde"
+year = 2023
 
 [names]
 webui = ["DPM++ 2M SDE Heun", "k_dpmpp_2m_sde_heun"]
 forge = ["DPM++ 2M SDE Heun", "k_dpmpp_2m_sde_heun"]
 comfyui = ["dpmpp_2m_sde_heun"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 makes the sampler deterministic."
+names = { webui = "eta_ancestral", forge = "eta_ancestral", comfyui = "eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { webui = "s_noise", forge = "s_noise", comfyui = "s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.notes]]
+id = "automatic_exponential"
+text = "With the scheduler on Automatic, the WebUI uses the Exponential schedule for DPM++ 2M SDE Heun."
+backends = ["webui", "forge"]

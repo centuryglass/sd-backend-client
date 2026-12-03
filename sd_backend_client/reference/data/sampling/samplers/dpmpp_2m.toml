@@ -1,8 +1,43 @@
 id = "dpmpp_2m"
 label = "DPM++ 2M"
-research_status = "stub"
+summary = "A fast, detailed sampler whose image settles in about 20 to 30 steps; the most common default."
+description = """DPM++ 2M gives detailed images in few steps at the same per-step cost as Euler, and it adds no noise, \
+so the same seed gives the same image and more steps refine it. Community guides recommend it with the Karras schedule \
+at 20 to 30 steps as a general-purpose choice. It tends to give more fine detail than Euler at every step count, which \
+is not always what you want."""
+how_it_works = """DPM++ 2M is the multistep second-order DPM-Solver++ from Lu et al. (2022), designed for guided \
+sampling with classifier-free guidance. Each step calls the model once and blends that clean-image prediction with the \
+one from the previous step, extrapolating along the change between them. Working on predicted clean images rather than \
+predicted noise keeps it stable at the high guidance scales text-to-image models use. The first step and the last step \
+to zero noise are first order."""
+sources = ["dpm_solver_pp_paper", "kdiff_sampling", "kdiff_commit_dpmpp_2s_2m", "comfyui_k_sampling", "a1111_samplers_kdiffusion", "sda_samplers_guide", "mccormick_choosing_sampler", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The tier rests on community comparisons made with SD1.5 models; confirm it holds for SDXL and flow models with a committed comparison grid.",
+]
+tier = "recommended"
+tier_sources = ["sda_samplers_guide", "mccormick_choosing_sampler"]
+tags = ["low_step_counts"]
+base_models = ["sd15"]
+family = "dpmpp_2m"
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "dpm_solver_pp_paper"
+year = 2022
 
 [names]
 webui = ["DPM++ 2M", "k_dpmpp_2m"]
 forge = ["DPM++ 2M", "k_dpmpp_2m"]
 comfyui = ["dpmpp_2m"]
+
+[[usage.notes]]
+id = "automatic_karras"
+text = "With the scheduler on Automatic, the WebUI uses the Karras schedule for DPM++ 2M."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "step_range"
+text = "Community guides suggest 20 to 30 steps with the Karras schedule."
