@@ -1,6 +1,71 @@
 id = "dpmpp_2m_sde_turbo"
 label = "DPM++ 2M SDE Turbo"
-research_status = "stub"
+summary = "DPM++ 2M SDE with the Turbo schedule built in, for SDXL-Turbo and SD-Turbo at 1 to 4 steps; reForge only."
+description = """DPM++ 2M SDE Turbo is reForge's DPM++ 2M SDE with a built-in schedule that spreads the steps evenly over \
+the model's whole noise range, the spacing SDXL-Turbo and SD-Turbo were released with. It ignores the scheduler \
+setting. With those models, their model cards recommend 1 to 4 steps with guidance off, which is CFG 1 in the WebUI. It \
+adds fresh noise each step, so the image changes with the step count. It runs on any model; choosing DPM++ 2M SDE with \
+reForge's Turbo scheduler gives the same noise levels."""
+how_it_works = """DPM++ 2M SDE Turbo runs k-diffusion's DPM-Solver++(2M) SDE on a fixed schedule: n steps at evenly \
+spaced timesteps from 999 down to 1000/n - 1, then zero noise. This matches the trailing timestep spacing in \
+SDXL-Turbo's diffusers scheduler config. reForge uses this schedule for every sampler whose name ends in _turbo, \
+whatever the scheduler setting says. At 1 step it returns the model's first clean-image prediction, as Euler A Turbo \
+and DPM++ 2M Turbo do."""
+sources = ["forge_commit_turbo_samplers", "reforge_commit_restore_turbo", "reforge_alter_samplers", "reforge_k_sampling", "reforge_shared_options", "reforge_schedulers", "hf_sdxl_turbo", "hf_sd_turbo", "hf_sdxl_turbo_scheduler_config", "add_paper", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source compares DPM++ 2M SDE Turbo with DPM++ 2M SDE on reForge's other schedulers for Turbo models; a committed comparison grid would show whether the built-in schedule helps.",
+    "Check whether the schedule suits other few-step models such as SDXL-Lightning and Hyper-SD.",
+]
+tier = "standard"
+base_models = ["sd2", "sdxl"]
+family = "dpmpp_2m"
+variant_of = "dpmpp_2m_sde"
+variant_kinds = ["distilled"]
+category = "distilled"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "forge_commit_turbo_samplers"
+year = 2024
 
 [names]
 forge = ["DPM++ 2M SDE Turbo", "dpmpp_2m_sde_turbo"]
+
+[usage]
+ignores = ["scheduler"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 turns it into DPM++ 2M Turbo."
+names = { forge = "dpmpp_2m_sde_og_eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_2m_sde_og_s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "solver_type"
+label = "Solver Type"
+summary = "The rule for its second-order correction: midpoint, or heun as in DPM++ 2M SDE Heun."
+names = { forge = "dpmpp_2m_sde_og_solver_type" }
+type = "enum"
+default = "midpoint"
+choices = ["midpoint", "heun"]
+
+[[usage.notes]]
+id = "turbo_models"
+text = "With SDXL-Turbo or SD-Turbo, use 1 to 4 steps and CFG 1; their model cards recommend a single step with guidance off."
+
+[[usage.notes]]
+id = "same_as_turbo_scheduler"
+text = "DPM++ 2M SDE with reForge's Turbo scheduler steps through the same noise levels."
+backends = ["forge"]

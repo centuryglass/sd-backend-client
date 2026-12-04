@@ -1,8 +1,68 @@
 id = "lcm"
 label = "LCM"
-research_status = "stub"
+summary = "The sampler LCM models and LCM LoRAs are made for; gives finished images in 2 to 8 steps at CFG 1 to 2."
+description = """LCM is the sampler for Latent Consistency Models: full LCM checkpoints, and the LCM LoRAs that turn an \
+SD1.5 or SDXL model into one. With them it gives finished images in 2 to 8 steps. Keep CFG between 1 and 2; at 1 the \
+negative prompt has no effect. Each step jumps straight to a finished image and then adds fresh noise back, so the image \
+changes with the step count rather than settling. That jump only works on a model trained for it, so pick another \
+sampler for regular models."""
+how_it_works = """LCM runs the multistep consistency sampling from Luo et al. (2023). Each step calls the model once for \
+a clean-image prediction and takes it as the new image, then adds fresh noise to bring it back up to the next, lower \
+noise level. The last step returns the prediction itself. A consistency-distilled model is trained to map any noise \
+level straight to a clean image, which is what lets this work in a few steps. A1111, Forge and reForge wrap the model in \
+an LCM denoiser that keeps to LCM's 50 training timesteps and applies its output scaling. ComfyUI does the same only \
+when a ModelSamplingDiscrete node is set to lcm, and Forge Neo does not."""
+sources = ["lcm_paper", "lcm_lora_paper", "hf_lcm_lora_sdv1_5", "hf_lcm_lora_sdxl", "hf_lcm_dreamshaper_v7", "comfyui_k_sampling", "comfyui_commit_lcm", "comfyui_model_advanced", "comfyui_samplers", "comfyui_examples_lcm", "a1111_samplers_lcm", "a1111_pr_lcm", "forge_samplers_lcm", "reforge_samplers_lcm", "neo_k_sampling", "neo_samplers_kdiffusion", "sda_samplers_guide", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source compares LCM with the other samplers people use on LCM LoRAs (the A1111 pull request names Euler a, Euler and DDIM); a committed comparison grid would show whether LCM should stay the suggested choice.",
+    "Forge Neo runs LCM without the LCM denoiser the other WebUIs apply; check whether its images differ from reForge's at the same seed and settings.",
+    "Check whether LCM suits other few-step models such as TCD, Hyper-SD and SDXL-Lightning, or only LCM ones.",
+]
+tier = "standard"
+tags = ["low_step_counts"]
+base_models = ["sd15", "sdxl"]
+family = "lcm"
+category = "distilled"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "lcm_paper"
+year = 2023
 
 [names]
 webui = ["LCM", "k_lcm"]
 forge = ["LCM", "k_lcm"]
 comfyui = ["lcm"]
+
+[usage]
+requires = "distilled"
+steps = { min = 2, max = 8 }
+cfg = { min = 1.0, max = 2.0 }
+
+[[usage.notes]]
+id = "needs_lcm_model"
+text = "Use an LCM checkpoint, or load the LCM LoRA that matches the base model: lcm-lora-sdv1-5 for SD1.5 or lcm-lora-sdxl for SDXL."
+
+[[usage.notes]]
+id = "full_checkpoint_steps"
+text = "Full LCM checkpoints such as LCM Dreamshaper v7 also run at 1 step; their authors recommend 1 to 8 steps."
+
+[[usage.notes]]
+id = "schedulers"
+text = "ComfyUI's LCM example uses the SGM Uniform or Simple scheduler."
+
+[[usage.notes]]
+id = "cfg_one"
+text = "At CFG 1 the negative prompt has no effect."
+
+[[usage.notes]]
+id = "comfyui_cfg_one"
+text = "At CFG 1 ComfyUI skips the negative prompt, so each step calls the model once instead of twice."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "comfyui_model_sampling"
+text = "In ComfyUI, a ModelSamplingDiscrete node set to lcm before the sampler slightly improves results."
+backends = ["comfyui"]
