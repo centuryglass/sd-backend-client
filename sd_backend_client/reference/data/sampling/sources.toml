@@ -57,6 +57,62 @@ url = "https://github.com/zju-pi/diff-sampler"
 kind = "official_docs"
 accessed = "2026-12-02"
 
+[lcm_paper]
+title = "Latent Consistency Models: Synthesizing High-Resolution Images with Few-Step Inference (Luo et al., 2023)"
+url = "https://arxiv.org/abs/2310.04378"
+kind = "paper"
+accessed = "2026-12-04"
+
+[lcm_lora_paper]
+title = "LCM-LoRA: A Universal Stable-Diffusion Acceleration Module (Luo et al., 2023)"
+url = "https://arxiv.org/abs/2311.05556"
+kind = "paper"
+accessed = "2026-12-04"
+
+[add_paper]
+title = "Adversarial Diffusion Distillation (Sauer et al., 2023)"
+url = "https://arxiv.org/abs/2311.17042"
+kind = "paper"
+accessed = "2026-12-04"
+
+# Model cards: the usage the distilled models' authors recommend
+
+[hf_lcm_lora_sdv1_5]
+title = "latent-consistency/lcm-lora-sdv1-5 model card"
+url = "https://huggingface.co/latent-consistency/lcm-lora-sdv1-5"
+kind = "model_card"
+accessed = "2026-12-04"
+
+[hf_lcm_lora_sdxl]
+title = "latent-consistency/lcm-lora-sdxl model card"
+url = "https://huggingface.co/latent-consistency/lcm-lora-sdxl"
+kind = "model_card"
+accessed = "2026-12-04"
+
+[hf_lcm_dreamshaper_v7]
+title = "SimianLuo/LCM_Dreamshaper_v7 model card"
+url = "https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7"
+kind = "model_card"
+accessed = "2026-12-04"
+
+[hf_sdxl_turbo]
+title = "stabilityai/sdxl-turbo model card"
+url = "https://huggingface.co/stabilityai/sdxl-turbo"
+kind = "model_card"
+accessed = "2026-12-04"
+
+[hf_sd_turbo]
+title = "stabilityai/sd-turbo model card"
+url = "https://huggingface.co/stabilityai/sd-turbo"
+kind = "model_card"
+accessed = "2026-12-04"
+
+[hf_sdxl_turbo_scheduler_config]
+title = "stabilityai/sdxl-turbo scheduler config (trailing timestep spacing)"
+url = "https://huggingface.co/stabilityai/sdxl-turbo/blob/main/scheduler/scheduler_config.json"
+kind = "model_card"
+accessed = "2026-12-04"
+
 # Community guides: usage and tier advice only
 
 [sda_samplers_guide]
@@ -162,6 +218,27 @@ project = "ComfyUI"
 commit = "46493d824fd7eac25a741e505159e4c9e0ef0ebd"
 path = "comfy_extras/nodes_custom_sampler.py"
 
+[comfyui_model_advanced]
+title = "ComfyUI ModelSamplingDiscrete node and its LCM sampling mode"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/46493d824fd7eac25a741e505159e4c9e0ef0ebd/comfy_extras/nodes_model_advanced.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "ComfyUI"
+commit = "46493d824fd7eac25a741e505159e4c9e0ef0ebd"
+path = "comfy_extras/nodes_model_advanced.py"
+
+[comfyui_commit_lcm]
+title = "ComfyUI commit: Support lcm models"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/002aefa382585d171aef13c7bd21f64b8664fe28"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[comfyui_examples_lcm]
+title = "ComfyUI examples: LCM"
+url = "https://comfyanonymous.github.io/ComfyUI_examples/lcm/"
+kind = "official_docs"
+accessed = "2026-12-04"
+
 # AUTOMATIC1111 WebUI
 
 [a1111_samplers_kdiffusion]
@@ -208,6 +285,21 @@ accessed = "2026-12-02"
 project = "stable-diffusion-webui"
 commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
 path = "modules/shared_options.py"
+
+[a1111_samplers_lcm]
+title = "stable-diffusion-webui LCM sampler and denoiser"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_lcm.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_lcm.py"
+
+[a1111_pr_lcm]
+title = "stable-diffusion-webui pull request #14583, \"Official LCM Sampler Support\""
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/14583"
+kind = "official_docs"
+accessed = "2026-12-04"
 
 # Forge-family WebUIs
 
@@ -264,6 +356,60 @@ accessed = "2026-12-02"
 project = "stable-diffusion-webui-reForge"
 commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
 path = "modules/shared_options.py"
+
+[forge_samplers_lcm]
+title = "Stable Diffusion WebUI Forge LCM sampler and denoiser"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/sd_samplers_lcm.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/sd_samplers_lcm.py"
+
+[reforge_samplers_lcm]
+title = "reForge LCM sampler and denoiser"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules/sd_samplers_lcm.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "modules/sd_samplers_lcm.py"
+
+[reforge_schedulers]
+title = "reForge scheduler table (Turbo scheduler)"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules/sd_schedulers.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "modules/sd_schedulers.py"
+
+[forge_commit_turbo_samplers]
+title = "Stable Diffusion WebUI Forge commit: new samplers (DPM++ 2M Turbo, DPM++ 2M SDE Turbo)"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/commit/0ba407fd9c528150b3ff94d803c1eebeba78db1b"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[forge_commit_euler_a_turbo]
+title = "Stable Diffusion WebUI Forge commit: Euler A Turbo"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/commit/2c95b09a735dfe93914d498c8c81826149fc4307"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[reforge_commit_restore_turbo]
+title = "reForge commit: Restore Turbo Forge/Comfy Samplers"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/5abfaf167cf086dd0d8083980bac5e8c18100f20"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[neo_k_sampling]
+title = "Forge Neo k-diffusion samplers"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/modules_forge/packages/k_diffusion/sampling.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "sd-webui-forge-classic (Forge Neo)"
+commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
+path = "modules_forge/packages/k_diffusion/sampling.py"
 
 [neo_samplers_kdiffusion]
 title = "Forge Neo sampler table"
