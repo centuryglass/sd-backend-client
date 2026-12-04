@@ -1,6 +1,67 @@
 id = "dpmpp_sde_cfg_pp"
 label = "DPM++ SDE CFG++"
-research_status = "stub"
+summary = "reForge's DPM++ SDE with CFG++ guidance, used at a CFG scale near 1; two model calls per step, and the image changes with the step count."
+description = """DPM++ SDE CFG++ is reForge's own CFG++ form of DPM++ SDE. CFG++ changes how classifier-free \
+guidance is applied, and its authors report that it reduces the oversaturation and loss of variety that high CFG \
+scales cause. It needs a much lower CFG scale than usual: CFG++'s range of 0 to 1 does about what a regular scale of 1 \
+to 12.5 does. Like DPM++ SDE it runs the model twice per step and adds noise as it goes, so the image changes with the \
+step count."""
+how_it_works = """The first stage is DPM++ SDE's: a partial step to a midpoint from the guided clean-image prediction, \
+with noise added. The second stage starts from the midpoint's guided prediction and moves to the next noise level \
+along the midpoint's unconditional prediction, the CFG++ change from Chung et al. (2024), in place of DPM++ SDE's blend \
+of the two stages' predictions. Noise comes from a Brownian tree, as in DPM++ SDE."""
+sources = ["cfgpp_paper", "cfgpp_readme", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_samplers_kdiffusion", "reforge_commit_cfgpp_samplers", "neo_alter_samplers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "reForge builds this sampler's Brownian-tree noise without the generation seed, falling back on torch's global random state; confirm whether the same seed and settings repeat the same image.",
+]
+tier = "standard"
+family = "dpmpp_sde"
+variant_of = "dpmpp_sde"
+variant_kinds = ["cfg_pp"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "reforge_commit_cfgpp_samplers"
+year = 2024
 
 [names]
 forge = ["DPM++ SDE CFG++", "dpmpp_sde_cfg_pp"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
+names = { forge = "dpmpp_sde_cfg_pp_eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_sde_cfg_pp_s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "r"
+label = "Midpoint Ratio"
+summary = "Where along each step the second model call is made."
+names = { forge = "dpmpp_sde_cfg_pp_r" }
+type = "float"
+default = 0.5
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

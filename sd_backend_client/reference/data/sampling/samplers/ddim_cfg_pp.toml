@@ -1,7 +1,51 @@
 id = "ddim_cfg_pp"
 label = "DDIM CFG++"
-research_status = "stub"
+summary = "DDIM with CFG++ guidance, the form the CFG++ authors released; they report less oversaturation and better prompt adherence than regular CFG."
+description = """DDIM CFG++ is DDIM with CFG++, a change to how classifier-free guidance is applied. Its authors \
+report that it reduces the oversaturation and loss of variety that high CFG scales cause, and improves prompt \
+adherence. In A1111 you keep your usual CFG scale: the WebUI divides it by 12.5, so 1 to 12.5 maps onto CFG++'s 0 \
+to 1 range. Like the WebUI's DDIM it spaces its steps evenly and ignores the scheduler setting. It adds no noise by \
+default, so the same seed gives the same image."""
+how_it_works = """DDIM CFG++ is the main sampler of Chung et al. (2024). DDIM rebuilds each step from the predicted \
+clean image and the predicted noise. CFG++ builds the clean image from the guided prediction but takes the noise from \
+the unconditional prediction alone, which keeps each step closer to the images the model was trained on. The WebUI's \
+version came from a 2024 pull request: its CFG denoiser keeps the unconditional noise for the sampler and applies the \
+1/12.5 scale."""
+sources = ["cfgpp_paper", "cfgpp_readme", "a1111_pr_ddim_cfgpp", "a1111_samplers_timesteps", "a1111_samplers_timesteps_impl", "a1111_samplers_cfg_denoiser", "forge_samplers_timesteps_impl", "forge_samplers_cfg_denoiser", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "Forge's DDIM CFG++ sets the same 1/12.5 CFG multiplier, but Forge's CFG denoiser never reads it; confirm with a live run whether Forge applies the CFG scale undivided, so that it needs a CFG near 1.",
+]
+tier = "standard"
+base_models = ["sd15", "sdxl"]
+family = "ddim"
+variant_of = "ddim"
+variant_kinds = ["cfg_pp"]
+category = "first_order"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "cfgpp_paper"
+year = 2024
 
 [names]
 webui = ["DDIM CFG++", "ddim_cfgpp"]
 forge = ["DDIM CFG++", "ddim_cfgpp"]
+
+[usage]
+ignores = ["scheduler"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much random noise each step adds; 0 keeps the sampler deterministic."
+names = { webui = "eta_ddim", forge = "eta_ddim" }
+type = "float"
+default = 0.0
+range = [0.0, 1.0]
+
+[[usage.notes]]
+id = "webui_cfg_scaled"
+text = "A1111 divides the CFG scale by 12.5 for DDIM CFG++, so a usual CFG of 7 becomes a CFG++ scale of 0.56."
+backends = ["webui"]

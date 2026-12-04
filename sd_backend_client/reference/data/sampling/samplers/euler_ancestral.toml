@@ -1,8 +1,53 @@
 id = "euler_ancestral"
 label = "Euler a"
-research_status = "stub"
+summary = "A fast, simple sampler that adds fresh noise each step; gives varied results, but the image changes with the step count."
+description = """Euler a is Euler with fresh noise added at every step. The noise keeps the image from settling: \
+changing the step count changes the picture, not just its refinement, and from the same seed it often lands on a \
+different image than Euler does. Each step runs the model once, the same cost as Euler. A community comparison found \
+its image quality close to Euler's, and advises against ancestral samplers when you want stable, reproducible images. \
+With eta at 0 it becomes Euler."""
+how_it_works = """Euler a is k-diffusion's ancestral Euler sampler. Each step asks the model for the clean image, takes \
+an Euler step to a noise level below the scheduled one, and then adds fresh random noise to bring the image back up to \
+the scheduled level. Eta sets how far below the schedule it aims, and so how much noise it adds back. The last step \
+returns the model's clean-image prediction. ComfyUI and Forge Neo switch to a rectified-flow form on flow models, and \
+Forge does so on Flux; it scales the image and the added noise to suit the flow model's noise range."""
+sources = ["kdiff_sampling", "kdiff_commit_ancestral", "comfyui_k_sampling", "comfyui_commit_euler_ancestral_rf", "comfyui_custom_sampler_nodes", "forge_k_sampling", "neo_k_sampling", "a1111_samplers_kdiffusion", "a1111_samplers_common", "sda_samplers_guide", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sd15"]
+family = "euler"
+variant_of = "euler"
+variant_kinds = ["ancestral"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "kdiff_commit_ancestral"
+year = 2022
 
 [names]
 webui = ["Euler a", "k_euler_a", "k_euler_ancestral"]
 forge = ["Euler a", "k_euler_a", "k_euler_ancestral"]
 comfyui = ["euler_ancestral"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 turns it into Euler."
+names = { webui = "eta_ancestral", forge = "eta_ancestral", comfyui = "eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { comfyui = "s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.notes]]
+id = "flow_models"
+text = "ComfyUI and Forge Neo run Euler a in its rectified-flow form on flow models such as Flux and SD3, and Forge does so on Flux."
+backends = ["comfyui", "forge"]

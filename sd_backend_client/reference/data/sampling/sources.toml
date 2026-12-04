@@ -75,6 +75,12 @@ url = "https://arxiv.org/abs/2311.17042"
 kind = "paper"
 accessed = "2026-12-04"
 
+[cfgpp_paper]
+title = "CFG++: Manifold-constrained Classifier Free Guidance for Diffusion Models (Chung et al., 2024)"
+url = "https://arxiv.org/abs/2406.08070"
+kind = "paper"
+accessed = "2026-12-04"
+
 # Model cards: the usage the distilled models' authors recommend
 
 [hf_lcm_lora_sdv1_5]
@@ -127,6 +133,18 @@ url = "https://mccormickml.com/2023/04/11/choosing-stable-diffusion-sampler"
 kind = "tutorial"
 accessed = "2026-12-02"
 
+[cfgpp_readme]
+title = "CFGpp-diffusion/CFGpp README: the official CFG++ code and its guidance range"
+url = "https://github.com/CFGpp-diffusion/CFGpp"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[koishi_smea_dyn_readme]
+title = "Koishi-Star/Euler-Smea-Dyn-Sampler README: Euler Dy and Euler SMEA Dy"
+url = "https://github.com/Koishi-Star/Euler-Smea-Dyn-Sampler/blob/d98a504c8419be5274068ad91ca6bbf2e13635a8/README.md"
+kind = "official_docs"
+accessed = "2026-12-04"
+
 # k-diffusion: the code A1111 pins, and the commits that added each sampler
 
 [kdiff_sampling]
@@ -143,6 +161,12 @@ title = "k-diffusion commit: Initial commit"
 url = "https://github.com/crowsonkb/k-diffusion/commit/e95849c23340e78c4bca5ef6cea6dd60611acad8"
 kind = "repo_code"
 accessed = "2026-12-02"
+
+[kdiff_commit_ancestral]
+title = "k-diffusion commit: Add ancestral sampling"
+url = "https://github.com/crowsonkb/k-diffusion/commit/1f8e0f3354998c627d87b2485de83789057d4889"
+kind = "repo_code"
+accessed = "2026-12-04"
 
 [kdiff_commit_dpm_solver_inspired]
 title = "k-diffusion commit: Add DPM-Solver inspired samplers"
@@ -239,6 +263,54 @@ url = "https://comfyanonymous.github.io/ComfyUI_examples/lcm/"
 kind = "official_docs"
 accessed = "2026-12-04"
 
+[comfyui_commit_gpu_sde]
+title = "ComfyUI commit: Add gpu variations of the sde samplers that are less deterministic but faster"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/e57cba4c61d3d78fac5e1a408d9f6e6d4e8a21eb"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[comfyui_commit_3m_sde_gpu]
+title = "ComfyUI commit: Gpu variant of dpmpp_3m_sde (\"use 3m with exponential or karras\")"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/58c7da3665726a75adc4d91217364d93e7f44945"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[comfyui_commit_cfgpp]
+title = "ComfyUI commit: Switch to the real cfg++ method in the samplers (euler_cfg_pp, euler_ancestral_cfg_pp)"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/05e831697a03984032863b2aa5d6443e422713e6"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[comfyui_pr_dpmpp_2s_ancestral_cfgpp]
+title = "ComfyUI pull request #3871, \"Add CFG++ to DPM++ 2S Ancestral\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/3871"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_pr_dpmpp_2m_cfgpp]
+title = "ComfyUI pull request #4992, \"Add dpmpp_2m_cfg_pp sampler\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/4992"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_commit_euler_ancestral_rf]
+title = "ComfyUI commit: Make euler_ancestral work on flow models"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/d605677b33f165d9890e2c05ed5553e2734e9934"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[comfyui_commit_dpm_2_ancestral_rf]
+title = "ComfyUI commit: make dpm_2_ancestral work with rectified flow"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/8e4118c0de2c23098db4601fc25a4bd55868d82b"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[comfyui_commit_dpmpp_2s_ancestral_rf]
+title = "ComfyUI commit: dpmpp_2s_ancestral_RF for rectified flow (Flux, SD3 and Auraflow)"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/1beb348ee2dafea19615cdcfdcfc096501c2f519"
+kind = "repo_code"
+accessed = "2026-12-04"
+
 # AUTOMATIC1111 WebUI
 
 [a1111_samplers_kdiffusion]
@@ -298,6 +370,21 @@ path = "modules/sd_samplers_lcm.py"
 [a1111_pr_lcm]
 title = "stable-diffusion-webui pull request #14583, \"Official LCM Sampler Support\""
 url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/14583"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[a1111_samplers_cfg_denoiser]
+title = "stable-diffusion-webui CFG denoiser (CFG++ scale multiplier)"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_cfg_denoiser.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_cfg_denoiser.py"
+
+[a1111_pr_ddim_cfgpp]
+title = "stable-diffusion-webui pull request #16035, \"Add new sampler DDIM CFG++\""
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/16035"
 kind = "official_docs"
 accessed = "2026-12-04"
 
@@ -366,6 +453,99 @@ project = "stable-diffusion-webui-forge"
 commit = "dfdcbab685e57677014f05a3309b48cc87383167"
 path = "modules/sd_samplers_lcm.py"
 
+[forge_samplers_timesteps_impl]
+title = "Stable Diffusion WebUI Forge DDIM CFG++ implementation"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/sd_samplers_timesteps_impl.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/sd_samplers_timesteps_impl.py"
+
+[forge_samplers_cfg_denoiser]
+title = "Stable Diffusion WebUI Forge CFG denoiser"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/sd_samplers_cfg_denoiser.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/sd_samplers_cfg_denoiser.py"
+
+[reforge_samplers_kdiffusion]
+title = "reForge k-diffusion sampler table (Euler Dy and SMEA Dy, sampling backend option)"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules/sd_samplers_kdiffusion.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "modules/sd_samplers_kdiffusion.py"
+
+[reforge_samplers_smea]
+title = "reForge Euler Dy and Euler SMEA Dy samplers"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules/sd_samplers_kdiffusion_smea.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "modules/sd_samplers_kdiffusion_smea.py"
+
+[reforge_samplers_common]
+title = "reForge sampler base class (passes the shared eta to every sampler that takes one)"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules/sd_samplers_common.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "modules/sd_samplers_common.py"
+
+[reforge_commit_comfy_samplers]
+title = "reForge commit: Add \"default\" samplers with their Comfy implementation"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/1580a84e13652c14c5667e828efdce4d561048fa"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[reforge_commit_cfgpp_samplers]
+title = "reForge commit: Add samplers Euler/a CFG++, DPM++ 2s a CFG++, DPM++ SDE CFG++ and DPM++ 2M CFG++"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/7f1995d3288599b58227bb79ff85319abdc032c9"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[reforge_commit_euler_dy]
+title = "reForge commit: add Euler Dy/SMEA Dy/Negative/Negative Dy"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/c83f1cfe47bef3af56184d044bbe4a51496c224c"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[reforge_commit_dy_samplers]
+title = "reForge commit: Add DPM++ 3M SDE CFG++, DPM++ 2M/3M DY, Euler SMEA/DY CFG++ samplers"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/1b2b333dce3bef8f0ac7dc90f90dbe02ec89f1dc"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[reforge_pr_yoinked_samplers]
+title = "reForge pull request #143, \"Adding Yoinked's samplers + schedulers\" (DPM++ 2S Ancestral CFG++ Dyn and Intern)"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/pull/143"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[reforge_commit_dpmpp_2s_a_rf]
+title = "reForge commit: Add DPM++ 2S a RF"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/6ea0a9d8f67ad3c73db332b097022fc61dcc2308"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[reforge_commit_comfy_rf]
+title = "reForge commit: Add Euler A Comfy RF and DPM++ 2S a Comfy RF"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/b4f393118bd58f5a45ac0076a4b4c757f26c0e7c"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[reforge_commit_sde_classic]
+title = "reForge commit: Restore/Add DPM++ SDE Classic, an older but faster version of DPM++ SDE"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/4941f15e5ed4d7c712056def667e4ae0775e2609"
+kind = "repo_code"
+accessed = "2026-12-04"
+
 [reforge_samplers_lcm]
 title = "reForge LCM sampler and denoiser"
 url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules/sd_samplers_lcm.py"
@@ -428,6 +608,15 @@ accessed = "2026-12-02"
 project = "sd-webui-forge-classic (Forge Neo)"
 commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
 path = "modules/sd_samplers_extra.py"
+
+[neo_alter_samplers]
+title = "Forge Neo CFG++ sampler table and its CFG warning"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/modules_forge/forge_alter_samplers.py"
+kind = "local_code"
+accessed = "2026-12-04"
+project = "sd-webui-forge-classic (Forge Neo)"
+commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
+path = "modules_forge/forge_alter_samplers.py"
 
 # This repository
 

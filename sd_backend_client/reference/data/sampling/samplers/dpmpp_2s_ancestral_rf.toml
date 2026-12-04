@@ -1,9 +1,46 @@
 id = "dpmpp_2s_ancestral_rf"
 label = "DPM++ 2S a RF"
-research_status = "stub"
-open_questions = [
-    "Forge Neo lists this as \"DPM++ 2s a RF\" and reForge as \"DPM++ 2S Ancestral Comfy RF\", with the same alias; confirm both run the same implementation.",
-]
+summary = "DPM++ 2S a for flow models such as Flux and SD3; varied results at two model calls per step. Don't use it with SD1.5 or SDXL models."
+description = """DPM++ 2S a RF is the rectified-flow form of DPM++ 2S a, for flow models such as Flux and SD3. Like \
+DPM++ 2S a it runs the model twice per step and adds fresh noise each step, so the image changes with the step count. \
+ComfyUI switches DPM++ 2S a to this form on its own when the model is a flow model; Forge Neo and reForge list it as a \
+separate choice. Its formulas assume a flow model's noise levels, which run from 0 to 1, so it doesn't suit SD1.5 or \
+SDXL models."""
+how_it_works = """A flow model's noisy image is a blend of the clean image and noise. Each step aims below the next \
+noise level: it blends toward the model's clean-image prediction to a midpoint, calls the model again there, and \
+blends toward that second prediction to finish the step. It then rescales the image and adds fresh noise to reach the \
+scheduled level, by an amount set by eta. A contributor wrote it for ComfyUI in 2024 for Flux, SD3 and AuraFlow, and \
+Forge Neo and reForge copy that code."""
+sources = ["comfyui_k_sampling", "comfyui_commit_dpmpp_2s_ancestral_rf", "neo_k_sampling", "neo_samplers_kdiffusion", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_common", "reforge_commit_dpmpp_2s_a_rf", "reforge_commit_comfy_rf", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sd3", "flux"]
+family = "dpmpp_2s_ancestral"
+variant_of = "dpmpp_2s_ancestral"
+variant_kinds = ["rectified_flow"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "comfyui_commit_dpmpp_2s_ancestral_rf"
+year = 2024
 
 [names]
 forge = ["DPM++ 2s a RF", "sample_dpmpp_2s_ancestral_RF", "DPM++ 2S Ancestral Comfy RF"]
+
+[usage]
+requires = "flow"
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
+names = { forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+
+[[usage.notes]]
+id = "same_code"
+text = "Forge Neo's DPM++ 2s a RF and reForge's DPM++ 2S Ancestral Comfy RF run the same ComfyUI code."
+backends = ["forge"]

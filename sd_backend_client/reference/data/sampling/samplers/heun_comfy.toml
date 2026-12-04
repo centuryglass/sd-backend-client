@@ -1,6 +1,51 @@
 id = "heun_comfy"
 label = "Heun Comfy"
-research_status = "stub"
+summary = "reForge's copy of ComfyUI's Heun: the same algorithm as Heun, with its own settings and the Normal schedule on Automatic."
+description = """Heun Comfy runs ComfyUI's Heun code from reForge's copy of ComfyUI's sampling package; by default reForge's own \
+Heun runs the WebUI's k-diffusion copy. reForge's author added these copies to avoid some noise and CFG issues \
+in the older code. Like Heun it runs the model twice per step and adds no noise by default, so the image settles \
+as steps rise. It reads its settings from its own reForge options, and on Automatic it uses the Normal schedule."""
+how_it_works = """reForge runs it through its alternate sampler class, which builds the noise schedule with ComfyUI's scheduler \
+functions and maps any name outside its table, Automatic included, to Normal. The step itself is ComfyUI's Heun \
+function, which reads its noise settings from reForge options named after the sampler instead of the WebUI's \
+shared sampler settings."""
+sources = ["comfyui_k_sampling", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_kdiffusion", "reforge_shared_options", "reforge_commit_comfy_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+similar_to = ["heun"]
+family = "heun"
+variant_of = "heun"
+variant_kinds = ["backend_port"]
+category = "single_step"
+convergent = true
+model_calls_per_step = 2
+
+[origin]
+source = "reforge_commit_comfy_samplers"
+year = 2024
 
 [names]
 forge = ["Heun Comfy", "heun_comfy"]
+
+[[usage.settings]]
+id = "s_churn"
+label = "Sigma Churn"
+summary = "Adds noise back at each step; 0 keeps the sampler deterministic."
+names = { forge = "heun_og_s_churn" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise that sigma churn adds."
+names = { forge = "heun_og_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

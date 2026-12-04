@@ -1,10 +1,53 @@
 id = "dpmpp_2m_cfg_pp"
 label = "DPM++ 2M CFG++"
-research_status = "stub"
-open_questions = [
-    "Matched to ComfyUI's `dpmpp_2m_cfg_pp` by name only; confirm the Forge-family \"DPM++ 2M CFG++\" runs the same algorithm.",
-]
+summary = "DPM++ 2M with CFG++ guidance, used at a CFG scale near 1; its authors report less oversaturation and better prompt adherence than regular CFG."
+description = """DPM++ 2M CFG++ is DPM++ 2M with CFG++, a change to how classifier-free guidance is applied. Its \
+authors report that CFG++ reduces the oversaturation and loss of variety that high CFG scales cause, and improves \
+prompt adherence. It needs a much lower CFG scale than usual: CFG++'s range of 0 to 1 does about what a regular scale \
+of 1 to 12.5 does. Like DPM++ 2M it adds no noise, so the image settles as steps rise, and each step runs the model \
+once."""
+how_it_works = """This is the DPM++ 2M form of CFG++ from Chung et al. (2024), one of the two samplers in the authors' \
+own code. Each step blends the guided clean-image prediction with the previous step's, as DPM++ 2M does, but renoises \
+toward the next level with the unconditional prediction's noise instead of the guided one. ComfyUI adapted it from \
+the authors' code, and reForge and Forge Neo copy ComfyUI's version. Forge Neo's copy adds a separate path for flow \
+models."""
+sources = ["cfgpp_paper", "cfgpp_readme", "comfyui_k_sampling", "comfyui_pr_dpmpp_2m_cfgpp", "reforge_k_sampling", "reforge_alter_samplers", "reforge_commit_cfgpp_samplers", "neo_k_sampling", "neo_alter_samplers", "neo_samplers_kdiffusion", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sd15", "sdxl"]
+family = "dpmpp_2m"
+variant_of = "dpmpp_2m"
+variant_kinds = ["cfg_pp"]
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "cfgpp_paper"
+year = 2024
 
 [names]
 forge = ["DPM++ 2M CFG++", "dpmpp_2m_cfg_pp"]
 comfyui = ["dpmpp_2m_cfg_pp"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[[usage.notes]]
+id = "neo_cfg_warning"
+text = "Forge Neo recommends a CFG scale of 1 to 2 with its CFG++ samplers and logs a warning above 2."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "neo_automatic_karras"
+text = "With the scheduler on Automatic, Forge Neo uses the Karras schedule for DPM++ 2M CFG++, as it does for DPM++ 2M."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "flow_models"
+text = "Only Forge Neo's copy has a separate path for flow models such as Flux; ComfyUI and reForge use one formula for every model."
+backends = ["comfyui", "forge"]

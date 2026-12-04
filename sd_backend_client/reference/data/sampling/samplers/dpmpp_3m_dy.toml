@@ -1,6 +1,50 @@
 id = "dpmpp_3m_dy"
 label = "DPM++ 3M DY"
-research_status = "stub"
+summary = "A third-order DPM++ multistep sampler with extra noise added before every step; reForge only."
+description = """DPM++ 3M DY is DPM++ 3M SDE DY with its eta fixed at 0, so the only noise it adds is the extra noise reForge's \
+DY samplers add before each model call. That noise keeps the image changing with the step count. Each step runs \
+the model once and draws on the two previous steps' predictions. Despite the name it does not run Euler Dy's \
+half-size steps. A dynamic power setting fades the added noise out over the steps."""
+how_it_works = """Before each model call it raises the noise level by a factor of the square root of 2 and adds matching fresh \
+noise, the extra noise all of reForge's DY samplers add. It then takes a DPM++ 3M step from that raised level, \
+correcting with the clean-image predictions from the two steps before, as k-diffusion's DPM++ 3M SDE does with \
+eta at 0."""
+sources = ["kdiff_sampling", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_dy_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "dpmpp_3m_sde"
+variant_of = "dpmpp_3m_sde"
+variant_kinds = ["other"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "reforge_commit_dy_samplers"
+year = 2024
 
 [names]
 forge = ["DPM++ 3M DY", "dpmpp_3m_dy"]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_3m_dy_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_dy_pow"
+label = "Dynamic Power"
+summary = "At 0 or above, fades the added noise out over the steps; below 0 keeps it constant."
+names = { forge = "dpmpp_3m_dy_s_dy_pow" }
+type = "float"
+default = -1.0
+range = [-2.0, 5.0]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

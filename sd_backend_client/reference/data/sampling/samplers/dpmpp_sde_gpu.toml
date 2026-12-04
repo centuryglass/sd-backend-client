@@ -1,6 +1,55 @@
 id = "dpmpp_sde_gpu"
 label = "DPM++ SDE GPU"
-research_status = "stub"
+summary = "DPM++ SDE with its noise generated on the GPU; ComfyUI's author calls it faster but less deterministic than the CPU form."
+description = """DPM++ SDE GPU runs the same algorithm as DPM++ SDE, at the same cost of two model calls per step, but generates its \
+noise on the GPU instead of the CPU. ComfyUI's author describes the GPU forms as faster but less deterministic. The \
+same seed gives a different image than DPM++ SDE does, since the noise comes from a different generator. Choose the CPU \
+form when you need to match an image made with it. ComfyUI only."""
+how_it_works = """ComfyUI's dpmpp_sde_gpu calls its DPM++ SDE function with a Brownian-tree noise sampler built on the GPU, \
+where the regular form builds the tree on the CPU. Both trees are seeded from the generation seed. Everything else, \
+including the step itself and the eta and noise settings, is shared with DPM++ SDE."""
+sources = ["comfyui_k_sampling", "comfyui_samplers", "comfyui_custom_sampler_nodes", "comfyui_commit_gpu_sde", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "dpmpp_sde"
+variant_of = "dpmpp_sde"
+variant_kinds = ["gpu_noise"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "comfyui_commit_gpu_sde"
+year = 2023
 
 [names]
 comfyui = ["dpmpp_sde_gpu"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
+names = { comfyui = "eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { comfyui = "s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "r"
+label = "Midpoint Ratio"
+summary = "Where along each step the second model call is made."
+names = { comfyui = "r" }
+type = "float"
+default = 0.5
+
+[[usage.notes]]
+id = "custom_node_default"
+text = "ComfyUI's SamplerDPMPP_SDE node uses this GPU form unless its noise_device input is set to cpu."
+backends = ["comfyui"]

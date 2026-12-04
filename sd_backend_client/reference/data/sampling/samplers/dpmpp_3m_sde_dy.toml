@@ -1,6 +1,67 @@
 id = "dpmpp_3m_sde_dy"
 label = "DPM++ 3M SDE DY"
-research_status = "stub"
+summary = "DPM++ 3M SDE with extra noise added before every step; its code marks the SDE noise as not working properly. reForge only."
+description = """DPM++ 3M SDE DY is DPM++ 3M SDE with the extra noise reForge's DY samplers add before each model call, on top of \
+the SDE noise each step adds. Its code carries a note that the SDE noise is not working properly, so treat it as \
+experimental. Despite the name it does not run Euler Dy's half-size steps. The image changes with the step \
+count. A dynamic power setting fades the extra noise out over the steps."""
+how_it_works = """Before each model call it raises the noise level by a factor of the square root of 2 and adds matching fresh \
+noise, the extra noise all of reForge's DY samplers add. It then takes a DPM++ 3M SDE step from that raised \
+level, correcting with the clean-image predictions from the two steps before, and adds Brownian-tree noise \
+scaled by eta. The code marks that last part as not working properly."""
+sources = ["kdiff_sampling", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_dy_samplers", "reforge_samplers_common", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "reForge builds this sampler's Brownian-tree noise without the generation seed, falling back on torch's global random state; confirm whether the same seed and settings repeat the same image.",
+]
+tier = "experimental"
+tier_sources = ["reforge_k_sampling"]
+family = "dpmpp_3m_sde"
+variant_of = "dpmpp_3m_sde"
+variant_kinds = ["other"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "reforge_commit_dy_samplers"
+year = 2024
 
 [names]
 forge = ["DPM++ 3M SDE DY", "dpmpp_3m_sde_dy"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much SDE noise each step adds."
+names = { forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_3m_sde_dy_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_dy_pow"
+label = "Dynamic Power"
+summary = "At 0 or above, fades the added noise out over the steps; below 0 keeps it constant."
+names = { forge = "dpmpp_3m_sde_dy_s_dy_pow" }
+type = "float"
+default = -1.0
+range = [-2.0, 5.0]
+
+[[usage.notes]]
+id = "shared_eta"
+text = "reForge passes its shared ancestral eta setting to this sampler, so its own DPM++ 3M SDE DY eta setting has no effect."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

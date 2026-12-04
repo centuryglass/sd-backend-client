@@ -1,11 +1,63 @@
 id = "euler_ancestral_cfg_pp"
 label = "Euler a CFG++"
-research_status = "stub"
-open_questions = [
-    "Matched to ComfyUI's `euler_ancestral_cfg_pp` by name only; confirm the Forge-family \"Euler a CFG++\" runs the same algorithm.",
-    "Matched to ComfyUI's `euler_ancestral_cfg_pp` by name only; confirm the Forge-family \"Euler Ancestral CFG++\" runs the same algorithm.",
-]
+summary = "Euler a with CFG++ guidance, used at a CFG scale near 1; varied results that change with the step count."
+description = """Euler a CFG++ is Euler a with CFG++, a change to how classifier-free guidance is applied. Its authors \
+report that CFG++ reduces the oversaturation and loss of variety that high CFG scales cause, and improves prompt \
+adherence. It needs a much lower CFG scale than usual: CFG++'s range of 0 to 1 does about what a regular scale of 1 \
+to 12.5 does. Like Euler a it adds fresh noise every step, so the image changes with the step count, and each step \
+runs the model once."""
+how_it_works = """Each step takes the model's guided clean-image prediction, then moves toward the next noise level \
+along the noise from the unconditional prediction alone, the change CFG++ from Chung et al. (2024) makes to guidance. \
+Like Euler a it aims below the scheduled noise level and adds fresh noise back, by an amount set by eta; at eta 0 it \
+becomes Euler CFG++. ComfyUI, reForge and Forge Neo run the same code."""
+sources = ["cfgpp_paper", "cfgpp_readme", "comfyui_k_sampling", "comfyui_commit_cfgpp", "comfyui_custom_sampler_nodes", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_cfgpp_samplers", "neo_k_sampling", "neo_alter_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sd15", "sdxl"]
+family = "euler"
+variant_of = "euler_ancestral"
+variant_kinds = ["cfg_pp"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "comfyui_commit_cfgpp"
+year = 2024
 
 [names]
 forge = ["Euler a CFG++", "euler_ancestral_cfg_pp", "Euler Ancestral CFG++"]
 comfyui = ["euler_ancestral_cfg_pp"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 turns it into Euler CFG++."
+names = { forge = "euler_ancestral_cfg_pp_eta", comfyui = "eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "euler_ancestral_cfg_pp_s_noise", comfyui = "s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[[usage.notes]]
+id = "neo_cfg_warning"
+text = "Forge Neo recommends a CFG scale of 1 to 2 with its CFG++ samplers and logs a warning above 2."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "neo_eta"
+text = "Forge Neo reads this sampler's eta from the shared ancestral eta setting, eta_ancestral; reForge has its own setting."
+backends = ["forge"]

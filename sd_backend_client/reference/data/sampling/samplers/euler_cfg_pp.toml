@@ -1,10 +1,43 @@
 id = "euler_cfg_pp"
 label = "Euler CFG++"
-research_status = "stub"
-open_questions = [
-    "Matched to ComfyUI's `euler_cfg_pp` by name only; confirm the Forge-family \"Euler CFG++\" runs the same algorithm.",
-]
+summary = "Euler with CFG++ guidance, used at a CFG scale near 1; its authors report less oversaturation and better prompt adherence than regular CFG."
+description = """Euler CFG++ is Euler with CFG++, a change to how classifier-free guidance is applied. Its authors \
+report that it reduces the oversaturation and loss of variety that high CFG scales cause, and improves prompt \
+adherence. It needs a much lower CFG scale than usual: CFG++'s range of 0 to 1 does about what a regular scale of 1 \
+to 12.5 does. It adds no noise, so the image settles as steps rise, and each step runs the model once, as Euler \
+does."""
+how_it_works = """CFG++ comes from Chung et al. (2024). Regular CFG moves each step along the guided noise prediction. \
+CFG++ takes the guided clean-image prediction and then renoises it to the next level with the noise from the \
+unconditional prediction alone, which keeps the image closer to what the model was trained on. ComfyUI's version, \
+which Forge Neo copies, runs Euler a CFG++ with eta and the noise scale set to 0. Since every step needs the \
+unconditional prediction, ComfyUI runs the negative prompt even at CFG 1."""
+sources = ["cfgpp_paper", "cfgpp_readme", "comfyui_k_sampling", "comfyui_commit_cfgpp", "reforge_k_sampling", "reforge_alter_samplers", "reforge_commit_cfgpp_samplers", "neo_k_sampling", "neo_alter_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sd15", "sdxl"]
+family = "euler"
+variant_of = "euler"
+variant_kinds = ["cfg_pp"]
+category = "first_order"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "comfyui_commit_cfgpp"
+year = 2024
 
 [names]
 forge = ["Euler CFG++", "euler_cfg_pp"]
 comfyui = ["euler_cfg_pp"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[[usage.notes]]
+id = "neo_cfg_warning"
+text = "Forge Neo recommends a CFG scale of 1 to 2 with its CFG++ samplers and logs a warning above 2."
+backends = ["forge"]

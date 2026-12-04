@@ -1,10 +1,54 @@
 id = "dpmpp_2s_ancestral_cfg_pp"
 label = "DPM++ 2S Ancestral CFG++"
-research_status = "stub"
-open_questions = [
-    "Matched to ComfyUI's `dpmpp_2s_ancestral_cfg_pp` by name only; confirm the Forge-family \"DPM++ 2S Ancestral CFG++\" runs the same algorithm.",
-]
+summary = "DPM++ 2S a with CFG++ guidance, used at a CFG scale near 1; varied results at two model calls per step."
+description = """DPM++ 2S Ancestral CFG++ is DPM++ 2S a with CFG++, a change to how classifier-free guidance is \
+applied. CFG++'s authors report that it reduces the oversaturation and loss of variety that high CFG scales cause, \
+and improves prompt adherence. It needs a much lower CFG scale than usual: CFG++'s range of 0 to 1 does about what a \
+regular scale of 1 to 12.5 does. Like DPM++ 2S a it runs the model twice per step and adds fresh noise each step, so \
+the image changes with the step count."""
+how_it_works = """Each step aims below the next noise level and gets there with DPM++ 2S's two-stage step, calling \
+the model again at the midpoint. In CFG++ form, from Chung et al. (2024), each stage keeps the guided clean-image \
+prediction but shifts the image by the gap between the guided and unguided predictions, so it renoises with the \
+unguided noise. Fresh noise is then added back, by an amount set by eta. A contributor added it to ComfyUI in 2024, \
+and reForge copies that code."""
+sources = ["cfgpp_paper", "cfgpp_readme", "comfyui_k_sampling", "comfyui_pr_dpmpp_2s_ancestral_cfgpp", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_cfgpp_samplers", "neo_alter_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sd15", "sdxl"]
+family = "dpmpp_2s_ancestral"
+variant_of = "dpmpp_2s_ancestral"
+variant_kinds = ["cfg_pp"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "comfyui_pr_dpmpp_2s_ancestral_cfgpp"
+year = 2024
 
 [names]
 forge = ["DPM++ 2S Ancestral CFG++", "dpmpp_2s_ancestral_cfg_pp"]
 comfyui = ["dpmpp_2s_ancestral_cfg_pp"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
+names = { forge = "dpmpp_2s_ancestral_cfg_pp_eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_2s_ancestral_cfg_pp_s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."

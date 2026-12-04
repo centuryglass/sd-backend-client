@@ -1,6 +1,55 @@
 id = "euler_smea_dy"
 label = "Euler SMEA Dy"
-research_status = "stub"
+summary = "Euler Dy plus an enlarged first step, meant for large or unusual image sizes and better hands; its author finds it works best with SD1.5."
+description = """Euler SMEA Dy is Euler Dy with one more step from the same extension. Its author reports that it \
+greatly reduces broken structure and limbs at large image sizes, gives better hands, handles sizes with little \
+training data such as 512 by 512 in SDXL, and should add detail. It works very well with SD1.5 and less noticeably \
+with SDXL. It costs about 1.25 times as much as Euler a. Like Euler Dy it adds fresh noise every step, so the image \
+changes with the step count. reForge only."""
+how_it_works = """Each step adds fresh noise and takes an Euler step as Euler Dy does. After the first step it runs the \
+model on a copy of the image enlarged by a factor of 1.25 and shrinks the result back; after the second it runs the \
+half-size step Euler Dy uses. Its author describes the enlargement as widening the range of possible images, and notes \
+that it does not reproduce the SMEA and Dyn samplers of NovelAI's image generator."""
+sources = ["koishi_smea_dyn_readme", "reforge_samplers_smea", "reforge_samplers_kdiffusion", "reforge_shared_options", "reforge_commit_euler_dy", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "Its benefits rest on its author's own comparison grids; a committed comparison grid at large sizes would show whether it improves on Euler Dy and Euler a.",
+]
+tier = "standard"
+base_models = ["sd15", "sdxl"]
+family = "euler"
+variant_of = "euler_dy"
+variant_kinds = ["other"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "koishi_smea_dyn_readme"
+year = 2024
 
 [names]
 forge = ["Euler SMEA Dy", "k_euler_smea_dy"]
+
+[[usage.settings]]
+id = "s_churn"
+label = "Sigma Churn"
+summary = "Extra noise added at each step; it can only raise the noise above the built-in amount."
+names = { forge = "euler_smea_dy_s_churn" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "euler_smea_dy_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "sdxl_weaker"
+text = "Its author reports a smaller effect with SDXL than with SD1.5."
+base_models = ["sdxl"]
