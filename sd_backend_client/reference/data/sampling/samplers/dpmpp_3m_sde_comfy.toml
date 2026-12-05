@@ -1,6 +1,55 @@
 id = "dpmpp_3m_sde_comfy"
 label = "DPM++ 3M SDE Comfy"
-research_status = "stub"
+summary = "reForge's copy of ComfyUI's DPM++ 3M SDE, with its own settings and the Normal schedule on Automatic where DPM++ 3M SDE uses Exponential."
+description = """DPM++ 3M SDE Comfy runs ComfyUI's DPM++ 3M SDE code from reForge's copy of ComfyUI's sampling package; by \
+default reForge's own DPM++ 3M SDE runs the WebUI's k-diffusion copy. reForge's author added these copies to \
+avoid some noise and CFG issues in the older code. Like DPM++ 3M SDE it runs the model once per step and adds \
+noise each step, so the image changes with the step count. It reads its settings from its own reForge options, \
+and on Automatic it uses the Normal schedule."""
+how_it_works = """reForge runs it through its alternate sampler class, which builds the noise schedule with ComfyUI's scheduler \
+functions and maps any name outside its table, Automatic included, to Normal. The step itself is ComfyUI's DPM++ \
+3M SDE function, which reads its noise settings from reForge options named after the sampler instead of the \
+WebUI's shared sampler settings. Its Brownian-tree noise is created inside the function rather than handed in by \
+the WebUI."""
+sources = ["comfyui_k_sampling", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_kdiffusion", "reforge_shared_options", "reforge_commit_comfy_samplers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "reForge builds this sampler's Brownian-tree noise without the generation seed, falling back on torch's global random state; confirm whether the same seed and settings repeat the same image.",
+]
+tier = "standard"
+family = "dpmpp_3m_sde"
+variant_of = "dpmpp_3m_sde"
+variant_kinds = ["backend_port"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "reforge_commit_comfy_samplers"
+year = 2024
 
 [names]
 forge = ["DPM++ 3M SDE Comfy", "dpmpp_3m_sde_comfy"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 makes the sampler deterministic."
+names = { forge = "dpmpp_3m_sde_og_eta" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_3m_sde_og_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

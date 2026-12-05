@@ -1,6 +1,57 @@
 id = "dpmpp_2m_dy_cfg_pp"
 label = "DPM++ 2M DY CFG++"
-research_status = "stub"
+summary = "DPM++ 2M DY with CFG++ guidance, used at a CFG scale near 1; adds noise before each step. reForge only."
+description = """DPM++ 2M DY CFG++ is DPM++ 2M CFG++ with the extra noise reForge's DY samplers add before each model call. CFG++ \
+changes how classifier-free guidance is applied and needs a much lower CFG scale than usual. Despite the name it \
+does not run Euler Dy's half-size steps. The added noise keeps the image changing with the step count. A dynamic \
+power setting fades it out over the steps."""
+how_it_works = """Before each model call it raises the noise level by a factor of the square root of 2 and adds matching fresh \
+noise, the extra noise all of reForge's DY samplers add. It then takes a DPM++ 2M CFG++ step from that raised \
+level: it blends the guided clean-image prediction with the previous step's and renoises with the unconditional \
+prediction's noise, the CFG++ change from Chung et al. (2024)."""
+sources = ["cfgpp_paper", "cfgpp_readme", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_dy_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "dpmpp_2m"
+variant_of = "dpmpp_2m_dy"
+variant_kinds = ["cfg_pp"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "reforge_commit_dy_samplers"
+year = 2024
 
 [names]
 forge = ["DPM++ 2M DY CFG++", "dpmpp_2m_dy_cfg_pp"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_2m_dy_cfg_pp_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_dy_pow"
+label = "Dynamic Power"
+summary = "At 0 or above, fades the added noise out over the steps; below 0 keeps it constant."
+names = { forge = "dpmpp_2m_dy_cfg_pp_s_dy_pow" }
+type = "float"
+default = -1.0
+range = [-2.0, 5.0]
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

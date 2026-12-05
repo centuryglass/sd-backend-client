@@ -1,8 +1,57 @@
 id = "dpm_2_ancestral"
 label = "DPM2 a"
-research_status = "stub"
+summary = "DPM2 with fresh noise added each step; runs the model twice per step, and the image changes with the step count."
+description = """DPM2 a is DPM2 with fresh noise added at every step, so the image does not settle as steps rise, and \
+changing the step count changes the picture. Each step runs the model twice, so it takes about twice as long as Euler \
+a. A community comparison found the ancestral samplers' image quality close to Euler's, and advises against them when \
+you want stable, reproducible images. The WebUI pairs it with the Karras schedule when the scheduler is left on \
+Automatic."""
+how_it_works = """DPM2 a is k-diffusion's ancestral form of DPM2. Each step aims below the next noise level and gets \
+there with DPM2's two-stage step, which calls the model again at the midpoint on a log scale. It then adds fresh noise \
+to climb back up to the scheduled level, by an amount set by eta. The final step to zero noise is a plain Euler step. \
+On rectified-flow models ComfyUI switches to a flow form of the sampler."""
+sources = ["kdiff_sampling", "kdiff_commit_dpm_solver_inspired", "comfyui_k_sampling", "comfyui_commit_dpm_2_ancestral_rf", "a1111_samplers_kdiffusion", "a1111_samplers_common", "a1111_shared_options", "sda_samplers_guide", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sd15"]
+family = "dpm_2"
+variant_of = "dpm_2"
+variant_kinds = ["ancestral"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "kdiff_commit_dpm_solver_inspired"
+year = 2022
 
 [names]
 webui = ["DPM2 a", "k_dpm_2_a"]
 forge = ["DPM2 a", "k_dpm_2_a"]
 comfyui = ["dpm_2_ancestral"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 turns it into DPM2."
+names = { webui = "eta_ancestral", forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { webui = "s_noise", forge = "s_noise" }
+type = "float"
+default = 1.0
+
+[[usage.notes]]
+id = "automatic_karras"
+text = "With the scheduler on Automatic, the WebUI uses the Karras schedule for DPM2 a and drops the next-to-last noise level."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "flow_models"
+text = "On flow models such as Flux and SD3, ComfyUI runs DPM2 a in its rectified-flow form automatically."
+backends = ["comfyui"]

@@ -1,6 +1,46 @@
 id = "euler_ancestral_comfy_rf"
 label = "Euler A Comfy RF"
-research_status = "stub"
+summary = "Euler a for flow models such as Flux and SD3, chosen by hand; reForge only. Don't use it with SD1.5 or SDXL models."
+description = """Euler A Comfy RF is the rectified-flow form of Euler a, for flow models such as Flux and SD3. Like \
+Euler a it adds fresh noise each step, so the image changes with the step count, and each step runs the model once. \
+ComfyUI and Forge Neo switch Euler a to this form on their own for flow models, and Forge does for Flux; reForge \
+lists it as a separate choice. Its formulas assume a flow model's noise levels, which run from 0 to 1, so it doesn't suit SD1.5 \
+or SDXL models."""
+how_it_works = """It is ComfyUI's Euler ancestral sampler for rectified-flow models, copied into reForge. A flow \
+model's noisy image is a blend of the clean image and noise. Each step blends toward the model's clean-image \
+prediction to reach a noise level below the scheduled one, then rescales the image and adds fresh noise to reach the \
+scheduled level. Eta sets how far below the schedule it aims; at 0 it adds no noise. The last step returns the \
+clean-image prediction."""
+sources = ["comfyui_k_sampling", "comfyui_commit_euler_ancestral_rf", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_common", "reforge_commit_comfy_rf", "forge_k_sampling", "neo_k_sampling", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sd3", "flux"]
+family = "euler"
+variant_of = "euler_ancestral"
+variant_kinds = ["rectified_flow"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "comfyui_commit_euler_ancestral_rf"
+year = 2024
 
 [names]
 forge = ["Euler A Comfy RF", "euler_ancestral_comfy_RF"]
+
+[usage]
+requires = "flow"
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
+names = { forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

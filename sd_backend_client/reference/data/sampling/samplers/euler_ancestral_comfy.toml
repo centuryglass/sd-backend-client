@@ -1,6 +1,50 @@
 id = "euler_ancestral_comfy"
 label = "Euler A Comfy"
-research_status = "stub"
+summary = "reForge's copy of ComfyUI's Euler a: the same algorithm as Euler a, with its own settings and the Normal schedule on Automatic."
+description = """Euler A Comfy runs ComfyUI's Euler a code from reForge's copy of ComfyUI's sampling package; by default \
+reForge's own Euler a runs the WebUI's k-diffusion copy. reForge's author added these copies to avoid some noise \
+and CFG issues in the older code. Like Euler a it adds fresh noise each step, so the image changes with the step \
+count. It reads its settings from its own reForge options, and on Automatic it uses the Normal schedule."""
+how_it_works = """reForge runs it through its alternate sampler class, which builds the noise schedule with ComfyUI's scheduler \
+functions and maps any name outside its table, Automatic included, to Normal. The step itself is ComfyUI's Euler \
+a function, which reads its noise settings from reForge options named after the sampler instead of the WebUI's \
+shared sampler settings."""
+sources = ["comfyui_k_sampling", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_kdiffusion", "reforge_shared_options", "reforge_commit_comfy_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "euler"
+variant_of = "euler_ancestral"
+variant_kinds = ["backend_port"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "reforge_commit_comfy_samplers"
+year = 2024
 
 [names]
 forge = ["Euler A Comfy", "euler_ancestral_comfy"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 turns it into Euler."
+names = { forge = "euler_ancestral_og_eta" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "euler_ancestral_og_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

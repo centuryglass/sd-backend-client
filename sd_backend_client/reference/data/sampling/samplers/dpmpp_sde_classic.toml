@@ -1,6 +1,64 @@
 id = "dpmpp_sde_classic"
 label = "DPM++ SDE Classic"
-research_status = "stub"
+summary = "The original k-diffusion DPM++ SDE that the WebUI runs, with reForge's own settings; its author calls it faster than DPM++ SDE Comfy."
+description = """DPM++ SDE Classic is the original k-diffusion form of DPM++ SDE, the same algorithm the WebUI's DPM++ \
+SDE runs, copied into reForge's ComfyUI-based sampler code. reForge's author describes it as an older but faster \
+version than the ComfyUI form behind DPM++ SDE Comfy. Like DPM++ SDE it runs the model twice per step and adds noise \
+as it goes, so the image changes with the step count. It shares its eta, noise and midpoint settings with DPM++ SDE \
+Comfy, and on Automatic it uses the Normal schedule."""
+how_it_works = """Its steps are k-diffusion's DPM++ SDE: a two-stage step with a model call at the midpoint, \
+measured on the log of the noise level, with noise from a Brownian tree added at each stage. ComfyUI's newer form \
+measures steps on the log signal-to-noise ratio instead, which also covers flow models. reForge runs it through its \
+alternate sampler class, which builds the schedule with ComfyUI's scheduler functions and maps Automatic to Normal."""
+sources = ["kdiff_sampling", "comfyui_k_sampling", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_sde_classic", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "reForge builds this sampler's Brownian-tree noise without the generation seed, falling back on torch's global random state; confirm whether the same seed and settings repeat the same image.",
+]
+tier = "standard"
+similar_to = ["dpmpp_sde"]
+family = "dpmpp_sde"
+variant_of = "dpmpp_sde"
+variant_kinds = ["backend_port"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "reforge_commit_sde_classic"
+year = 2025
 
 [names]
 forge = ["DPM++ SDE Classic", "dpmpp_sde_classic"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
+names = { forge = "dpmpp_sde_og_eta" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_sde_og_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "r"
+label = "Midpoint Ratio"
+summary = "Where along each step the second model call is made."
+names = { forge = "dpmpp_sde_og_r" }
+type = "float"
+default = 0.5
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

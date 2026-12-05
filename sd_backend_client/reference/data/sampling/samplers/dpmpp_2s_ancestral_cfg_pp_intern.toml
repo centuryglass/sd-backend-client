@@ -1,6 +1,71 @@
 id = "dpmpp_2s_ancestral_cfg_pp_intern"
 label = "DPM++ 2S Ancestral CFG++ Intern"
-research_status = "stub"
+summary = "An experimental DPM++ 2S a CFG++ that runs part of each step at half size, meant to handle large images; reForge only."
+description = """Intern is an experimental form of DPM++ 2S Ancestral CFG++. Its author meant it as a SMEA-like \
+sampler that copes with image sizes up to about three times the model's base resolution. Each step makes its first \
+model call on a half-size copy of the image. Width and height must be divisible by 16. The contributor who added it \
+to reForge did not find it particularly impressive, and expected it to matter more on large images such as hires fix \
+passes. It needs a much lower CFG scale than usual and adds fresh noise each step."""
+how_it_works = """It makes two calls up front, the first at half size, then two per step: one on a half-size copy of \
+the image and one at full size. Each step's half-size prediction is enlarged and mixed with the last full-size \
+prediction, with the full-size share growing with the square root of the step's progress. Guidance uses the CFG++ \
+form of DPM++ 2S a. The code prints values to the console as it runs, and it stops one step early, at the schedule's \
+lowest noise level instead of zero."""
+sources = ["reforge_pr_yoinked_samplers", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_common", "reforge_shared_options", "cfgpp_readme", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "It stops at the schedule's lowest noise level instead of zero; check how much noise that leaves in the image.",
+]
+tier = "experimental"
+tier_sources = ["reforge_pr_yoinked_samplers"]
+family = "dpmpp_2s_ancestral"
+variant_of = "dpmpp_2s_ancestral_cfg_pp"
+variant_kinds = ["other"]
+category = "experimental"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "reforge_pr_yoinked_samplers"
+year = 2024
 
 [names]
 forge = ["DPM++ 2S Ancestral CFG++ Intern", "dpmpp_2s_ancestral_cfg_pp_intern"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
+names = { forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_2s_ancestral_intern_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "size_multiple"
+text = "Width and height must be divisible by 16."
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[[usage.notes]]
+id = "shared_eta"
+text = "reForge passes its shared ancestral eta setting to this sampler, so its own Intern eta setting has no effect."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

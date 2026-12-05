@@ -1,6 +1,56 @@
 id = "euler_dy"
 label = "Euler Dy"
-research_status = "stub"
+summary = "An Euler variant its author made to reduce broken bodies and limbs in large images; adds noise each step, so the image changes with the step count."
+description = """Euler Dy comes from the Euler-Smea-Dyn-Sampler extension, whose author made it to reduce the broken \
+structure and limbs that appear when generating large images. Every step adds fresh noise as Euler a does, so the \
+image does not settle as steps rise. On its third and fourth steps it also denoises a half-size copy of the image and \
+writes the result back. Its author reports that it costs about as much as Euler a and works well with SD1.5 and some \
+SDXL models, but poorly with SDXL models trained without low-resolution images. reForge only."""
+how_it_works = """Each step raises the noise level by a factor of the square root of 2, the most Euler's churn allows, \
+adds matching fresh noise, and takes an Euler step. On steps three and four it also takes the bottom-right pixel of \
+every 2 by 2 block, runs the model on that half-size image, takes an Euler step there and puts the pixels back. Its \
+author describes this as moving the image to a small scale where the model works comfortably, giving the full image a \
+reference, and as Euler a with guided noise in place of random noise."""
+sources = ["koishi_smea_dyn_readme", "reforge_samplers_smea", "reforge_samplers_kdiffusion", "reforge_shared_options", "reforge_commit_euler_dy", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "Its benefits rest on its author's own comparison grids; a committed comparison grid at large sizes would show whether it reduces broken anatomy compared with Euler a.",
+]
+tier = "standard"
+base_models = ["sd15", "sdxl"]
+family = "euler"
+variant_of = "euler"
+variant_kinds = ["other"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "koishi_smea_dyn_readme"
+year = 2024
 
 [names]
 forge = ["Euler Dy", "k_euler_dy"]
+
+[[usage.settings]]
+id = "s_churn"
+label = "Sigma Churn"
+summary = "Extra noise added at each step; it can only raise the noise above the built-in amount."
+names = { forge = "euler_dy_s_churn" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "euler_dy_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "sdxl_low_res_training"
+text = "Its author found it worked poorly on an SDXL model trained without low-resolution images, and well on others."
+base_models = ["sdxl"]

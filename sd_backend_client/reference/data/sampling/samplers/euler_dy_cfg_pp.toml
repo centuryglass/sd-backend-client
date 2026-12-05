@@ -1,6 +1,74 @@
 id = "euler_dy_cfg_pp"
 label = "Euler DY CFG++"
-research_status = "stub"
+summary = "Euler Dy with CFG++ guidance, used at a CFG scale near 1; adds noise each step. reForge only."
+description = """Euler DY CFG++ combines Euler Dy's extra noise and half-size steps with CFG++, a change to how classifier-free \
+guidance is applied that needs a much lower CFG scale than usual. It adds fresh noise each step, so the image \
+changes with the step count. Two settings change it: a dynamic power that fades the added noise out over the \
+steps, and an extra-steps switch that turns the half-size steps off."""
+how_it_works = """Before each model call it raises the noise level by a factor of the square root of 2 and adds matching fresh \
+noise, the extra noise all of reForge's DY samplers add. It then steps toward the next noise level along the \
+unconditional prediction, the CFG++ change from Chung et al. (2024). On steps three and four it also runs Euler \
+Dy's half-size step, in CFG++ form."""
+sources = ["koishi_smea_dyn_readme", "cfgpp_paper", "cfgpp_readme", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_dy_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "euler"
+variant_of = "euler_dy"
+variant_kinds = ["cfg_pp"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "reforge_commit_dy_samplers"
+year = 2024
 
 [names]
 forge = ["Euler DY CFG++", "euler_dy_cfg_pp"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.settings]]
+id = "s_churn"
+label = "Sigma Churn"
+summary = "Extra noise added at each step; it can only raise the noise above the built-in amount."
+names = { forge = "euler_dy_cfg_pp_s_churn" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "euler_dy_cfg_pp_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_dy_pow"
+label = "Dynamic Power"
+summary = "At 0 or above, fades the added noise out over the steps; below 0 keeps it constant."
+names = { forge = "euler_dy_cfg_pp_s_dy_pow" }
+type = "float"
+default = -1.0
+range = [-2.0, 5.0]
+
+[[usage.settings]]
+id = "s_extra_steps"
+label = "Extra Steps"
+summary = "Runs the half-size steps on steps three and four."
+names = { forge = "euler_dy_cfg_pp_s_extra_steps" }
+type = "bool"
+default = true
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

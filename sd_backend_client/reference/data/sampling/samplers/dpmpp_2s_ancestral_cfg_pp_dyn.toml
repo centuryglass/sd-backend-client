@@ -1,6 +1,65 @@
 id = "dpmpp_2s_ancestral_cfg_pp_dyn"
 label = "DPM++ 2S Ancestral CFG++ Dyn"
-research_status = "stub"
+summary = "DPM++ 2S a CFG++ with a midpoint that moves from step to step, used at a CFG scale near 1; reForge only."
+description = """This is DPM++ 2S Ancestral CFG++ with its second model call placed by a formula that changes with \
+each step's size and with eta, instead of halfway through the step. The contributor who added it to reForge found \
+it slightly better than DPM++ 2S Ancestral CFG++, as a subjective judgement. Like the base sampler it runs the model \
+twice per step, adds fresh noise each step so the image changes with the step count, and needs a much lower CFG scale \
+than usual."""
+how_it_works = """It comes from a set of ComfyUI samplers by Yoinked, who also added DPM++ 2S Ancestral CFG++ to \
+ComfyUI, ported to reForge with little change. Each step sets the midpoint ratio to a hyperbolic sine of the step's \
+size relative to the noise added back, scaled by eta, where the base sampler fixes it at one half. ComfyUI's own \
+DPM++ 2S Ancestral CFG++ keeps that formula as a comment, noting that it only worked without CFG++."""
+sources = ["reforge_pr_yoinked_samplers", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_common", "reforge_shared_options", "comfyui_k_sampling", "comfyui_pr_dpmpp_2s_ancestral_cfgpp", "cfgpp_readme", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The only comparison is the contributor's subjective one; a committed comparison grid would show whether it differs usefully from DPM++ 2S Ancestral CFG++.",
+]
+tier = "standard"
+family = "dpmpp_2s_ancestral"
+variant_of = "dpmpp_2s_ancestral_cfg_pp"
+variant_kinds = ["other"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "reforge_pr_yoinked_samplers"
+year = 2024
 
 [names]
 forge = ["DPM++ 2S Ancestral CFG++ Dyn", "dpmpp_2s_ancestral_cfg_pp_dyn"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; it also moves the midpoint."
+names = { forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "dpmpp_2s_ancestral_dyn_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[[usage.notes]]
+id = "shared_eta"
+text = "reForge passes its shared ancestral eta setting to this sampler, so its own Dyn eta setting has no effect."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]
