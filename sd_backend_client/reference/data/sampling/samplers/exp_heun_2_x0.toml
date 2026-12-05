@@ -1,10 +1,40 @@
 id = "exp_heun_2_x0"
 label = "EXP Heun 2 x0"
-research_status = "stub"
-open_questions = [
-    "Matched to ComfyUI's `exp_heun_2_x0` by name only; confirm the Forge-family \"EXP Heun 2 x0\" runs the same algorithm.",
-]
+summary = "A Heun-style sampler that adds no noise and runs the model twice per step; offered as a Heun alternative for zero-terminal-SNR schedules."
+description = """EXP Heun 2 x0 runs the model twice per step, like Heun, and adds no noise, so the same seed gives the \
+same image and more steps refine it. Its ComfyUI contributor added it as a Heun-style sampler that works on predicted \
+clean images, and showed Heun collapsing on a zero-terminal-SNR schedule where this sampler did not, since Heun is \
+sensitive to step size there."""
+how_it_works = """It is SEEDS 2 with its noise turned off, its second model call moved to the end of the step and \
+the second-order phi_2 weights: an exponential Heun method on clean-image predictions in log noise level. Each step \
+calls the model at the current noise level and again at the next, then combines the two predictions. ComfyUI and \
+reForge run the same code."""
+sources = ["seeds_paper", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "comfyui_pr_exp_heun_2_x0", "reforge_k_sampling", "reforge_alter_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "exp_heun_2_x0"
+category = "single_step"
+convergent = true
+model_calls_per_step = 2
+
+[origin]
+source = "comfyui_pr_exp_heun_2_x0"
+year = 2025
 
 [names]
 forge = ["EXP Heun 2 x0", "exp_heun2"]
 comfyui = ["exp_heun_2_x0"]
+
+[[usage.notes]]
+id = "ztsnr"
+text = "Its ComfyUI contributor suggests it in place of Heun with a zero-terminal-SNR schedule, where Heun tends to collapse."
+
+[[usage.notes]]
+id = "custom_node"
+text = "ComfyUI's SamplerSEEDS2 node runs it with solver_type phi_2, r 1 and eta 0."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

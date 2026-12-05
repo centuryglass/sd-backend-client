@@ -75,6 +75,36 @@ url = "https://arxiv.org/abs/2311.17042"
 kind = "paper"
 accessed = "2026-12-04"
 
+[res_paper]
+title = "Improved Order Analysis and Design of Exponential Integrator for Diffusion Models Sampling (Zhang, Song and Chen, 2023)"
+url = "https://arxiv.org/abs/2308.02157"
+kind = "paper"
+accessed = "2026-12-04"
+
+[gradient_estimation_paper]
+title = "Interpreting and Improving Diffusion Models from an Optimization Perspective (Permenter and Yuan, 2023; ICML 2024)"
+url = "https://arxiv.org/abs/2306.04848"
+kind = "paper"
+accessed = "2026-12-04"
+
+[er_sde_paper]
+title = "Elucidating the solution space of extended reverse-time SDE for diffusion models (Cui et al., 2023; WACV 2025)"
+url = "https://arxiv.org/abs/2309.06169"
+kind = "paper"
+accessed = "2026-12-04"
+
+[seeds_paper]
+title = "SEEDS: Exponential SDE Solvers for Fast High-Quality Sampling from Diffusion Models (Gonzalez et al., 2023; NeurIPS 2023)"
+url = "https://arxiv.org/abs/2305.14267"
+kind = "paper"
+accessed = "2026-12-04"
+
+[sa_solver_paper]
+title = "SA-Solver: Stochastic Adams Solver for Fast Sampling of Diffusion Models (Xue et al., 2023; NeurIPS 2023)"
+url = "https://arxiv.org/abs/2309.05019"
+kind = "paper"
+accessed = "2026-12-04"
+
 [cfgpp_paper]
 title = "CFG++: Manifold-constrained Classifier Free Guidance for Diffusion Models (Chung et al., 2024)"
 url = "https://arxiv.org/abs/2406.08070"
@@ -136,6 +166,12 @@ accessed = "2026-12-02"
 [cfgpp_readme]
 title = "CFGpp-diffusion/CFGpp README: the official CFG++ code and its guidance range"
 url = "https://github.com/CFGpp-diffusion/CFGpp"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[heunpp_readme]
+title = "Carzit/sd-webui-sampler-heunpp README: Heun++ (test2 is HeunPP2)"
+url = "https://github.com/Carzit/sd-webui-sampler-heunpp/blob/6a70df84b1d0e6c2dff43e1688e49d706f8242a8/README.md"
 kind = "official_docs"
 accessed = "2026-12-04"
 
@@ -309,6 +345,72 @@ accessed = "2026-12-04"
 title = "ComfyUI commit: dpmpp_2s_ancestral_RF for rectified flow (Flux, SD3 and Auraflow)"
 url = "https://github.com/comfyanonymous/ComfyUI/commit/1beb348ee2dafea19615cdcfdcfc096501c2f519"
 kind = "repo_code"
+accessed = "2026-12-04"
+
+[comfyui_commit_heunpp2]
+title = "ComfyUI commit: heunpp2 sampler"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/57eea0efbb07a48d4810b477b29d44ba5425a742"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[comfyui_commit_res_multistep]
+title = "ComfyUI commit: Add res_multistep sampler from the cosmos code"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/90f349f93df3083a507854d7fc7c3e1bb9014e24"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[comfyui_pr_res_multistep_cfgpp]
+title = "ComfyUI pull request #6462, \"Rewrite res_multistep sampler and implement res_multistep_cfg_pp sampler\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/6462"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_pr_res_multistep_ancestral]
+title = "ComfyUI pull request #6731, \"res_multistep: Fix cfgpp and add ancestral samplers\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/6731"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_pr_gradient_estimation]
+title = "ComfyUI pull request #6554, \"Implement gradient-estimation sampler\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/6554"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_pr_gradient_estimation_cfgpp]
+title = "ComfyUI pull request #7809, \"CFG++ for gradient estimation sampler\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/7809"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_pr_er_sde]
+title = "ComfyUI pull request #7187, \"Add ER-SDE sampler\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/7187"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_pr_seeds]
+title = "ComfyUI pull request #7580, \"Add SEEDS (stage 2 & 3 DP) sampler\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/7580"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_pr_sa_solver]
+title = "ComfyUI pull request #8834, \"Add reconstructed SA-Solver sampler\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/8834"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_pr_exp_heun_2_x0]
+title = "ComfyUI pull request #11360, \"Add exp_heun_2_x0 sampler series\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/11360"
+kind = "official_docs"
+accessed = "2026-12-04"
+
+[comfyui_pr_cfgpp_ud10_ab]
+title = "ComfyUI pull request #15951, \"Add cfgpp_ud10_ab sampler.\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/15951"
+kind = "official_docs"
 accessed = "2026-12-04"
 
 # AUTOMATIC1111 WebUI
@@ -543,6 +645,12 @@ accessed = "2026-12-04"
 [reforge_commit_sde_classic]
 title = "reForge commit: Restore/Add DPM++ SDE Classic, an older but faster version of DPM++ SDE"
 url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/4941f15e5ed4d7c712056def667e4ae0775e2609"
+kind = "repo_code"
+accessed = "2026-12-04"
+
+[reforge_commit_res_solver]
+title = "reForge commit: Add DPM++ 4M SDE, Refined Exponential Solver Sampler (credit to DenOfEquity/webUI_ExtraSchedulers)"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/85653931d083db5eb1b9d6ccf20cb17385c80dad"
 kind = "repo_code"
 accessed = "2026-12-04"
 

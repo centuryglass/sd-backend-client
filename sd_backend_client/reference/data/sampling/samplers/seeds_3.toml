@@ -1,10 +1,59 @@
 id = "seeds_3"
 label = "SEEDS 3 DP"
-research_status = "stub"
+summary = "The three-stage form of SEEDS, running the model three times per step; its ComfyUI contributor suggests a lower CFG scale than usual."
+description = """SEEDS 3 adds fresh noise as it goes, so the image changes with the step count, and each step runs \
+the model three times. Its authors report that SEEDS reaches its best quality about 3 to 5 times faster than earlier \
+noise-adding samplers. Its ComfyUI contributor compared it with two-call stochastic samplers at the same number of \
+model calls, and suggests a lower CFG scale for it than the 4 used there. DP in its name means the data-prediction \
+form."""
+how_it_works = """SEEDS 3 is the third-stage solver from Gonzalez et al. (2023). Each step calls the model at the \
+start and at points a third and two thirds of the way along it in log noise level, then combines the first and last \
+clean-image predictions. Each stage carries over a decayed share of the previous stage's noise and adds one new \
+sample, as SEEDS 2 does. ComfyUI's contributor implemented the data-prediction form only, and reForge copies \
+ComfyUI's code."""
+sources = ["seeds_paper", "comfyui_k_sampling", "comfyui_pr_seeds", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_common", "reforge_shared_options", "recorded_fixtures"]
+research_status = "drafted"
 open_questions = [
-    "Matched to ComfyUI's `seeds_3` by name only; confirm the Forge-family \"SEEDS 3 DP\" runs the same algorithm.",
+    "The only comparison on a Stable Diffusion model is its ComfyUI contributor's grid against two-call stochastic samplers; a committed comparison grid would settle its tier and the CFG range it wants.",
 ]
+tier = "standard"
+family = "seeds_3"
+category = "stochastic"
+convergent = false
+model_calls_per_step = 3
+
+[origin]
+source = "seeds_paper"
+year = 2023
 
 [names]
 forge = ["SEEDS 3 DP", "SEEDS_3"]
 comfyui = ["seeds_3"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "Strength of the added noise; 0 makes the sampler deterministic."
+names = { forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+range = [0.0, 1.0]
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Its ComfyUI contributor suggests a lower CFG scale than the 4 used in their comparison."
+
+[[usage.notes]]
+id = "comfyui_settings"
+text = "ComfyUI runs it at eta 1, and no ComfyUI node changes its settings."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "reforge_eta"
+text = "reForge reads this sampler's eta from the shared eta setting for k-diffusion samplers, eta_ancestral."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

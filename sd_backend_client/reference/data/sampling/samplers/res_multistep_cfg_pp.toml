@@ -1,10 +1,42 @@
 id = "res_multistep_cfg_pp"
 label = "RES Multistep CFG++"
-research_status = "stub"
-open_questions = [
-    "Matched to ComfyUI's `res_multistep_cfg_pp` by name only; confirm the Forge-family \"RES Multistep CFG++\" runs the same algorithm.",
-]
+summary = "RES Multistep with CFG++ guidance, used at a CFG scale near 1; its authors report less oversaturation and better prompt adherence than regular CFG."
+description = """RES Multistep CFG++ is RES Multistep with CFG++, a change to how classifier-free guidance is applied. \
+The CFG++ authors report that it reduces the oversaturation and loss of variety that high CFG scales cause, and \
+improves prompt adherence. It needs a much lower CFG scale than usual: CFG++'s range of 0 to 1 does about what a \
+regular scale of 1 to 12.5 does. Like RES Multistep it adds no noise, so the image settles as steps rise, and each \
+step runs the model once."""
+how_it_works = """Each step blends the guided clean-image prediction with the previous step's unconditional \
+prediction, as RES Multistep blends guided ones, and renoises toward the next level along the unconditional \
+prediction's noise, the change CFG++ from Chung et al. (2024) makes to guidance. Its contributor based the CFG++ \
+handling on ComfyUI's DPM++ 2S Ancestral CFG++. A later pull request corrected it to keep the unconditional \
+prediction as the history it blends with. ComfyUI and reForge run the same code."""
+sources = ["cfgpp_paper", "comfyui_k_sampling", "comfyui_pr_res_multistep_cfgpp", "comfyui_pr_res_multistep_ancestral", "reforge_k_sampling", "reforge_alter_samplers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "res_multistep"
+variant_of = "res_multistep"
+variant_kinds = ["cfg_pp"]
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "comfyui_pr_res_multistep_cfgpp"
+year = 2025
 
 [names]
 forge = ["RES Multistep CFG++", "res_multistep_cfg_pp"]
 comfyui = ["res_multistep_cfg_pp"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

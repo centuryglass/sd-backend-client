@@ -1,10 +1,104 @@
 id = "sa_solver"
 label = "SA-Solver"
-research_status = "stub"
+summary = "A stochastic sampler at Euler's per-step cost that adds noise only mid-schedule, so composition stays close to a deterministic sampler's."
+description = """SA-Solver runs the model once per step and, by default, adds fresh noise only in the middle part of \
+the schedule. Its ComfyUI contributor says this gives images whose structure and composition can be close to a \
+deterministic sampler's. Because it still adds noise, the image changes with the step count. Its authors report \
+results better than or comparable to the best few-step samplers. Its contributor showed it working on SDXL and on \
+SD3.5, a flow model."""
+how_it_works = """SA-Solver (Xue et al., 2023) is a stochastic Adams method. A predictor extrapolates from up to \
+three earlier clean-image predictions to the next noise level, and after the next model call a corrector refines that \
+step using up to four. It works in log noise level, which lets it handle flow models too. Noise is injected only \
+between 20 and 80 percent of the way through the schedule by default. ComfyUI's contributor rewrote the official code \
+to allow any order, and reForge copies ComfyUI's code."""
+sources = ["sa_solver_paper", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "comfyui_pr_sa_solver", "reforge_k_sampling", "reforge_alter_samplers", "recorded_fixtures"]
+research_status = "drafted"
 open_questions = [
-    "Matched to ComfyUI's `sa_solver` by name only; confirm the Forge-family \"SA-Solver\" runs the same algorithm.",
+    "The only comparison on Stable Diffusion models is its ComfyUI contributor's SDXL and SD3.5 grids; a committed comparison grid would settle its tier.",
 ]
+tier = "standard"
+family = "sa_solver"
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "sa_solver_paper"
+year = 2023
 
 [names]
 forge = ["SA-Solver"]
 comfyui = ["sa_solver"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "Strength of the added noise; 0 makes the sampler deterministic."
+names = { comfyui = "eta" }
+type = "float"
+default = 1.0
+range = [0.0, 10.0]
+
+[[usage.settings]]
+id = "sde_start_percent"
+label = "Noise Start"
+summary = "How far through the schedule noise starts being added."
+names = { comfyui = "sde_start_percent" }
+type = "float"
+default = 0.2
+range = [0.0, 1.0]
+
+[[usage.settings]]
+id = "sde_end_percent"
+label = "Noise End"
+summary = "How far through the schedule noise stops being added."
+names = { comfyui = "sde_end_percent" }
+type = "float"
+default = 0.8
+range = [0.0, 1.0]
+
+[[usage.settings]]
+id = "predictor_order"
+label = "Predictor Order"
+summary = "How many earlier predictions the predictor draws on."
+names = { comfyui = "predictor_order" }
+type = "int"
+default = 3
+range = [1.0, 6.0]
+
+[[usage.settings]]
+id = "corrector_order"
+label = "Corrector Order"
+summary = "How many predictions the corrector draws on; 0 turns the corrector off."
+names = { comfyui = "corrector_order" }
+type = "int"
+default = 4
+range = [0.0, 6.0]
+
+[[usage.settings]]
+id = "use_pece"
+label = "PECE Mode"
+summary = "Runs the model again on each corrected result, as SA-Solver PECE does."
+names = { comfyui = "use_pece" }
+type = "bool"
+default = false
+
+[[usage.notes]]
+id = "custom_node"
+text = "Only ComfyUI's SamplerSASolver node exposes its settings; the KSampler and reForge run the defaults."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "noise_modes"
+text = "In ComfyUI's SamplerSASolver node, eta 0 gives a deterministic sampler, and widening the noise interval to the whole schedule gives a fully stochastic one."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "high_orders"
+text = "Its ComfyUI contributor found that higher orders may need smaller steps, full precision and PECE mode to stay stable."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

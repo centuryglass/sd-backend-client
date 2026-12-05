@@ -1,6 +1,38 @@
 id = "cfgpp_ud10_ab"
 label = "CFG++ UD10 AB"
-research_status = "stub"
+summary = "An experimental CFG++ sampler tuned for the Anima model at low step counts; its author suggests a CFG scale of 2 there."
+description = """CFG++ UD10 AB came out of an experiment in which ComfyUI's author had a language model design a \
+better sampler for the base Anima model. Its author found it a bit better than the other samplers at low step counts \
+and suggests a CFG scale of 2 on base Anima. It should also work on other models, but its author is not sure of the \
+best settings for them. It runs the model once per step and adds no noise, so the image settles as steps rise. \
+ComfyUI only."""
+how_it_works = """Each step is a CFG++ Euler step: it moves toward the guided clean-image prediction and renoises \
+along the unconditional prediction's direction, which takes in a tenth of that direction's change since the previous \
+step. The result is blended a quarter of the way toward a two-step Adams-Bashforth step that also draws on the \
+previous step's direction. The last step replaces the result with a straight-line extrapolation of the last two \
+clean-image predictions to zero noise."""
+sources = ["cfgpp_paper", "comfyui_k_sampling", "comfyui_samplers", "comfyui_pr_cfgpp_ud10_ab", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "Its author tuned it only on Anima; what CFG scale and step counts suit SD1.5, SDXL and flow models, and does it keep its low-step advantage there?",
+]
+tier = "experimental"
+tier_sources = ["comfyui_pr_cfgpp_ud10_ab"]
+family = "cfgpp_ud10_ab"
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "comfyui_pr_cfgpp_ud10_ab"
+year = 2026
 
 [names]
 comfyui = ["cfgpp_ud10_ab"]
+
+[usage]
+cfg = { max = 2.0 }
+
+[[usage.notes]]
+id = "cfg_scale"
+text = "Its author suggests a CFG scale of 2 on base Anima and is not sure of the best value on other models."

@@ -1,10 +1,39 @@
 id = "gradient_estimation"
 label = "Gradient Estimation"
-research_status = "stub"
+summary = "An Euler-cost sampler that adds no noise and corrects each step using the previous one; its authors designed it for few-step sampling."
+description = """Gradient Estimation runs the model once per step, the same cost as Euler, and adds no noise, so the \
+same seed gives the same image and more steps refine it. Its authors report state-of-the-art quality in as few as 5 \
+to 10 model calls on small benchmark models, and say it also gives high-quality images on latent diffusion models. \
+Its ComfyUI contributor showed it with a CFG scale of 3 and the Exponential schedule."""
+how_it_works = """Permenter and Yuan (2023) read denoising as approximate gradient descent on the distance to the \
+set of real images, with DDIM as the plain gradient step. Their sampler takes that Euler step, then adds the change \
+in the step direction since the previous step, scaled by a factor gamma, which extrapolates the direction much like a \
+momentum term. The first step and the last step to zero noise are plain. ComfyUI's contributor implemented the \
+paper's algorithm 2 with gamma at 2, the value the paper suggests, and reForge copies ComfyUI's code."""
+sources = ["gradient_estimation_paper", "comfyui_k_sampling", "comfyui_pr_gradient_estimation", "reforge_k_sampling", "reforge_alter_samplers", "recorded_fixtures"]
+research_status = "drafted"
 open_questions = [
-    "Matched to ComfyUI's `gradient_estimation` by name only; confirm the Forge-family \"Gradient Estimation\" runs the same algorithm.",
+    "The paper's few-step results are on pixel-space benchmark models; no comparison on Stable Diffusion models places Gradient Estimation against DPM++ 2M or UniPC, so a committed comparison grid would settle its tier.",
 ]
+tier = "standard"
+family = "gradient_estimation"
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "gradient_estimation_paper"
+year = 2023
 
 [names]
 forge = ["Gradient Estimation", "gradient_estimation"]
 comfyui = ["gradient_estimation"]
+
+[[usage.notes]]
+id = "fixed_gamma"
+text = "No backend exposes its gamma setting; all run it at 2, the paper's suggested value."
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

@@ -1,10 +1,82 @@
 id = "er_sde"
 label = "ER SDE"
-research_status = "stub"
+summary = "A stochastic sampler at Euler's per-step cost; its authors report the quality of noise-adding samplers at the speed of deterministic ones."
+description = """ER SDE adds fresh noise every step, so the image keeps changing as the step count rises, but each \
+step runs the model only once. Its authors report the best results among the stochastic samplers they tested while \
+keeping the speed of deterministic ones, at 20 model calls on their ImageNet benchmark. Its ComfyUI contributor notes \
+that the Align Your Steps authors used it in their experiments, and showed it with that schedule at 10 and 30 steps."""
+how_it_works = """ER SDE is the third-order VP ER-SDE-Solver from Cui et al. (2023), who describe a family of reverse \
+equations that spans the usual deterministic and noise-adding samplers, picked by a noise-scaling function. Each step \
+blends the current latent with the model's clean-image prediction, adds correction terms from up to two earlier \
+predictions, and injects noise sized by the scaling. The backends use the scaling the authors used in most of their \
+experiments. ComfyUI's contributor followed the paper's algorithm 5 with the official code's integration, and reForge \
+and Forge Neo copy ComfyUI's code."""
+sources = ["er_sde_paper", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "comfyui_pr_er_sde", "reforge_k_sampling", "reforge_alter_samplers", "neo_k_sampling", "neo_samplers_kdiffusion", "recorded_fixtures"]
+research_status = "drafted"
 open_questions = [
-    "Matched to ComfyUI's `er_sde` by name only; confirm the Forge-family \"ER SDE\" runs the same algorithm.",
+    "No comparison on Stable Diffusion models places ER SDE against DPM++ 2M SDE or Euler a; a committed comparison grid would settle its tier.",
 ]
+tier = "standard"
+family = "er_sde"
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "er_sde_paper"
+year = 2023
 
 [names]
 forge = ["ER SDE", "er_sde"]
 comfyui = ["er_sde"]
+
+[[usage.settings]]
+id = "solver_type"
+label = "Solver Type"
+summary = "The noise scaling: the paper's ER-SDE default, a plain reverse-time SDE, or a deterministic ODE."
+names = { comfyui = "solver_type" }
+type = "enum"
+default = "ER-SDE"
+choices = ["ER-SDE", "Reverse-time SDE", "ODE"]
+
+[[usage.settings]]
+id = "max_stage"
+label = "Max Stage"
+summary = "How many earlier predictions each step draws on, up to 3."
+names = { comfyui = "max_stage" }
+type = "int"
+default = 3
+range = [1.0, 3.0]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "Strength of the added noise; 0 makes the sampler deterministic."
+names = { comfyui = "eta" }
+type = "float"
+default = 1.0
+range = [0.0, 10.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { comfyui = "s_noise" }
+type = "float"
+default = 1.0
+range = [0.0, 100.0]
+
+[[usage.notes]]
+id = "custom_node"
+text = "Only ComfyUI's SamplerER_SDE node exposes its settings; the KSampler and the Forge-family WebUIs run the defaults."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "large_eta"
+text = "ComfyUI's SamplerER_SDE node warns that a large eta may give invalid outputs; lower it if that happens."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

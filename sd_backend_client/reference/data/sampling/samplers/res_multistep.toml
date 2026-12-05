@@ -1,11 +1,36 @@
 id = "res_multistep"
-label = "Res Multistep"
-research_status = "stub"
+label = "RES Multistep"
+summary = "A DPM++ 2M-like sampler that adds no noise and runs the model once per step; ComfyUI's author says it works with all models."
+description = """RES Multistep runs the model once per step, the same cost as Euler, and adds no noise, so the same \
+seed gives the same image and more steps refine it. Its ComfyUI contributor describes it as a modified DPM-Solver++, \
+the method behind DPM++ 2M. ComfyUI's author took it from NVIDIA's Cosmos code and says it should work with all \
+models."""
+how_it_works = """RES Multistep is the second-order multistep method from the Refined Exponential Solver paper \
+(Zhang, Song and Chen, 2023), which adds order conditions that earlier exponential-integrator samplers such as \
+DPM-Solver++ miss. Each step calls the model once and combines its clean-image prediction with the previous step's, \
+with weights worked out from the step sizes in log noise level. The first step is a plain Euler step. The authors \
+report fewer numerical errors than DPM-Solver++ at the same number of model calls. ComfyUI, reForge and Forge Neo run \
+the same code."""
+sources = ["res_paper", "comfyui_k_sampling", "comfyui_samplers", "comfyui_commit_res_multistep", "comfyui_pr_res_multistep_cfgpp", "comfyui_pr_res_multistep_ancestral", "reforge_k_sampling", "reforge_alter_samplers", "neo_k_sampling", "neo_samplers_kdiffusion", "recorded_fixtures"]
+research_status = "drafted"
 open_questions = [
-    "Matched to ComfyUI's `res_multistep` by name only; confirm the Forge-family \"Res Multistep\" runs the same algorithm.",
-    "Matched to ComfyUI's `res_multistep` by name only; confirm the Forge-family \"RES Multistep\" runs the same algorithm.",
+    "No comparison on Stable Diffusion models places RES Multistep against DPM++ 2M or UniPC; a committed comparison grid would settle its tier.",
 ]
+tier = "standard"
+family = "res_multistep"
+category = "multistep"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "res_paper"
+year = 2023
 
 [names]
 forge = ["Res Multistep", "res_multistep", "RES Multistep"]
 comfyui = ["res_multistep"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]
