@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.8.1](https://github.com/centuryglass/sd-backend-client/compare/v0.8.0...v0.8.1) (2026-12-05)
+
+
+### Documentation
+
+* research the distilled-model sampler records ([#210](https://github.com/centuryglass/sd-backend-client/issues/210)) ([3ce62ff](https://github.com/centuryglass/sd-backend-client/commit/3ce62ff9b302eee40adc3368422653715072b73c))
+* research the newer ComfyUI sampler records ([#213](https://github.com/centuryglass/sd-backend-client/issues/213)) ([48cadd0](https://github.com/centuryglass/sd-backend-client/commit/48cadd0d85ec72979f5e2a1d371cb55ab7d63429))
+* research the sampler variant records ([#212](https://github.com/centuryglass/sd-backend-client/issues/212)) ([e2d54d1](https://github.com/centuryglass/sd-backend-client/commit/e2d54d1e198193127164528a7e615e0a34c2718b))
+
 ## [0.8.0](https://github.com/centuryglass/sd-backend-client/compare/v0.7.0...v0.8.0) (2026-12-03)
 
 
