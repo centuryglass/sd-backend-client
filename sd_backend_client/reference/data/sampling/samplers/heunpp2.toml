@@ -1,10 +1,75 @@
 id = "heunpp2"
 label = "HeunPP2"
-research_status = "stub"
+summary = "A Heun-style sampler that runs the model up to three times per step; its author says 10 to 20 steps are enough in most cases."
+description = """HeunPP2 checks each step against up to two look-ahead model calls, so a step costs up to three times \
+as much as an Euler step. Its author says 10 to 20 steps are enough in most cases, and that past 80 steps it gives \
+almost the same image as Euler. It weights the look-ahead directions less as the noise falls, which its author says \
+avoids the noise Heun can leave. At its default settings it adds no noise, so the image settles as steps rise."""
+how_it_works = """HeunPP2 is test version 2 of Carzit's Heun++, a higher-order Runge-Kutta-style step. Each step \
+takes Euler steps to the next two noise levels, asking the model at each, then moves by a weighted average of the \
+three directions. The look-ahead weights shrink with the noise level relative to the starting noise, so late steps \
+act almost like Euler. The second-to-last step uses one look-ahead, and the last is a plain Euler step. ComfyUI ported \
+it in 2023, and Forge and reForge copy ComfyUI's code."""
+sources = ["heunpp_readme", "comfyui_k_sampling", "comfyui_commit_heunpp2", "forge_samplers_kdiffusion", "forge_k_sampling", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "recorded_fixtures"]
+research_status = "drafted"
 open_questions = [
-    "Matched to ComfyUI's `heunpp2` by name only; confirm the Forge-family \"HeunPP2\" runs the same algorithm.",
+    "Only its author's own example compares HeunPP2 with other samplers; a committed comparison grid against Heun and DPM++ 2M at the same number of model calls would settle its tier.",
 ]
+tier = "standard"
+family = "heunpp2"
+category = "single_step"
+convergent = true
+model_calls_per_step = 3
+
+[origin]
+source = "heunpp_readme"
+year = 2023
 
 [names]
 forge = ["HeunPP2", "heunpp2"]
 comfyui = ["heunpp2"]
+
+[[usage.settings]]
+id = "s_churn"
+label = "Sigma Churn"
+summary = "Adds noise back at each step; 0 keeps the sampler deterministic."
+names = { forge = "heunpp2_s_churn" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_tmin"
+label = "Sigma Tmin"
+summary = "The lowest noise level at which churn applies."
+names = { forge = "heunpp2_s_tmin" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise churn adds."
+names = { forge = "heunpp2_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "step_range"
+text = "Its author says 10 to 20 steps are enough in most cases, and that above 80 steps it gives almost the same image as Euler."
+
+[[usage.notes]]
+id = "last_steps"
+text = "The last two steps make fewer model calls: two for the second-to-last and one for the last."
+
+[[usage.notes]]
+id = "reforge_settings"
+text = "Only reForge exposes its churn settings; ComfyUI and Forge run it with churn off."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

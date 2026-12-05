@@ -1,10 +1,59 @@
 id = "exp_heun_2_x0_sde"
 label = "EXP Heun 2 x0 SDE"
-research_status = "stub"
-open_questions = [
-    "Matched to ComfyUI's `exp_heun_2_x0_sde` by name only; confirm the Forge-family \"EXP Heun 2 x0 SDE\" runs the same algorithm.",
-]
+summary = "EXP Heun 2 x0 that adds fresh noise as it goes; varied results that change with the step count, at two model calls per step."
+description = """EXP Heun 2 x0 SDE is the noise-adding form of EXP Heun 2 x0. It runs the model twice per step and \
+adds fresh noise as it goes, so the image keeps changing as the step count rises instead of settling, which gives \
+more varied results. Its ComfyUI contributor showed it alongside EXP Heun 2 x0 on a zero-terminal-SNR schedule."""
+how_it_works = """It is SEEDS 2 with its second model call moved to the end of the step and the second-order phi_2 \
+weights, keeping SEEDS 2's noise. Each step calls the model at the current noise level and again at the next, adding \
+noise to the latent the second call sees and to the step's result, by an amount set by eta; at eta 0 it becomes EXP \
+Heun 2 x0. ComfyUI and reForge run the same code."""
+sources = ["seeds_paper", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "comfyui_pr_exp_heun_2_x0", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_common", "reforge_shared_options", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "exp_heun_2_x0"
+variant_of = "exp_heun_2_x0"
+variant_kinds = ["sde"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "comfyui_pr_exp_heun_2_x0"
+year = 2025
 
 [names]
 forge = ["EXP Heun 2 x0 SDE", "exp_heun2_sde"]
 comfyui = ["exp_heun_2_x0_sde"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "Strength of the added noise; 0 turns it into EXP Heun 2 x0."
+names = { forge = "eta_ancestral", comfyui = "eta" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { comfyui = "s_noise" }
+type = "float"
+default = 1.0
+range = [0.0, 100.0]
+
+[[usage.notes]]
+id = "custom_node"
+text = "ComfyUI's SamplerSEEDS2 node runs it with solver_type phi_2 and r 1, and exposes its eta and noise scale."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "reforge_eta"
+text = "reForge reads this sampler's eta from the shared eta setting for k-diffusion samplers, eta_ancestral."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

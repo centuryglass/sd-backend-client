@@ -1,10 +1,51 @@
 id = "res_multistep_ancestral"
 label = "RES Multistep Ancestral"
-research_status = "stub"
-open_questions = [
-    "Matched to ComfyUI's `res_multistep_ancestral` by name only; confirm the Forge-family \"RES Multistep Ancestral\" runs the same algorithm.",
-]
+summary = "RES Multistep that adds fresh noise every step, as Euler a does; varied results that change with the step count."
+description = """RES Multistep Ancestral is RES Multistep with ancestral noise: each step removes a little more \
+noise than scheduled and adds fresh random noise back. The image keeps changing as the step count rises instead of \
+settling, which gives more varied results. Like RES Multistep it runs the model once per step."""
+how_it_works = """Each step aims below the scheduled noise level, takes the RES Multistep step there, then adds \
+fresh noise back up to the scheduled level, by an amount set by eta, as Euler a does; at eta 0 it becomes RES \
+Multistep. Its contributor added it because RES Multistep is a modified DPM-Solver++, which makes an ancestral form \
+straightforward. ComfyUI and reForge run the same code."""
+sources = ["comfyui_k_sampling", "comfyui_custom_sampler_nodes", "comfyui_pr_res_multistep_ancestral", "reforge_k_sampling", "reforge_alter_samplers", "reforge_samplers_common", "reforge_shared_options", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+family = "res_multistep"
+variant_of = "res_multistep"
+variant_kinds = ["ancestral"]
+category = "stochastic"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "comfyui_pr_res_multistep_ancestral"
+year = 2025
 
 [names]
 forge = ["RES Multistep Ancestral", "res_multistep_ancestral"]
 comfyui = ["res_multistep_ancestral"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step adds; 0 turns it into RES Multistep."
+names = { forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+range = [0.0, 1.0]
+
+[[usage.notes]]
+id = "comfyui_eta"
+text = "ComfyUI runs it at eta 1, and no ComfyUI node changes its eta."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "reforge_eta"
+text = "reForge reads this sampler's eta from the shared eta setting for k-diffusion samplers, eta_ancestral."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]
