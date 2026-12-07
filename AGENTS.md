@@ -387,8 +387,9 @@ valid for the version it was generated with.
   - scope changes: work split off, dropped or deferred.
 
   Leave out progress narration, drafts, options nobody seriously considered, and anything the PR description says.
-  Post at most one comment per issue per session, when the session's work on it ends, with the footer in "What an AI
-  agent writes".
+- **Expand or correct your own comment by editing it while it is still the latest one on the issue.** Once anyone has
+  commented after it, post a new comment saying what changed, since an edit notifies no one and can leave a reply
+  answering text that is gone.
 - **Open issues are usually already in context.** Claude Code's `SessionStart` hook (`.claude/hooks/session-start.sh`)
   runs `scripts/issues.py`, which writes `.claude/cache/issues/` (`index.md` of open issues, `closed.md` of closed
   ones, and one file per issue) and prints only `index.md`. OpenCode's plugin (`.opencode/plugins/issue-cache.ts`) runs
