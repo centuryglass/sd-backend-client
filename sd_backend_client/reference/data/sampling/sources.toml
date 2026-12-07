@@ -715,7 +715,7 @@ commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
 path = "modules/sd_samplers_lcm.py"
 
 [reforge_schedulers]
-title = "reForge scheduler table (Turbo scheduler)"
+title = "reForge scheduler table and schedule functions"
 url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules/sd_schedulers.py"
 kind = "local_code"
 accessed = "2026-12-04"
@@ -839,6 +839,356 @@ accessed = "2026-12-04"
 project = "sd-webui-forge-classic (Forge Neo)"
 commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
 path = "modules_forge/forge_alter_samplers.py"
+
+# Schedulers: papers, project pages and model cards
+
+[ays_paper]
+title = "Align Your Steps: Optimizing Sampling Schedules in Diffusion Models (Sabour, Fidler and Kreis, 2024; ICML 2024)"
+url = "https://arxiv.org/abs/2404.14507"
+kind = "paper"
+accessed = "2026-12-06"
+
+[ays_project_page]
+title = "Align Your Steps project page (NVIDIA Toronto AI Lab): comparisons with DPM-Solver++(2M) at 10 steps"
+url = "https://research.nvidia.com/labs/toronto-ai/AlignYourSteps/"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[ays_howto]
+title = "Align Your Steps how-to: the 10-step schedules for SD1.5, SDXL, DeepFloyd-IF and SVD, and log-linear interpolation"
+url = "https://research.nvidia.com/labs/toronto-ai/AlignYourSteps/howto.html"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[beta_sampling_paper]
+title = "Beta Sampling is All You Need: Efficient Image Generation Strategy for Diffusion Models using Stepwise Spectral Analysis (Lee et al., 2024; WACV 2025)"
+url = "https://arxiv.org/abs/2407.12173"
+kind = "paper"
+accessed = "2026-12-06"
+
+[gits_paper]
+title = "On the Trajectory Regularity of ODE-based Diffusion Sampling (Chen et al., 2024; ICML 2024)"
+url = "https://arxiv.org/abs/2405.11326"
+kind = "paper"
+accessed = "2026-12-06"
+
+[laplace_schedule_paper]
+title = "Improved Noise Schedule for Diffusion Training (Hang et al., 2024)"
+url = "https://arxiv.org/abs/2407.03297"
+kind = "paper"
+accessed = "2026-12-06"
+
+[hf_sdxl_lightning]
+title = "ByteDance/SDXL-Lightning model card"
+url = "https://huggingface.co/ByteDance/SDXL-Lightning"
+kind = "model_card"
+accessed = "2026-12-06"
+
+[mochi_pipelines]
+title = "Genmo Mochi pipelines: linear_quadratic_schedule and the Euler sampling loop"
+url = "https://github.com/genmoai/mochi/blob/15c9bad662df1fa3e7b53136423695b286484c08/src/genmo/mochi_preview/pipelines.py"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[diffusers_flow_match_euler]
+title = "diffusers FlowMatchEulerDiscreteScheduler"
+url = "https://github.com/huggingface/diffusers/blob/b7177741f47a4b200105b9ef67507aa8338f21d0/src/diffusers/schedulers/scheduling_flow_match_euler_discrete.py"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[res4lyf_sigmas]
+title = "RES4LYF sigmas.py: bong_tangent_scheduler"
+url = "https://github.com/ClownsharkBatwing/RES4LYF/blob/cb2c312d979b3ab4aaca97a3b70f892f4be554f4/sigmas.py#L4077"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[denofequity_extra_schedulers_readme]
+title = "DenOfEquity/webUI_ExtraSchedulers README: cosine, cosine-exponential blend, phi, Laplace and Karras Dynamic"
+url = "https://github.com/DenOfEquity/webUI_ExtraSchedulers/blob/705c39ab6774c245d5ded5ff7213cba600320886/README.md"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[denofequity_extra_schedulers]
+title = "DenOfEquity/webUI_ExtraSchedulers scheduler code, the original reForge ported"
+url = "https://github.com/DenOfEquity/webUI_ExtraSchedulers/blob/705c39ab6774c245d5ded5ff7213cba600320886/scripts/extra_schedulers.py"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[golden_scheduler_readme]
+title = "Extraltodeus/sigmas_tools_and_the_golden_scheduler README: the Golden Scheduler"
+url = "https://github.com/Extraltodeus/sigmas_tools_and_the_golden_scheduler/blob/c243e85c77982dacfda6247649860cbe8fa139ee/README.md"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[kdiff_external]
+title = "k-diffusion model wrappers: DiscreteSchedule.get_sigmas, sigma_to_t and t_to_sigma (the version A1111 pins)"
+url = "https://github.com/crowsonkb/k-diffusion/blob/ab527a9a6d347f364e3d185ba6d714e22d80cb3c/k_diffusion/external.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "k-diffusion"
+commit = "ab527a9a6d347f364e3d185ba6d714e22d80cb3c"
+path = "k_diffusion/external.py"
+
+# Schedulers: ComfyUI
+
+[comfyui_commit_initial]
+title = "ComfyUI commit: Initial commit (normal, karras and simple schedulers)"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/220afe33101a3874cf40e9cc221d27f8a8b1fae1"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[comfyui_commit_ddim]
+title = "ComfyUI commit: Implement DDIM sampler (ddim_uniform scheduler)"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/f04dc2c2f4cba93ee180a337347df6f9f567aa70"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[comfyui_commit_exponential]
+title = "ComfyUI commit: Add DPM-Solver++(2M) SDE and exponential scheduler"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/069657fbf3d8d977ead39ab206d8c917bbcc4997"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[comfyui_commit_sgm_uniform]
+title = "ComfyUI commit: Add sgm_uniform scheduler that acts like the default one in sgm"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/e244b2df83ab928a4d08c8a9a6dfc4eae494a907"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[comfyui_commit_beta]
+title = "ComfyUI commit: Implement beta sampling scheduler"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/6ab8cad22ee376c0a9a506924cca278bb650afcc"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[comfyui_commit_mochi]
+title = "ComfyUI commit: Basic Genmo Mochi video model support (linear_quadratic scheduler)"
+url = "https://github.com/comfyanonymous/ComfyUI/commit/5cbb01bc2f7d4ad27e74c777771f58d468e16649"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[comfyui_pr_kl_optimal]
+title = "ComfyUI pull request #6206, \"Add kl_optimal scheduler\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/6206"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[comfyui_pr_laplace]
+title = "ComfyUI pull request #4990, \"add laplace scheduler [2407.03297]\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/4990"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[comfyui_pr_gits]
+title = "ComfyUI pull request #3769, \"feat: add gits scheduler\""
+url = "https://github.com/comfyanonymous/ComfyUI/pull/3769"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[comfyui_ays_node]
+title = "ComfyUI AlignYourStepsScheduler node"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/46493d824fd7eac25a741e505159e4c9e0ef0ebd/comfy_extras/nodes_align_your_steps.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "ComfyUI"
+commit = "46493d824fd7eac25a741e505159e4c9e0ef0ebd"
+path = "comfy_extras/nodes_align_your_steps.py"
+
+[comfyui_gits_node]
+title = "ComfyUI GITSScheduler node and its noise-level tables"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/46493d824fd7eac25a741e505159e4c9e0ef0ebd/comfy_extras/nodes_gits.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "ComfyUI"
+commit = "46493d824fd7eac25a741e505159e4c9e0ef0ebd"
+path = "comfy_extras/nodes_gits.py"
+
+[comfyui_flux_nodes]
+title = "ComfyUI Flux nodes: Flux2Scheduler and its resolution-dependent shift"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/46493d824fd7eac25a741e505159e4c9e0ef0ebd/comfy_extras/nodes_flux.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "ComfyUI"
+commit = "46493d824fd7eac25a741e505159e4c9e0ef0ebd"
+path = "comfy_extras/nodes_flux.py"
+
+[comfyui_examples_flux]
+title = "ComfyUI examples: Flux (example workflows use the euler sampler with the simple scheduler)"
+url = "https://comfyanonymous.github.io/ComfyUI_examples/flux/"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[comfyui_examples_sd3]
+title = "ComfyUI examples: SD3.5 (example workflows use the euler sampler with the sgm_uniform scheduler)"
+url = "https://comfyanonymous.github.io/ComfyUI_examples/sd3/"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[comfyui_examples_sdturbo]
+title = "ComfyUI examples: SDXL Turbo (SDTurboScheduler with euler_ancestral)"
+url = "https://comfyanonymous.github.io/ComfyUI_examples/sdturbo/"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+# Schedulers: AUTOMATIC1111 WebUI
+
+[a1111_schedulers]
+title = "stable-diffusion-webui scheduler table and schedule functions"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_schedulers.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_schedulers.py"
+
+[a1111_pr_exponential_2m_sde]
+title = "stable-diffusion-webui pull request #12300, \"Add exponential scheduler variant to sampler selection for DPM-Solver++(2M) SDE sampler\""
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/12300"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[a1111_pr_sgm_uniform]
+title = "stable-diffusion-webui pull request #15325, \"Sgm uniform scheduler for SDXL-Lightning models\""
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/15325"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[a1111_pr_scheduler_selection]
+title = "stable-diffusion-webui pull request #15333, \"Scheduler selection in main UI\" (adds Automatic)"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/15333"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[a1111_pr_ays]
+title = "stable-diffusion-webui pull request #15751, \"Add Align Your Steps to available schedulers\""
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/15751"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[a1111_comment_gits_sigmas]
+title = "stable-diffusion-webui pull request #15751 comment: sigmas for the GITS paper's recommended timesteps"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/15751#issuecomment-2122337175"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[a1111_comment_ays_32]
+title = "stable-diffusion-webui pull request #15751 comment: hand-made 11- and 32-step AYS sigma lists"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/15751#issuecomment-2143648234"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[a1111_pr_kl_optimal]
+title = "stable-diffusion-webui pull request #15608, \"Add KL Optimal scheduler\""
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/15608"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[a1111_pr_simple]
+title = "stable-diffusion-webui pull request #16142, \"Add Simple Scheduler\" (ported from ComfyUI)"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/16142"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[a1111_pr_beta]
+title = "stable-diffusion-webui pull request #16235, \"Feature: Beta scheduler\""
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/16235"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+# Schedulers: Forge, reForge and Forge Neo
+
+[forge_schedulers]
+title = "Stable Diffusion WebUI Forge scheduler table (Turbo and the Align Your Steps variants)"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/sd_schedulers.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/sd_schedulers.py"
+
+[forge_commit_webui_110]
+title = "Stable Diffusion WebUI Forge commit: Gradio 4 + WebUI 1.10 (adds the Turbo scheduler)"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/commit/e26abf87ecd1eefd9ab0a198eee56f9c643e4001"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[forge_commit_ays_variants]
+title = "Stable Diffusion WebUI Forge commit: Add Align Your Steps GITS, AYS 11 Steps and AYS 32 Steps Schedulers"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/commit/9f5a27ca4ed28261734f10b0706e9221f35051a5"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[reforge_commit_ays_variants]
+title = "reForge commit: Add AYS GITS-11-32 steps Schedulers Variants"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/2650c4fbc64c92e4cbee73a2af5f3c101ff0ebb8"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[reforge_commit_extra_schedulers]
+title = "reForge commit: cosine, cosine-exponential, phi, laplace and karras dynamic schedulers (credited to webUI_ExtraSchedulers)"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/85653931d083db5eb1b9d6ccf20cb17385c80dad"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[reforge_ldm_samplers]
+title = "reForge ldm_patched scheduler table, used by its ComfyUI-style samplers"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/ldm_patched/modules/samplers.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "ldm_patched/modules/samplers.py"
+
+[neo_schedulers]
+title = "Forge Neo scheduler table and schedule functions"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/modules/sd_schedulers.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "sd-webui-forge-classic (Forge Neo)"
+commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
+path = "modules/sd_schedulers.py"
+
+[neo_shared_options]
+title = "Forge Neo sampler settings"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/modules/shared_options.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "sd-webui-forge-classic (Forge Neo)"
+commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
+path = "modules/shared_options.py"
+
+[neo_engine_base]
+title = "Forge Neo diffusion engine base: is_webui_legacy_model (SD1.5 and SDXL)"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/backend/diffusion_engine/base.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "sd-webui-forge-classic (Forge Neo)"
+commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
+path = "backend/diffusion_engine/base.py"
+
+[neo_commit_schedulers]
+title = "Forge Neo commit: schedulers (adds Bong Tangent)"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/commit/eb3e8a7c80cb1f5525a3e874cffd53570412e809"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[neo_commit_linear_quadratic]
+title = "Forge Neo commit: sampler (adds Linear Quadratic)"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/commit/0c86c763d7a047f2e4cebe690abef4796b73d749"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[neo_commit_flow_match]
+title = "Forge Neo commit: euler discrete (adds FlowMatchEulerDiscrete)"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/commit/52168e9b699eeca67083f7cdbf50966dcce1752a"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[neo_commit_flux2]
+title = "Forge Neo commit: Flux2Scheduler"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/commit/b452488c58a0045dd03967ec8ffdc6ed327fdc83"
+kind = "repo_code"
+accessed = "2026-12-06"
 
 # This repository
 

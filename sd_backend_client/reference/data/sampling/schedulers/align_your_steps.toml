@@ -1,7 +1,48 @@
 id = "align_your_steps"
 label = "Align Your Steps"
-research_status = "stub"
+summary = "NVIDIA's noise levels tuned for SD1.5 and SDXL at about 10 steps; made to get the most out of low step counts."
+description = """Align Your Steps uses noise levels NVIDIA optimized for SD1.5 and SDXL at 10 steps. Its authors report \
+it beats hand-made schedules such as Karras in almost all their tests, most clearly at low step counts, and their \
+comparisons use DPM++ 2M. The WebUI pull request found it better than Karras and Exponential at around 10 steps, though \
+it still suggests at least 15 steps for consistent images. The WebUIs pick the SDXL table for SDXL models and the SD1.5 \
+table for everything else."""
+how_it_works = """Sabour et al. (2024) treat the choice of noise levels as an optimization problem: they minimize an \
+upper bound on the KL divergence between the true and the sampled image distributions for a given model and solver. \
+The published result is an 11-entry table per model. The WebUIs use the table as published at 11 steps, adding a last \
+step to zero, and stretch it by log-linear interpolation at other step counts, which its authors say works well. \
+reForge and Forge Neo scale each entry by the model's highest noise level."""
+sources = ["ays_paper", "ays_project_page", "ays_howto", "a1111_schedulers", "a1111_pr_ays", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "comfyui_ays_node", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source tests it on models other than SD1.5 and SDXL, where the WebUIs fall back to the SD1.5 table.",
+]
+tier = "standard"
+tags = ["low_step_counts"]
+base_models = ["sd15", "sdxl"]
+category = "model_tuned"
+
+[origin]
+source = "ays_paper"
+year = 2024
 
 [names]
 webui = ["align_your_steps", "Align Your Steps"]
 forge = ["align_your_steps", "Align Your Steps"]
+
+[[usage.suggested_samplers]]
+id = "dpmpp_2m"
+note = "Its authors' comparisons use DPM++ 2M at 10 steps."
+
+[[usage.notes]]
+id = "model_tables"
+text = "It has tables only for SD1.5 and SDXL, and uses the SD1.5 table on every other model."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "step_count"
+text = "The WebUI pull request suggests at least 15 steps for consistent, coherent images."
+
+[[usage.notes]]
+id = "comfyui_node"
+text = "ComfyUI has it as the AlignYourStepsScheduler node, with SD1, SDXL and SVD tables, not as a KSampler choice."
+backends = ["comfyui"]

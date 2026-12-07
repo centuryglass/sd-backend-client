@@ -1,6 +1,33 @@
 id = "align_your_steps_gits"
 label = "Align Your Steps GITS"
-research_status = "stub"
+summary = "A 10-step schedule after the GITS paper, which reports its best results at 5 to 10 steps; tables of uncertain origin."
+description = """Align Your Steps GITS uses noise levels after the GITS paper, which fits the step spacing to the shape \
+of the sampling path and reports its gains at 5 to 10 model calls. Forge and reForge use, as their SDXL table, values \
+from a WebUI pull request comment that converted the paper's recommended timesteps into noise levels; the poster was \
+unsure they were right. Their SD1.5 table's origin is unrecorded. At other step counts the table is stretched by \
+log-linear interpolation."""
+how_it_works = """Chen et al. (2024) observe that sampling paths follow a regular shape and choose the time steps by \
+dynamic programming to fit it. Converted to noise levels, a 10-step result gives an 11-entry table. The WebUIs use it \
+as given at 11 steps, with a last step to zero, and interpolate it on a log scale at other counts. ComfyUI's separate \
+GITSScheduler node uses its own tables, chosen by step count and a coefficient, which differ from these."""
+sources = ["gits_paper", "a1111_comment_gits_sigmas", "forge_schedulers", "forge_commit_ays_variants", "reforge_schedulers", "reforge_commit_ays_variants", "reforge_ldm_samplers", "comfyui_gits_node", "comfyui_pr_gits", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The SD1.5 table's origin is unrecorded, and the SDXL table's poster was unsure it was right; check both against the GITS paper's code.",
+]
+tier = "experimental"
+tier_sources = ["a1111_comment_gits_sigmas"]
+tags = ["low_step_counts"]
+category = "model_tuned"
+
+[origin]
+source = "gits_paper"
+year = 2024
 
 [names]
 forge = ["align_your_steps_GITS", "Align Your Steps GITS"]
+
+[[usage.notes]]
+id = "comfyui_node"
+text = "ComfyUI has a GITSScheduler node with its own tables, not a KSampler choice."
+backends = ["comfyui"]

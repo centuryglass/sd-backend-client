@@ -1,8 +1,30 @@
 id = "normal"
 label = "Normal"
-research_status = "stub"
+summary = "Spaces steps evenly over the model's training timesteps, ending at its lowest noise level; the plain baseline schedule."
+description = """Normal spaces the steps evenly across the model's training timesteps, from full noise down to the \
+lowest noise level, then finishes at zero. Compared with Karras or Exponential it keeps more steps at high and middle \
+noise, where broad shapes form, and gives fewer to the low-noise end, where fine detail is refined. On SD1.5 and SDXL it matches Uniform and is close to Simple and SGM Uniform, apart from one short extra \
+step at the lowest noise level. On flow models such as SD3 and Flux most of its steps fall at high noise."""
+how_it_works = """Normal converts the model's highest and lowest noise levels to training timesteps, picks the step \
+count's worth of timesteps evenly between them, converts each back to a noise level, and appends zero. Simple and SGM \
+Uniform leave out the lowest noise level, so their last step goes straight to zero from a little higher up. ComfyUI \
+has had it from its first release; the WebUIs use the same code."""
+sources = ["comfyui_samplers", "comfyui_commit_initial", "a1111_schedulers", "forge_schedulers", "reforge_schedulers", "reforge_alter_samplers", "neo_schedulers", "neo_samplers_kdiffusion", "beta_sampling_paper", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+similar_to = ["uniform", "simple", "sgm_uniform"]
+category = "basic"
+
+[origin]
+source = "comfyui_commit_initial"
+year = 2023
 
 [names]
 webui = ["normal", "Normal"]
 forge = ["normal", "Normal"]
 comfyui = ["normal"]
+
+[[usage.notes]]
+id = "automatic_fallback"
+text = "Forge Neo uses Normal on Automatic for samplers with no default on models other than SD1.5 and SDXL, and reForge's ComfyUI-style samplers use it on Automatic."
+backends = ["forge"]

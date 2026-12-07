@@ -11,7 +11,7 @@ first-order textbook solver. At each step it asks the model for the clean image,
 current noisy image toward it, and takes one straight step to the next noise level. k-diffusion implements Algorithm 2 \
 of Karras et al. (2022) with its optional noise injection (churn) turned off by default. ComfyUI's `ddim` sampler runs \
 this same function."""
-sources = ["edm_paper", "kdiff_sampling", "comfyui_k_sampling", "comfyui_samplers", "a1111_samplers_kdiffusion", "a1111_shared_options", "sda_samplers_guide", "mccormick_choosing_sampler", "recorded_fixtures"]
+sources = ["edm_paper", "kdiff_sampling", "comfyui_k_sampling", "comfyui_samplers", "a1111_samplers_kdiffusion", "a1111_shared_options", "sda_samplers_guide", "mccormick_choosing_sampler", "hf_sdxl_lightning", "comfyui_examples_sd3", "comfyui_examples_flux", "recorded_fixtures"]
 research_status = "drafted"
 open_questions = [
     "The tier rests on community comparisons made with SD1.5 models; confirm it holds for SDXL and flow models with a committed comparison grid.",
@@ -46,3 +46,11 @@ range = [0.0, 100.0]
 [[usage.notes]]
 id = "softer_detail"
 text = "Gives softer, less detailed images than DPM++ 2M at the same step count, which can also mean fewer defects."
+
+[[usage.suggested_schedulers]]
+id = "sgm_uniform"
+note = "The SDXL-Lightning card asks for Euler with SGM Uniform in ComfyUI, and ComfyUI's SD3.5 examples use the same pair."
+
+[[usage.suggested_schedulers]]
+id = "simple"
+note = "ComfyUI's Flux examples use Euler with Simple."

@@ -1,6 +1,27 @@
 id = "karras_dynamic"
 label = "Karras Dynamic"
-research_status = "stub"
+summary = "Karras with an exponent that swings along a cosine wave; starts at about twice the model's top noise level; experimental."
+description = """Karras Dynamic uses Karras's formula but changes its rho from step to step along a cosine wave: rho plus \
+2 at the start, rho minus 2 midway, and back. At the default base rho of 7 its first noise level is about twice the \
+model's highest, and its last before zero is below the model's lowest. It came to reForge through DenOfEquity's Extra \
+Schedulers extension, which credits yoinked-h."""
+how_it_works = """It spaces values evenly between the highest and lowest noise levels raised to one over rho, as Karras \
+does, but raises each back by a different power: rho plus twice the cosine of the step's position around a full \
+circle. Because that power differs from the one used going in, the first value overshoots the highest noise level and \
+the last undershoots the lowest."""
+sources = ["edm_paper", "denofequity_extra_schedulers_readme", "denofequity_extra_schedulers", "reforge_schedulers", "reforge_ldm_samplers", "reforge_shared_options", "reforge_commit_extra_schedulers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source says what starting above the model's highest noise level is meant to do, or shows its effect on images.",
+]
+tier = "experimental"
+tier_sources = ["denofequity_extra_schedulers_readme"]
+category = "experimental"
 
 [names]
 forge = ["karras dynamic", "Karras Dynamic"]
+
+[[usage.notes]]
+id = "base_rho"
+text = "reForge's Karras Dynamic base rho setting, 7 by default, ranges from 1 to 20."
+backends = ["forge"]

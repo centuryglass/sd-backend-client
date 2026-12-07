@@ -1,6 +1,25 @@
 id = "linear_quadratic"
 label = "Linear Quadratic"
-research_status = "stub"
+summary = "Made for Genmo's Mochi video model; spends the first half of its steps barely below full noise, then drops fast."
+description = """Linear Quadratic comes from Genmo's Mochi video model. It lowers the noise only slightly over the first \
+half of the steps, to 2.5 percent below full noise, then drops quickly along a quadratic curve over the second half. On \
+SD1.5 and SDXL that leaves most of the denoising to the last few steps. No source tests it on image models. ComfyUI \
+and Forge Neo list it."""
+how_it_works = """The first half of the steps falls linearly from full noise to a threshold 2.5 percent below it; the \
+rest follows a quadratic curve that joins that line and reaches zero. The schedule is built on a 0 to 1 scale, the \
+noise range of flow models like Mochi, and multiplied by the model's highest noise level. Mochi's own code samples it \
+with plain Euler steps."""
+sources = ["mochi_pipelines", "comfyui_samplers", "comfyui_commit_mochi", "neo_schedulers", "neo_commit_linear_quadratic", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source compares it with other schedulers on image models; a committed comparison grid would show whether it has any use on SD1.5, SDXL or flow image models.",
+]
+tier = "standard"
+category = "noise_shaped"
+
+[origin]
+source = "mochi_pipelines"
+year = 2024
 
 [names]
 forge = ["linear_quadratic", "Linear Quadratic"]

@@ -1,6 +1,31 @@
 id = "react_cosinusoidal_dynsf"
 label = "React Cosinusoidal DynSF"
-research_status = "stub"
+summary = "Holds near full noise for most of the run, then drops steeply over the last steps; reForge only, experimental."
+description = """React Cosinusoidal DynSF lowers the noise along a quarter cosine wave raised to a power that grows from \
+0 to its factor, 2.15 by default, over the run. The power starts at zero, so the first steps stay at full noise, and \
+the noise only falls below half its maximum about two-thirds of the way through. It came to reForge with Yoinked's \
+samplers, and returns no final zero, so the sampler takes one step fewer than the step count."""
+how_it_works = """For each step it lowers the noise from the highest level to the lowest along a quarter cosine wave, \
+divides by the highest level, and raises the result to the factor times the fraction of the way through before scaling \
+back. The schedule has one entry per step and no zero after it, so the run ends at a tiny noise level rather than \
+zero."""
+sources = ["reforge_pr_yoinked_samplers", "reforge_schedulers", "reforge_ldm_samplers", "reforge_shared_options", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source shows what the factor does to images, or which samplers it suits.",
+]
+tier = "experimental"
+tier_sources = ["reforge_pr_yoinked_samplers"]
+category = "experimental"
+
+[origin]
+source = "reforge_pr_yoinked_samplers"
+year = 2024
 
 [names]
 forge = ["react_cosinusoidal_dynsf", "React Cosinusoidal DynSF"]
+
+[[usage.notes]]
+id = "factor"
+text = "reForge's React Cosinusoidal DynSF factor setting, 2.15 by default, ranges from 0.1 to 10."
+backends = ["forge"]

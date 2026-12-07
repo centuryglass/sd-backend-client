@@ -9,7 +9,7 @@ how_it_works = """DPM++ 2M SDE is k-diffusion's stochastic form of DPM-Solver++(
 combines that clean-image prediction with the previous step's, and moves past the next noise level before adding noise \
 back, by an amount set by eta. The noise comes from a Brownian tree seeded from the generation seed. Its second-order \
 correction uses a midpoint rule; DPM++ 2M SDE Heun uses Heun's rule instead."""
-sources = ["kdiff_sampling", "kdiff_commit_dpmpp_2m_sde", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "a1111_samplers_kdiffusion", "a1111_shared_options", "recorded_fixtures"]
+sources = ["kdiff_sampling", "kdiff_commit_dpmpp_2m_sde", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "a1111_samplers_kdiffusion", "a1111_shared_options", "a1111_pr_exponential_2m_sde", "recorded_fixtures"]
 research_status = "verified"
 tier = "standard"
 family = "dpmpp_2m"
@@ -48,3 +48,7 @@ default = 1.0
 id = "automatic_exponential"
 text = "With the scheduler on Automatic, the WebUI uses the Exponential schedule for DPM++ 2M SDE."
 backends = ["webui", "forge"]
+
+[[usage.suggested_schedulers]]
+id = "exponential"
+note = "Its author found Exponential gives better results than Karras with it; the WebUI's default."

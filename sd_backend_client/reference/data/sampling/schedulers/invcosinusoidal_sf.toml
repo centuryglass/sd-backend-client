@@ -1,6 +1,31 @@
 id = "invcosinusoidal_sf"
 label = "Invcosinusoidal SF"
-research_status = "stub"
+summary = "An S-shaped cosine curve raised to a power: lingers near full noise, drops through the middle, ends near zero; experimental."
+description = """Invcosinusoidal SF lowers the noise along half a cosine wave raised to a power set by its factor, 3.5 by \
+default. That keeps the first steps near full noise, drops quickly through the middle of the run, and leaves the last \
+steps at almost no noise. It came to reForge with Yoinked's samplers. Like Sinusoidal SF it returns no final zero, so \
+the sampler takes one step fewer than the step count."""
+how_it_works = """For each step it lowers the noise from the highest level to the lowest along half a cosine wave over \
+the fraction of the way through, divides by the highest level, raises the result to the factor, and scales back. The \
+schedule has one entry per step and no zero after it, so the run ends at a tiny noise level rather than zero."""
+sources = ["reforge_pr_yoinked_samplers", "reforge_schedulers", "reforge_ldm_samplers", "reforge_shared_options", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source shows what the factor does to images, or which samplers it suits.",
+]
+tier = "experimental"
+tier_sources = ["reforge_pr_yoinked_samplers"]
+similar_to = ["sinusoidal_sf"]
+category = "experimental"
+
+[origin]
+source = "reforge_pr_yoinked_samplers"
+year = 2024
 
 [names]
 forge = ["invcosinusoidal_sf", "Invcosinusoidal SF"]
+
+[[usage.notes]]
+id = "factor"
+text = "reForge's Invcosinusoidal SF factor setting, 3.5 by default, ranges from 0.1 to 10."
+backends = ["forge"]

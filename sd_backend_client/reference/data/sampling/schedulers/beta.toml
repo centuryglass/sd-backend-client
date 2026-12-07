@@ -1,8 +1,49 @@
 id = "beta"
 label = "Beta"
-research_status = "stub"
+summary = "Spends more steps at the start and end of denoising, where broad shapes and fine detail form; tends to do better from about 20 steps."
+description = """Beta clusters steps at both ends of denoising: the noisy start, where broad shapes form, and the \
+low-noise end, where fine detail is added, with larger steps in between. The paper behind it found the biggest changes \
+happen in those two stages. The pull request that brought it to the WebUI found its images usually worse than other \
+schedulers' at 10 steps or fewer and better at 20 or more. Its alpha and beta settings, both 0.6 by default, set how \
+strongly it favours the two ends."""
+how_it_works = """Beta places the steps at evenly spaced quantiles of a beta distribution, after Lee et al. (2024), \
+whose spectral analysis found large low-frequency changes early in denoising and high-frequency ones late. ComfyUI, \
+reForge and Forge Neo map each quantile to a training timestep and read its noise level, skipping repeats. A1111 and \
+Forge instead map the quantiles straight onto the range between the lowest and highest noise levels, so the same \
+settings give them different noise levels."""
+sources = ["beta_sampling_paper", "comfyui_samplers", "comfyui_commit_beta", "comfyui_custom_sampler_nodes", "a1111_schedulers", "a1111_pr_beta", "a1111_shared_options", "forge_schedulers", "reforge_schedulers", "reforge_shared_options", "neo_schedulers", "neo_shared_options", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source compares A1111's Beta, spread linearly in noise level, with ComfyUI's timestep-based Beta at the same settings.",
+]
+tier = "standard"
+base_models = ["sdxl"]
+category = "noise_shaped"
+
+[origin]
+source = "beta_sampling_paper"
+year = 2024
 
 [names]
 webui = ["beta", "Beta"]
 forge = ["beta", "Beta"]
 comfyui = ["beta"]
+
+[[usage.notes]]
+id = "step_count"
+text = "Its WebUI author found it worse than other schedulers at 10 steps or fewer and better at 20 or more."
+
+[[usage.notes]]
+id = "a1111_spacing"
+text = "A1111 and Forge spread Beta's steps linearly between the lowest and highest noise levels, so they give different noise levels from ComfyUI, reForge and Forge Neo."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "webui_settings"
+text = "The Beta alpha and beta settings default to 0.6; A1111 allows 0.01 to 1, and reForge and Forge Neo up to 2."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "comfyui_settings"
+text = "ComfyUI's KSampler uses alpha and beta of 0.6; the BetaSamplingScheduler node lets you change both."
+backends = ["comfyui"]

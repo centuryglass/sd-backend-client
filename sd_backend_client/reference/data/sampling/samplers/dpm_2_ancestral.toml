@@ -55,3 +55,7 @@ backends = ["webui", "forge"]
 id = "flow_models"
 text = "On flow models such as Flux and SD3, ComfyUI runs DPM2 a in its rectified-flow form automatically."
 backends = ["comfyui"]
+
+[[usage.suggested_schedulers]]
+id = "karras"
+note = "The WebUI's default for this sampler."
