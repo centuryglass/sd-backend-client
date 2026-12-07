@@ -63,3 +63,7 @@ backends = ["webui", "forge"]
 id = "step_range"
 text = "A community guide suggests 10 to 15 steps with the Karras schedule."
 base_models = ["sd15"]
+
+[[usage.suggested_schedulers]]
+id = "karras"
+note = "The WebUI's default for this sampler."

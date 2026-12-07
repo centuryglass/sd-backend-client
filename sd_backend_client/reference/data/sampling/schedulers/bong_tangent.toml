@@ -1,6 +1,24 @@
 id = "bong_tangent"
 label = "Bong Tangent"
-research_status = "stub"
+summary = "Two joined arctangent curves from the RES4LYF node pack, running from 1 to 0 whatever the model; for flow models only."
+description = """Bong Tangent comes from the RES4LYF ComfyUI node pack. It joins two S-shaped arctangent curves, from \
+full noise to half and from half to zero, so it lingers near full noise for the first steps and drops fastest just past \
+the middle of the run. Forge Neo's version always runs its noise levels from 1 to 0, the noise scale of flow models, so \
+on SD1.5 or SDXL it would start far below full noise. No source documents what it is for or which samplers suit it."""
+how_it_works = """It adds two to the step count, splits the steps at 60 percent, and fills each part with a rescaled \
+arctangent curve: the first falls from 1 to 0.5 and the second from 0.5 to 0. Forge Neo fixes the slopes and split \
+points at RES4LYF's defaults. The result has one entry per step plus a final zero."""
+sources = ["res4lyf_sigmas", "neo_schedulers", "neo_commit_schedulers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "RES4LYF's README doesn't describe it; find its author's intended use and the samplers it was made for.",
+]
+tier = "experimental"
+tier_sources = ["res4lyf_sigmas"]
+category = "experimental"
 
 [names]
 forge = ["bong_tangent", "Bong Tangent"]
+
+[usage]
+requires = "flow"

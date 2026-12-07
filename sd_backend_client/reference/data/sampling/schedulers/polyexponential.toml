@@ -1,7 +1,29 @@
 id = "polyexponential"
 label = "Polyexponential"
-research_status = "stub"
+summary = "Exponential with an adjustable curve: identical at its default, with rho moving steps toward or away from fine detail."
+description = """Polyexponential spaces the noise levels on a logarithmic scale, bent by a power, rho. At its default \
+rho of 1 it gives the same noise levels as Exponential. Raising rho in the WebUI settings moves more steps toward the \
+low-noise end, where fine detail is refined; lowering it moves them toward the noisy start. Use it when you want \
+Exponential with that one adjustment."""
+how_it_works = """Polyexponential raises an evenly spaced ramp from 1 down to 0 to the power rho, uses it to blend \
+between the logarithms of the highest and lowest noise levels, converts back, and appends zero. A rho above 1 makes the \
+log noise level fall faster early on, which leaves more steps for the low-noise end."""
+sources = ["kdiff_sampling", "a1111_schedulers", "a1111_shared_options", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "comfyui_custom_sampler_nodes", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+similar_to = ["exponential"]
+category = "noise_shaped"
 
 [names]
 webui = ["polyexponential", "Polyexponential"]
 forge = ["polyexponential", "Polyexponential"]
+
+[[usage.notes]]
+id = "rho_setting"
+text = "The WebUI's rho setting replaces the default rho of 1."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "comfyui_node"
+text = "ComfyUI has it as the PolyexponentialScheduler node, not as a KSampler choice."
+backends = ["comfyui"]

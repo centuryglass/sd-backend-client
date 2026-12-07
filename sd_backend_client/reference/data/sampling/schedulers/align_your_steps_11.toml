@@ -1,6 +1,24 @@
 id = "align_your_steps_11"
 label = "Align Your Steps 11"
-research_status = "stub"
+summary = "A second copy of Align Your Steps in Forge and reForge: the same SD1.5 and SDXL tables, so the same noise levels."
+description = """Align Your Steps 11 uses the same SD1.5 and SDXL tables as Align Your Steps, stretched the same way, so \
+it gives the same noise levels at every step count. It came from a WebUI pull request comment that posted these \
+11-entry tables beside a 32-step version, and Forge and reForge kept both as separate choices. The two are \
+interchangeable."""
+how_it_works = """Its code is a copy of the Align Your Steps function with the same 11-entry tables: at 11 steps it uses \
+the table as published with a last step to zero, and at other step counts it interpolates on a log scale. reForge \
+writes the entries as fractions of the model's highest noise level, as it does for Align Your Steps."""
+sources = ["ays_paper", "ays_howto", "a1111_comment_ays_32", "forge_schedulers", "forge_commit_ays_variants", "reforge_schedulers", "reforge_commit_ays_variants", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+tags = ["low_step_counts"]
+base_models = ["sd15", "sdxl"]
+similar_to = ["align_your_steps"]
+category = "model_tuned"
+
+[origin]
+source = "a1111_comment_ays_32"
+year = 2024
 
 [names]
 forge = ["align_your_steps_11", "Align Your Steps 11"]

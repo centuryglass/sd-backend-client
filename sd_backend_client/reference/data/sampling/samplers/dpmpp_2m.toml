@@ -10,7 +10,7 @@ sampling with classifier-free guidance. Each step calls the model once and blend
 one from the previous step, extrapolating along the change between them. Working on predicted clean images rather than \
 predicted noise keeps it stable at the high guidance scales text-to-image models use. The first step and the last step \
 to zero noise are first order."""
-sources = ["dpm_solver_pp_paper", "kdiff_sampling", "kdiff_commit_dpmpp_2s_2m", "comfyui_k_sampling", "a1111_samplers_kdiffusion", "sda_samplers_guide", "mccormick_choosing_sampler", "recorded_fixtures"]
+sources = ["dpm_solver_pp_paper", "kdiff_sampling", "kdiff_commit_dpmpp_2s_2m", "comfyui_k_sampling", "a1111_samplers_kdiffusion", "sda_samplers_guide", "mccormick_choosing_sampler", "ays_project_page", "recorded_fixtures"]
 research_status = "drafted"
 open_questions = [
     "The tier rests on community comparisons made with SD1.5 models; confirm it holds for SDXL and flow models with a committed comparison grid.",
@@ -41,3 +41,11 @@ backends = ["webui", "forge"]
 [[usage.notes]]
 id = "step_range"
 text = "Community guides suggest 20 to 30 steps with the Karras schedule."
+
+[[usage.suggested_schedulers]]
+id = "karras"
+note = "The WebUI's default for DPM++ 2M, and community guides' general-purpose pick."
+
+[[usage.suggested_schedulers]]
+id = "align_your_steps"
+note = "Align Your Steps' authors compare schedules with DPM++ 2M at 10 steps."

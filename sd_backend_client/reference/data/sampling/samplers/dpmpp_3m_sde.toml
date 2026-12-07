@@ -46,3 +46,7 @@ default = 1.0
 id = "automatic_exponential"
 text = "With the scheduler on Automatic, the WebUI uses the Exponential schedule for DPM++ 3M SDE and drops the next-to-last noise level."
 backends = ["webui", "forge"]
+
+[[usage.suggested_schedulers]]
+id = "exponential"
+note = "The WebUI's default for this sampler."

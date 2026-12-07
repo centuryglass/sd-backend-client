@@ -1,6 +1,22 @@
 id = "phi"
 label = "Phi"
-research_status = "stub"
+summary = "A power curve with the golden ratio in its exponent, adapted from the Golden Scheduler; gives fine detail fewer steps than Karras."
+description = """Phi lowers the noise along a power curve whose exponent is the golden ratio raised to a power, 2 by \
+default, so the steps are largest at the start and shrink toward the end, with fewer at low noise than Karras gives. \
+DenOfEquity adapted it from Extraltodeus's Golden Scheduler, which uses the golden ratio itself as the exponent and \
+whose author found it works well with DPM++ 2M, Euler and LMS. reForge's power setting, from 1 to 5, steepens the \
+curve."""
+how_it_works = """Each step's noise level is the lowest level plus the full range times one minus the fraction of the \
+way through, raised to the golden ratio to the power setting; zero is appended. A higher power gives a higher exponent, \
+which drops the noise faster early and leaves more steps at low noise."""
+sources = ["golden_scheduler_readme", "denofequity_extra_schedulers_readme", "denofequity_extra_schedulers", "reforge_schedulers", "reforge_ldm_samplers", "reforge_shared_options", "reforge_commit_extra_schedulers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The Golden Scheduler's sampler advice is for its own exponent; no source shows which samplers suit reForge's default power of 2.",
+]
+tier = "experimental"
+tier_sources = ["denofequity_extra_schedulers_readme"]
+category = "experimental"
 
 [names]
 forge = ["phi", "Phi"]

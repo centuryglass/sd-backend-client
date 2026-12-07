@@ -51,3 +51,7 @@ backends = ["forge"]
 id = "flow_models"
 text = "Only Forge Neo's copy has a separate path for flow models such as Flux; ComfyUI and reForge use one formula for every model."
 backends = ["comfyui", "forge"]
+
+[[usage.suggested_schedulers]]
+id = "karras"
+note = "Forge Neo's default for this sampler."

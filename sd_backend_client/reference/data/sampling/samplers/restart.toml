@@ -47,3 +47,7 @@ text = "From 20 steps it replaces the chosen schedule with a Karras schedule bet
 [[usage.notes]]
 id = "last_step"
 text = "The last step makes one model call instead of two."
+
+[[usage.suggested_schedulers]]
+id = "karras"
+note = "The WebUI's default for this sampler."

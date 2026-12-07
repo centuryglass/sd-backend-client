@@ -1,6 +1,27 @@
 id = "align_your_steps_32"
 label = "Align Your Steps 32"
-research_status = "stub"
+summary = "A hand-made 32-entry Align Your Steps table for SD1.5 and SDXL, for running the schedule at about 32 steps."
+description = """Align Your Steps 32 replaces the 10-step tables with 32-entry ones, posted by a user in the WebUI pull \
+request discussion who typed in their own noise levels for 32 steps. At 32 steps it uses the table as given, and at \
+other step counts it interpolates. The tables are not from NVIDIA's published schedules, and their author tested them \
+only on an SD1.5 model with their own modified code."""
+how_it_works = """Its 32-entry tables start at the model's highest noise level and end at 0.015, half the lowest level \
+of the other Align Your Steps tables, before the last step to zero. Forge stores them as noise levels and reForge as \
+fractions of the model's highest noise level. At other step counts they are interpolated on a log scale, as Align Your \
+Steps does."""
+sources = ["ays_howto", "a1111_comment_ays_32", "forge_schedulers", "forge_commit_ays_variants", "reforge_schedulers", "reforge_commit_ays_variants", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The tables are one user's hand-made values tested on SD1.5 only; how they were derived, and whether the SDXL table was tested, is unrecorded.",
+]
+tier = "experimental"
+tier_sources = ["a1111_comment_ays_32"]
+base_models = ["sd15"]
+category = "model_tuned"
+
+[origin]
+source = "a1111_comment_ays_32"
+year = 2024
 
 [names]
 forge = ["align_your_steps_32", "Align Your Steps 32"]

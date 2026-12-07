@@ -1,6 +1,36 @@
 id = "laplace"
 label = "Laplace"
-research_status = "stub"
+summary = "Clusters most steps around one middle noise level, after a training schedule from Hang et al. (2024); experimental."
+description = """Laplace puts most of its steps around one middle noise level, with a single large step from full noise \
+down to there and a short run to the lowest level at the end. It applies to sampling a schedule Hang et al. (2024) \
+proposed for training, which concentrates on the noise levels where signal and noise are about equal. reForge's mu and \
+beta settings move the cluster and set its width. ComfyUI has it as a separate LaplaceScheduler node."""
+how_it_works = """It spaces values evenly from 0 to 1, passes them through the inverse of a Laplace distribution's \
+cumulative curve centred on mu with scale beta, and treats the result as the logarithm of the noise level, clamped to \
+the model's range. The defaults, mu 0 and beta 0.5, centre the cluster on a noise level of 1. The first value lands far \
+above the model's maximum and is clamped to it, which makes the first step large."""
+sources = ["laplace_schedule_paper", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", "comfyui_pr_laplace", "denofequity_extra_schedulers_readme", "denofequity_extra_schedulers", "reforge_schedulers", "reforge_ldm_samplers", "reforge_shared_options", "reforge_commit_extra_schedulers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "Its paper evaluates it as a training schedule; no source or comparison grid shows how it does as a sampling schedule.",
+]
+tier = "experimental"
+tier_sources = ["denofequity_extra_schedulers_readme"]
+category = "experimental"
+
+[origin]
+source = "laplace_schedule_paper"
+year = 2024
 
 [names]
 forge = ["laplace", "Laplace"]
+
+[[usage.notes]]
+id = "settings"
+text = "reForge's Laplace mu setting, from -1 to 1, moves the cluster; its beta setting, from 0.1 to 2, widens it."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "comfyui_node"
+text = "ComfyUI has it as the LaplaceScheduler node, not as a KSampler choice."
+backends = ["comfyui"]

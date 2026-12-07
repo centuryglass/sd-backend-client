@@ -1,8 +1,32 @@
 id = "ddim_uniform"
 label = "DDIM"
-research_status = "stub"
+summary = "Takes every k-th training timestep, evenly spaced; at low step counts it starts well below the model's full noise level."
+description = """DDIM Uniform, listed as DDIM in the WebUIs, takes evenly spaced training timesteps a fixed stride apart. \
+Its highest noise level is the last of those picks rather than the model's full noise, so at 10 steps it starts from a \
+little over half the usual top noise level, and the gap shrinks as the step count rises. Its last step before zero \
+lands near the lowest noise level. It is separate from the DDIM sampler, which in the WebUI uses its own even spacing \
+and ignores this setting."""
+how_it_works = """DDIM Uniform divides the number of training timesteps by the step count to get a stride, reads the \
+model's noise table at its second entry and every stride after that, reverses the list, and appends zero. Because the \
+picks start near the bottom of the table and stop short of its top, the first noise level falls below the model's \
+maximum by up to one stride. ComfyUI added it alongside its DDIM sampler."""
+sources = ["comfyui_samplers", "comfyui_commit_ddim", "a1111_schedulers", "forge_schedulers", "reforge_schedulers", "reforge_alter_samplers", "neo_schedulers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source shows how starting below the model's full noise level affects txt2img images at low step counts.",
+]
+tier = "standard"
+category = "basic"
+
+[origin]
+source = "comfyui_commit_ddim"
+year = 2023
 
 [names]
 webui = ["ddim", "DDIM"]
 forge = ["ddim", "DDIM"]
 comfyui = ["ddim_uniform"]
+
+[[usage.notes]]
+id = "starts_below_full_noise"
+text = "At 10 steps its first noise level is a little over half the model's maximum; more steps bring it closer."

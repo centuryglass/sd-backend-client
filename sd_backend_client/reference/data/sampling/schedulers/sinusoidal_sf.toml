@@ -1,6 +1,30 @@
 id = "sinusoidal_sf"
 label = "Sinusoidal SF"
-research_status = "stub"
+summary = "Drops the noise steeply along a sine curve raised to a power, then spends the last steps near zero; reForge only, experimental."
+description = """Sinusoidal SF lowers the noise along a sine curve raised to a power set by its factor, 3.5 by default, \
+so the noise drops steeply over the first steps and the last few steps sit at almost no noise. It came to reForge with \
+Yoinked's samplers, whose notes mention using the sinusoidal schedulers with DPM++ 2S a CFG++ Intern. It returns no \
+final zero, so the sampler takes one step fewer than the step count."""
+how_it_works = """For each step it lowers the noise from the highest level to the lowest by the sine of a quarter turn \
+times the fraction of the way through, divides by the highest level, raises the result to the factor, and scales back. \
+The schedule has one entry per step and no zero after it, so the run ends at a tiny noise level rather than zero."""
+sources = ["reforge_pr_yoinked_samplers", "reforge_schedulers", "reforge_ldm_samplers", "reforge_shared_options", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source shows what the factor does to images, or which samplers besides DPM++ 2S a CFG++ Intern it suits.",
+]
+tier = "experimental"
+tier_sources = ["reforge_pr_yoinked_samplers"]
+category = "experimental"
+
+[origin]
+source = "reforge_pr_yoinked_samplers"
+year = 2024
 
 [names]
 forge = ["sinusoidal_sf", "Sinusoidal SF"]
+
+[[usage.notes]]
+id = "factor"
+text = "reForge's Sinusoidal SF factor setting, 3.5 by default, ranges from 0.1 to 10."
+backends = ["forge"]

@@ -1,6 +1,30 @@
 id = "turbo"
 label = "Turbo"
-research_status = "stub"
+summary = "Spaces a few steps evenly over the whole noise range, the spacing SDXL-Turbo and SD-Turbo were released with."
+description = """Turbo picks evenly spaced timesteps that end at the top of the model's range, so even a single step \
+starts from full noise. This trailing spacing is the one SDXL-Turbo and SD-Turbo were released with, and reForge's \
+Turbo samplers use it whatever the scheduler setting says. It works with any sampler, but it is meant for those \
+few-step distilled models. Forge, reForge and Forge Neo list it; ComfyUI's SDTurboScheduler node uses a different \
+spacing."""
+how_it_works = """For n steps it takes the timesteps 1000/n, 2000/n and so on up to 1000, subtracts one, rounds, \
+converts each to the model's noise level and appends zero. At 4 steps that is timesteps 999, 749, 499 and 249. \
+ComfyUI's SDTurboScheduler node instead counts down from 999 in strides of 100 whatever the step count, and is meant to \
+be used with its denoise setting."""
+sources = ["forge_schedulers", "forge_commit_webui_110", "reforge_schedulers", "reforge_alter_samplers", "neo_schedulers", "hf_sdxl_turbo", "hf_sd_turbo", "hf_sdxl_turbo_scheduler_config", "comfyui_custom_sampler_nodes", "comfyui_examples_sdturbo", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+tags = ["low_step_counts"]
+base_models = ["sd2", "sdxl"]
+category = "model_tuned"
+
+[origin]
+source = "forge_commit_webui_110"
+year = 2024
 
 [names]
 forge = ["turbo", "Turbo"]
+
+[[usage.notes]]
+id = "turbo_samplers"
+text = "reForge's DPM++ 2M Turbo and DPM++ 2M SDE Turbo samplers always use this schedule."
+backends = ["forge"]

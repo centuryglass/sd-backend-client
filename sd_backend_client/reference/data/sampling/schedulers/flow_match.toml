@@ -1,6 +1,26 @@
 id = "flow_match"
 label = "Flow Match"
-research_status = "stub"
+summary = "The diffusers flow-matching schedule with the model's own shift; for flow models such as SD3 and Flux in Forge Neo."
+description = """Flow Match, listed as FlowMatchEulerDiscrete, builds its noise levels the way the diffusers library's \
+FlowMatchEulerDiscreteScheduler does for flow models: evenly spaced in time from full noise to zero, then shifted by \
+the model's shift value so more steps fall at high noise. It ignores the model's usual noise range, so it only suits \
+flow models. Forge Neo lists it."""
+how_it_works = """Forge Neo creates a diffusers FlowMatchEulerDiscreteScheduler with 1000 training timesteps and the \
+model's shift, asks it for the step count's noise levels, and uses them as they are. They run from 1 to 0, the noise \
+scale of flow models; on SD1.5 or SDXL they would start far below full noise. Hidden settings turn on dynamic shifting \
+or Karras, exponential or beta spacing, and all are off by default."""
+sources = ["diffusers_flow_match_euler", "neo_schedulers", "neo_shared_options", "neo_commit_flow_match", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sd3", "flux"]
+category = "model_tuned"
+
+[origin]
+source = "neo_commit_flow_match"
+year = 2026
 
 [names]
 forge = ["flow_match", "FlowMatchEulerDiscrete"]
+
+[usage]
+requires = "flow"

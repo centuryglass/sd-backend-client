@@ -43,3 +43,7 @@ backends = ["webui", "forge"]
 [[usage.notes]]
 id = "discards_penultimate_sigma"
 text = "The backends build the schedule one step longer and drop its next-to-last noise level, so the final first-order step starts from a lower noise level."
+
+[[usage.suggested_schedulers]]
+id = "karras"
+note = "The WebUI's default for this sampler."

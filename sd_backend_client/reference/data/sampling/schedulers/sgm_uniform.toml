@@ -1,8 +1,40 @@
 id = "sgm_uniform"
 label = "SGM Uniform"
-research_status = "stub"
+summary = "Even timestep spacing in the style of Stability AI's sgm code; the pick for SDXL-Lightning, SD3.5 and LCM in ComfyUI's examples."
+description = """SGM Uniform spaces the steps evenly over the model's training timesteps like Normal, but leaves out the \
+lowest noise level, acting like the default schedule in Stability AI's sgm code. Its noise levels are almost the same \
+as Simple's. The SDXL-Lightning model card asks ComfyUI users to run Lightning models with Euler and SGM Uniform, and \
+the WebUI added it for those models. ComfyUI's SD3.5 examples use it with Euler, and its LCM example suggests it or \
+Simple."""
+how_it_works = """SGM Uniform picks one more timestep than there are steps, evenly between those of the highest and \
+lowest noise levels, drops the last one, converts the rest to noise levels and appends zero. Dropping the lowest level \
+makes a trailing spacing: the last step goes to zero from a little higher up. The SDXL-Lightning card asks diffusers \
+users for trailing timesteps for the same reason."""
+sources = ["comfyui_samplers", "comfyui_commit_sgm_uniform", "comfyui_examples_sd3", "comfyui_examples_lcm", "hf_sdxl_lightning", "a1111_schedulers", "a1111_pr_sgm_uniform", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["sdxl", "sd3"]
+similar_to = ["simple", "normal"]
+category = "basic"
+
+[origin]
+source = "comfyui_commit_sgm_uniform"
+year = 2023
 
 [names]
 webui = ["sgm_uniform", "SGM Uniform", "SGMUniform"]
 forge = ["sgm_uniform", "SGM Uniform", "SGMUniform"]
 comfyui = ["sgm_uniform"]
+
+[[usage.suggested_samplers]]
+id = "euler"
+note = "The SDXL-Lightning card asks for Euler with SGM Uniform in ComfyUI, and ComfyUI's SD3.5 examples use the same pair."
+
+[[usage.suggested_samplers]]
+id = "lcm"
+note = "ComfyUI's LCM example suggests SGM Uniform or Simple with the LCM sampler."
+
+[[usage.notes]]
+id = "lightning"
+text = "SDXL-Lightning's authors ask for Euler with SGM Uniform, at the step count the checkpoint was distilled for."
+base_models = ["sdxl"]

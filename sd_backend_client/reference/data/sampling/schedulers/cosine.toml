@@ -1,6 +1,26 @@
 id = "cosine"
 label = "Cosine"
-research_status = "stub"
+summary = "A cosine-curve schedule that lowers the noise more gently than Karras at first; from an extension, experimental."
+description = """Cosine lowers the noise from the highest level to the lowest along a cosine curve, so the noise falls \
+more gently through the first steps than with Karras and the low-noise end gets fewer steps. It came to reForge from \
+DenOfEquity's Extra Schedulers extension, whose author says such schedules give different results, sometimes better. \
+reForge adds a scale factor setting, 1 by default, that multiplies every noise level."""
+how_it_works = """For each step it takes the square root of the fraction of the way through and maps it along half a \
+cosine wave between the highest and lowest noise levels, then appends zero. The scale factor multiplies the result, so \
+a value above 1 starts above the model's highest noise level."""
+sources = ["denofequity_extra_schedulers_readme", "denofequity_extra_schedulers", "reforge_schedulers", "reforge_ldm_samplers", "reforge_shared_options", "reforge_commit_extra_schedulers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "No source or comparison grid shows when it gives better images than the standard schedules.",
+]
+tier = "experimental"
+tier_sources = ["denofequity_extra_schedulers_readme"]
+category = "experimental"
 
 [names]
 forge = ["cosine", "Cosine"]
+
+[[usage.notes]]
+id = "scale_factor"
+text = "reForge's Cosine scale factor setting, from 0.1 to 5, multiplies every noise level."
+backends = ["forge"]

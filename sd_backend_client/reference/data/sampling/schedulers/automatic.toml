@@ -1,7 +1,55 @@
 id = "automatic"
 label = "Automatic"
-research_status = "stub"
+summary = "Lets the WebUI pick each sampler's own default schedule: Karras or Exponential for most DPM samplers, an even spacing for the rest."
+description = """Automatic is the WebUI's default scheduler setting. It uses the schedule the chosen sampler lists as its own \
+default, which /sdapi/v1/samplers reports as that sampler's scheduler option. That is Karras for DPM++ 2M, DPM++ SDE, \
+DPM++ 2S a, DPM2, DPM2 a and Restart, and Exponential for DPM++ 2M SDE, DPM++ 2M SDE Heun and DPM++ 3M SDE. Samplers \
+with no default, such as Euler, Euler a, LMS and Heun, get the Uniform schedule. Forge Neo differs on newer model \
+families, and reForge's ComfyUI-style samplers treat Automatic as Normal. ComfyUI has no Automatic choice."""
+how_it_works = """When the scheduler is Automatic, the WebUI looks up the scheduler named in the chosen sampler's options \
+and builds that schedule. If the sampler names none, it calls the k-diffusion model wrapper's own get_sigmas, the same \
+function the Uniform choice runs. Forge Neo first checks for a Flux.2 Klein model and uses the Flux2 schedule for it, \
+and on models other than SD1.5 and SDXL it uses Normal for samplers with no default. reForge's ComfyUI-style sampler \
+class maps scheduler names to its own table, where Automatic has no entry, so it falls back to Normal."""
+sources = ["a1111_samplers_kdiffusion", "a1111_schedulers", "a1111_pr_scheduler_selection", "kdiff_external", "forge_samplers_kdiffusion", "reforge_samplers_kdiffusion", "reforge_alter_samplers", "neo_samplers_kdiffusion", "neo_engine_base", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+category = "automatic"
+
+[origin]
+source = "a1111_pr_scheduler_selection"
+year = 2024
 
 [names]
 webui = ["automatic", "Automatic"]
 forge = ["automatic", "Automatic"]
+
+[[usage.notes]]
+id = "read_sampler_default"
+text = "To show what Automatic resolves to, read the chosen sampler's scheduler option from /sdapi/v1/samplers; a sampler without one gets Uniform."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "karras_samplers"
+text = "Automatic uses Karras for DPM++ 2M, DPM++ SDE, DPM++ 2S a, DPM2, DPM2 a and Restart."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "exponential_samplers"
+text = "Automatic uses Exponential for DPM++ 2M SDE, DPM++ 2M SDE Heun and DPM++ 3M SDE."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "neo_cfg_pp"
+text = "Forge Neo also uses Karras for DPM++ 2M CFG++."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "neo_newer_models"
+text = "In Forge Neo, Flux.2 Klein models use the Flux2 schedule, and other models besides SD1.5 and SDXL use Normal for samplers with no default."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "reforge_comfy_samplers"
+text = "Samplers reForge runs through its ComfyUI-style sampler class treat Automatic as Normal."
+backends = ["forge"]

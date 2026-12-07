@@ -1,6 +1,21 @@
 id = "align_your_steps_custom"
 label = "Align Your Steps Custom"
-research_status = "stub"
+summary = "Align Your Steps with your own list of noise levels, typed into reForge's settings; defaults to the SDXL table."
+description = """Align Your Steps Custom reads a list of noise levels from reForge's settings and stretches it to the \
+step count, so you can try your own schedule or another model's published table. The default list is Align Your Steps' \
+SDXL table. If the list can't be read, it falls back to the regular Align Your Steps schedule."""
+how_it_works = """It reads the setting as a comma-separated list, interpolates it to the step count when the lengths \
+differ, and appends zero. The interpolation is linear in the noise level, not in its logarithm as Align Your Steps \
+does, so a stretched table stays at higher noise through its early steps."""
+sources = ["reforge_schedulers", "reforge_shared_options", "reforge_ldm_samplers", "ays_howto", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+category = "model_tuned"
 
 [names]
 forge = ["align_your_steps_custom", "Align Your Steps Custom"]
+
+[[usage.notes]]
+id = "setting"
+text = "Set the list in reForge's settings, under Align Your Steps Custom - sigma values."
+backends = ["forge"]

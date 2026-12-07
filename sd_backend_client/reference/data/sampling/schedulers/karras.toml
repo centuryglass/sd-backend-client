@@ -1,8 +1,69 @@
 id = "karras"
 label = "Karras"
-research_status = "stub"
+summary = "Shortens the steps as the image nears completion, giving fine detail more of them; the WebUI default for DPM++ 2M."
+description = """Karras spaces the noise levels so the steps get shorter as the image nears completion, putting more of \
+them into the low-noise end, where fine detail is refined, and fewer into the noisy start. The WebUI uses it on \
+Automatic for DPM++ 2M, DPM++ SDE, DPM++ 2S a, DPM2, DPM2 a and Restart, and community guides recommend DPM++ 2M with \
+Karras for general use. It runs from the model's highest noise level to its lowest, then takes a final step to zero. \
+On flow models such as SD3 and Flux it puts about half of its steps below a tenth of full noise."""
+how_it_works = """Karras is the time step spacing from Karras et al. (2022). It spaces the steps evenly in the noise \
+level raised to the power one over rho, then raises each value back to the power rho, with rho set to 7. A larger rho \
+shortens the steps near the lowest noise level at the expense of longer ones near the highest. The paper found that 3 \
+nearly equalizes the error of each step, but that 5 to 10 gives much better images, which suggests errors near the end \
+matter most."""
+sources = ["edm_paper", "kdiff_sampling", "comfyui_samplers", "comfyui_commit_initial", "a1111_schedulers", "a1111_samplers_kdiffusion", "a1111_shared_options", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "neo_samplers_kdiffusion", "sda_samplers_guide", "mccormick_choosing_sampler", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "The tier rests on community guides' recommendation of DPM++ 2M Karras with SD1.5 models, and one guide saw no clear advantage over the plain samplers; confirm it with a committed comparison grid, and check SDXL and flow models.",
+]
+tier = "recommended"
+tier_sources = ["sda_samplers_guide"]
+base_models = ["sd15"]
+category = "noise_shaped"
+
+[origin]
+source = "edm_paper"
+year = 2022
 
 [names]
 webui = ["karras", "Karras"]
 forge = ["karras", "Karras"]
 comfyui = ["karras"]
+
+[[usage.suggested_samplers]]
+id = "dpmpp_2m"
+note = "The WebUI's default for DPM++ 2M, and community guides' general-purpose pick."
+
+[[usage.suggested_samplers]]
+id = "dpmpp_sde"
+note = "The WebUI's default for this sampler."
+
+[[usage.suggested_samplers]]
+id = "dpmpp_2s_ancestral"
+note = "The WebUI's default for this sampler."
+
+[[usage.suggested_samplers]]
+id = "dpm_2"
+note = "The WebUI's default for this sampler."
+
+[[usage.suggested_samplers]]
+id = "dpm_2_ancestral"
+note = "The WebUI's default for this sampler."
+
+[[usage.suggested_samplers]]
+id = "restart"
+note = "The WebUI's default for this sampler."
+
+[[usage.suggested_samplers]]
+id = "dpmpp_2m_cfg_pp"
+note = "Forge Neo's default for this sampler."
+
+[[usage.notes]]
+id = "rho_setting"
+text = "The WebUI's rho setting replaces the default rho of 7; a higher value shortens the last steps further."
+backends = ["webui", "forge"]
+
+[[usage.notes]]
+id = "flow_models"
+text = "On flow models it puts about half of its steps below a tenth of full noise."
+base_models = ["sd3", "flux"]

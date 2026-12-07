@@ -1,6 +1,30 @@
 id = "flux2"
 label = "Flux2"
-research_status = "stub"
+summary = "Flux.2's resolution-aware schedule, which shifts steps toward high noise for bigger images; Forge Neo's Automatic choice for Flux.2 Klein."
+description = """Flux2 is the schedule ComfyUI's Flux2Scheduler node computes for Flux.2 models. It starts evenly \
+spaced in time and shifts the steps toward high noise by an amount that grows with the image's size, and below about \
+a megapixel also with the step count. Forge Neo lists it and uses it on Automatic for Flux.2 Klein models. Its noise \
+levels run from 1 to 0, so it only suits flow models."""
+how_it_works = """It counts the image's latent patches, the width times the height over 256, estimates a shift from \
+that count and the step count with a fitted linear formula, and applies it to evenly spaced times from 1 to 0 through a \
+time-shift curve. Forge Neo passes it the image's width and height, and the upscaled size in a hires pass."""
+sources = ["comfyui_flux_nodes", "neo_schedulers", "neo_samplers_kdiffusion", "neo_commit_flux2", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["flux"]
+category = "model_tuned"
+
+[origin]
+source = "neo_commit_flux2"
+year = 2026
 
 [names]
 forge = ["flux2", "Flux2"]
+
+[usage]
+requires = "flow"
+
+[[usage.notes]]
+id = "neo_automatic_klein"
+text = "Forge Neo uses it on Automatic for Flux.2 Klein models."
+backends = ["forge"]

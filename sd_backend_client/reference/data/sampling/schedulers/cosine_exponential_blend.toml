@@ -1,6 +1,30 @@
 id = "cosine_exponential_blend"
 label = "Cosine-exponential Blend"
-research_status = "stub"
+summary = "Meant to start like Cosine and end like Exponential; reForge's version ends near full noise, leaving most denoising to one step."
+description = """Cosine-exponential Blend comes from DenOfEquity's Extra Schedulers extension, where it starts along the \
+Cosine curve and slides over to an exponential one with a long tail; it is that author's usual choice. reForge's port \
+changes the exponential part. With its decay setting at the default 0.9, the noise falls to just over half the maximum, \
+rises again to 90 percent, and the last step drops from there straight to zero, which leaves nearly all of the \
+denoising to that one step."""
+how_it_works = """For each step it blends the Cosine schedule's noise level toward an exponential one, giving the \
+exponential more weight as the steps go on. In the original, the exponential part decays from the highest noise level \
+to the lowest. reForge instead decays it by its decay setting over the whole run, so at 0.9 the exponential part ends \
+at 90 percent of the highest noise level, and the blend follows it there."""
+sources = ["denofequity_extra_schedulers_readme", "denofequity_extra_schedulers", "reforge_schedulers", "reforge_ldm_samplers", "reforge_shared_options", "reforge_commit_extra_schedulers", "recorded_fixtures"]
+research_status = "verified"
+tier = "experimental"
+tier_sources = ["denofequity_extra_schedulers_readme"]
+category = "experimental"
 
 [names]
 forge = ["cosine-exponential blend", "Cosine-exponential Blend"]
+
+[[usage.notes]]
+id = "reforge_last_step"
+text = "In reForge at the default decay of 0.9, the last noise level before zero is 90 percent of the highest, so one step does nearly all the denoising."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "decay_range"
+text = "No value in reForge's 0.1 to 0.99 decay range gives the original's curve, which decays to the model's lowest noise level."
+backends = ["forge"]

@@ -1,8 +1,35 @@
 id = "simple"
 label = "Simple"
-research_status = "stub"
+summary = "Steps evenly through the model's own noise table; the default on ComfyUI's KSampler, and the one its Flux and LCM examples use."
+description = """Simple takes evenly spaced entries from the model's table of training noise levels, from full noise \
+downward, then finishes at zero. It is the first choice, and so the default, on ComfyUI's KSampler node. On SD1.5 and \
+SDXL its noise levels are almost the same as SGM Uniform's and close to Normal's. ComfyUI's Flux examples pair it with \
+Euler, and its LCM example suggests it or SGM Uniform for LCM models. On flow models it follows the model's own shifted \
+noise table."""
+how_it_works = """Simple reads the model's table of noise levels, one per training timestep, and walks it from the \
+noisiest end in strides of the table length divided by the step count, then appends zero. It never reaches the table's \
+lowest entry, so the last step goes to zero from a little above the lowest noise level. ComfyUI has had it from its \
+first release, and A1111 added a port in 2024."""
+sources = ["comfyui_samplers", "comfyui_commit_initial", "comfyui_examples_flux", "comfyui_examples_lcm", "a1111_schedulers", "a1111_pr_simple", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+base_models = ["flux"]
+similar_to = ["sgm_uniform", "normal"]
+category = "basic"
+
+[origin]
+source = "comfyui_commit_initial"
+year = 2023
 
 [names]
 webui = ["simple", "Simple"]
 forge = ["simple", "Simple"]
 comfyui = ["simple"]
+
+[[usage.suggested_samplers]]
+id = "euler"
+note = "ComfyUI's Flux examples use Euler with Simple."
+
+[[usage.suggested_samplers]]
+id = "lcm"
+note = "ComfyUI's LCM example suggests Simple or SGM Uniform with the LCM sampler."

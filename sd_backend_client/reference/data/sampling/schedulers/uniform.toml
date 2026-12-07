@@ -1,7 +1,33 @@
 id = "uniform"
 label = "Uniform"
-research_status = "stub"
+summary = "Spaces steps evenly over the model's training timesteps; what WebUI samplers without a default of their own use on Automatic."
+description = """Uniform spaces the steps evenly across the model's training timesteps, from full noise down to the \
+lowest noise level, then finishes at zero. On SD1.5 and SDXL it gives the same noise levels as Normal. It is what \
+Automatic uses for samplers with no default schedule, such as Euler and Euler a. Compared with Karras or Exponential it \
+gives the low-noise end, where fine detail is refined, fewer steps."""
+how_it_works = """Uniform calls the k-diffusion model wrapper's get_sigmas, which picks timesteps evenly from the last \
+training timestep down to the first and converts each to its noise level by interpolating the model's noise table on a \
+log scale, then appends zero. Normal steps evenly between the timesteps of the model's highest and lowest noise levels, \
+which are the same two endpoints, so the two match. Only the WebUIs list it."""
+sources = ["kdiff_external", "a1111_schedulers", "a1111_samplers_kdiffusion", "forge_schedulers", "reforge_schedulers", "reforge_alter_samplers", "reforge_ldm_samplers", "neo_schedulers", "comfyui_samplers", "beta_sampling_paper", "recorded_fixtures"]
+research_status = "verified"
+tier = "standard"
+similar_to = ["normal"]
+category = "basic"
+
+[origin]
+source = "a1111_pr_scheduler_selection"
+year = 2024
 
 [names]
 webui = ["uniform", "Uniform"]
 forge = ["uniform", "Uniform"]
+
+[[usage.notes]]
+id = "same_as_normal"
+text = "On SD1.5 and SDXL it gives the same noise levels as Normal."
+
+[[usage.notes]]
+id = "reforge_comfy_samplers"
+text = "reForge's ComfyUI-style samplers have no Uniform and run Normal in its place, which gives the same noise levels."
+backends = ["forge"]

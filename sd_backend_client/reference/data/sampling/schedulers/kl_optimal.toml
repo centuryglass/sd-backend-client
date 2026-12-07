@@ -1,8 +1,40 @@
 id = "kl_optimal"
 label = "KL Optimal"
-research_status = "stub"
+summary = "A schedule from the Align Your Steps paper's theory that works on any model; its WebUI author found it strong at 10 to 25 steps."
+description = """KL Optimal spaces the steps by a formula the Align Your Steps paper gives as optimal in its Theorem \
+3.1. Unlike Align Your Steps it needs no per-model table, so it works on any model. The pull request that added it to \
+the WebUI found it gave better images than the Uniform and Karras schedules, most clearly at 10 and 25 steps, and \
+converged faster on zero-terminal-SNR models. It takes one large first step, then spreads the rest more evenly between \
+high and low noise than Karras does."""
+how_it_works = """KL Optimal interpolates evenly between the arctangents of the highest and lowest noise levels and \
+takes the tangent of each value. The pull request that added it cites the schedule the paper derives as minimizing the \
+KL divergence between the model's image distribution at the lowest noise level and the sampler's result. ComfyUI's \
+version ends at zero. The WebUIs' version ends at the model's lowest noise level instead, leaving that last trace of \
+noise in the image."""
+sources = ["ays_paper", "a1111_pr_kl_optimal", "a1111_schedulers", "comfyui_samplers", "comfyui_pr_kl_optimal", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "Only the Align Your Steps abstract was read; confirm what its Theorem 3.1 assumes.",
+    "Check whether the WebUIs' version, which ends at the lowest noise level instead of zero, leaves visible noise.",
+]
+tier = "standard"
+tags = ["low_step_counts"]
+category = "noise_shaped"
+
+[origin]
+source = "a1111_pr_kl_optimal"
+year = 2024
 
 [names]
 webui = ["kl_optimal", "KL Optimal"]
 forge = ["kl_optimal", "KL Optimal"]
 comfyui = ["kl_optimal"]
+
+[[usage.notes]]
+id = "zsnr_first_step"
+text = "Its WebUI author found zero-terminal-SNR models gave black borders on some prompts unless CFG was skipped on the first step."
+
+[[usage.notes]]
+id = "webui_ends_at_sigma_min"
+text = "The WebUIs' KL Optimal ends at the model's lowest noise level rather than zero."
+backends = ["webui", "forge"]
