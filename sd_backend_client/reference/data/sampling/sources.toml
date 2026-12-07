@@ -111,6 +111,12 @@ url = "https://arxiv.org/abs/2406.08070"
 kind = "paper"
 accessed = "2026-12-04"
 
+[restart_paper]
+title = "Restart Sampling for Improving Generative Processes (Xu et al., 2023; NeurIPS 2023)"
+url = "https://arxiv.org/abs/2306.14878"
+kind = "paper"
+accessed = "2026-12-06"
+
 # Model cards: the usage the distilled models' authors recommend
 
 [hf_lcm_lora_sdv1_5]
@@ -176,10 +182,40 @@ kind = "official_docs"
 accessed = "2026-12-04"
 
 [koishi_smea_dyn_readme]
-title = "Koishi-Star/Euler-Smea-Dyn-Sampler README: Euler Dy and Euler SMEA Dy"
+title = "Koishi-Star/Euler-Smea-Dyn-Sampler README: Euler Dy, Euler SMEA Dy, Euler Negative, Euler Negative Dy and Kohaku_LoNyu_Yog"
 url = "https://github.com/Koishi-Star/Euler-Smea-Dyn-Sampler/blob/d98a504c8419be5274068ad91ca6bbf2e13635a8/README.md"
 kind = "official_docs"
 accessed = "2026-12-04"
+
+[koishi_smea_dyn_sampling]
+title = "Koishi-Star/Euler-Smea-Dyn-Sampler sampler code (the originals reForge and Forge Neo copy)"
+url = "https://github.com/Koishi-Star/Euler-Smea-Dyn-Sampler/blob/d98a504c8419be5274068ad91ca6bbf2e13635a8/smea_sampling.py"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[comfyui_ode_readme]
+title = "redhottensors/ComfyUI-ODE README: adaptive ODE solvers, suggested tolerances and ratings"
+url = "https://github.com/redhottensors/ComfyUI-ODE/blob/f64473173b1bbbbfea6ec03b939fe6468ed9faac/README.md"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[comfyui_ode_nodes]
+title = "redhottensors/ComfyUI-ODE solver node (the code reForge's ODE samplers copy)"
+url = "https://github.com/redhottensors/ComfyUI-ODE/blob/f64473173b1bbbbfea6ec03b939fe6468ed9faac/nodes/nodes_ode.py"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[torchdiffeq_readme]
+title = "torchdiffeq README: the ODE solver methods"
+url = "https://github.com/rtqichen/torchdiffeq/blob/657943acefa826ef04c025ebeb1ff5e9d60dc268/README.md"
+kind = "official_docs"
+accessed = "2026-12-06"
+
+[torchdiffeq_rk_common]
+title = "torchdiffeq 0.2.5 adaptive Runge-Kutta stepping (the version reForge pins): step control, max_num_steps"
+url = "https://pypi.org/project/torchdiffeq/0.2.5/"
+kind = "repo_code"
+accessed = "2026-12-06"
 
 # k-diffusion: the code A1111 pins, and the commits that added each sampler
 
@@ -490,6 +526,21 @@ url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/16035"
 kind = "official_docs"
 accessed = "2026-12-04"
 
+[a1111_samplers_extra]
+title = "stable-diffusion-webui Restart sampler"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_extra.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_extra.py"
+
+[a1111_pr_restart]
+title = "stable-diffusion-webui pull request #11850, \"Restart sampling\" (by one of the paper's authors)"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/11850"
+kind = "official_docs"
+accessed = "2026-12-06"
+
 # Forge-family WebUIs
 
 [forge_samplers_kdiffusion]
@@ -690,6 +741,45 @@ url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/5abfaf
 kind = "repo_code"
 accessed = "2026-12-04"
 
+[reforge_samplers_extra]
+title = "reForge Restart sampler"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/739b2e1d9ab63160eaff9c8f73172c8da68424e1/modules/sd_samplers_extra.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "stable-diffusion-webui-reForge"
+commit = "739b2e1d9ab63160eaff9c8f73172c8da68424e1"
+path = "modules/sd_samplers_extra.py"
+
+[reforge_commit_ode_samplers]
+title = "reForge commit: New Samplers: ODE Bosh3, ODE Fehlberg2, ODE Adaptive Heun and ODE Dopri5 (live previews don't work)"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/717501941cbe895e4c37382ccff597cc02784ad4"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[reforge_commit_ode_custom]
+title = "reForge commit: Sampler: Custom ODE, you can choose the sampler on Settings->Sampler parameters"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/8f4d8422835aa7c2504cd3961aa86b4f65752f8b"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[reforge_commit_kohaku]
+title = "reForge commit: Upstream Euler-Smea-Dyn-Sampler (add 1 sampler), adding Kohaku_LoNyu_Yog"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/1fd57787c4d28f9ce5559f5eeb6d9499016717fa"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[reforge_commit_custom_sampler]
+title = "reForge commit: Try to improve Kohaku_LoNyu_Yog CFG++ sampler, add custom sampler"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/commit/f3237a71fcd16b46a33c57a621b7593588f69afb"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[reforge_pr_euler_a2]
+title = "reForge pull request #453, \"Add Flux2VAE (32 channels) support for SDXL models.\" (adds Euler A2)"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/pull/453"
+kind = "official_docs"
+accessed = "2026-12-06"
+
 [neo_k_sampling]
 title = "Forge Neo k-diffusion samplers"
 url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/modules_forge/packages/k_diffusion/sampling.py"
@@ -708,8 +798,32 @@ project = "sd-webui-forge-classic (Forge Neo)"
 commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
 path = "modules/sd_samplers_kdiffusion.py"
 
+[neo_samplers_common]
+title = "Forge Neo sampler base class (passes the shared eta to every sampler that takes one)"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/modules/sd_samplers_common.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "sd-webui-forge-classic (Forge Neo)"
+commit = "46af880c003d31846bbea984ce00fc7be247ce5b"
+path = "modules/sd_samplers_common.py"
+
+[neo_commit_kohaku]
+title = "Forge Neo commit: Kohaku LoNyu Yog Sampler"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/commit/c777835c56c6429b896b2edd47281326b730ea39"
+kind = "repo_code"
+accessed = "2026-12-06"
+
+[forge_samplers_extra]
+title = "Stable Diffusion WebUI Forge Restart sampler"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/sd_samplers_extra.py"
+kind = "local_code"
+accessed = "2026-12-06"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/sd_samplers_extra.py"
+
 [neo_samplers_extra]
-title = "Forge Neo extra samplers (UniPC)"
+title = "Forge Neo extra samplers (Restart, UniPC)"
 url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/46af880c003d31846bbea984ce00fc7be247ce5b/modules/sd_samplers_extra.py"
 kind = "local_code"
 accessed = "2026-12-02"

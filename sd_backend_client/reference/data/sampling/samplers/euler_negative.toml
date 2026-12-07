@@ -1,6 +1,61 @@
 id = "euler_negative"
 label = "Euler Negative"
-research_status = "stub"
+summary = "An experimental Euler variant that flips the latent image's sign on two early steps; its author likes it in practice but claims no basis for it"
+description = """Euler Negative comes from the Euler-Smea-Dyn-Sampler extension, whose author made it alongside \
+Euler Negative Dy. The author does not claim it beats other samplers, since it has no theoretical basis, but likes it \
+in practice, and finds it works a little better with SDXL than with SD1.5, where it is still decent. Like Euler Dy it \
+adds fresh noise every step, so the image changes with the step count, and each step runs the model once. reForge \
+only."""
+how_it_works = """Each step raises the noise level by a factor of the square root of 2, adds matching fresh noise, \
+and takes an Euler step, as Euler Dy does. On the third and fourth steps it also flips the sign of every value in the \
+latent image after the step, so the fourth step's model call sees the flipped latent and the second flip restores the \
+sign."""
+sources = ["koishi_smea_dyn_readme", "koishi_smea_dyn_sampling", "reforge_samplers_smea", "reforge_samplers_kdiffusion", "reforge_shared_options", "reforge_commit_euler_dy", "recorded_fixtures"]
+research_status = "verified"
+tier = "experimental"
+tier_sources = ["koishi_smea_dyn_readme"]
+base_models = ["sd15", "sdxl"]
+family = "euler"
+variant_of = "euler"
+variant_kinds = ["other"]
+category = "experimental"
+convergent = false
+model_calls_per_step = 1
+
+[origin]
+source = "koishi_smea_dyn_readme"
+year = 2024
 
 [names]
 forge = ["Euler Negative", "k_euler_negative"]
+
+[[usage.settings]]
+id = "s_churn"
+label = "Sigma Churn"
+summary = "Extra noise added at each step; it can only raise the noise above the built-in amount."
+names = { forge = "euler_negative_s_churn" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_tmin"
+label = "Sigma Tmin"
+summary = "The lowest noise level at which noise is added."
+names = { forge = "euler_negative_s_tmin" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "euler_negative_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "sdxl_slightly_better"
+text = "Its author finds it works a little better with SDXL than with SD1.5."

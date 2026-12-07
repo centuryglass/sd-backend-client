@@ -1,6 +1,96 @@
 id = "ode_custom"
 label = "ODE Custom"
-research_status = "stub"
+summary = "Runs any of torchdiffeq's ODE solvers, chosen in reForge's settings; for trying solvers the other ODE samplers don't offer"
+description = """ODE Custom runs whichever torchdiffeq solver reForge's settings name, Dopri5 by default. The \
+adaptive solvers (Dopri5, Dopri8, Bosh3, Fehlberg2 and Adaptive Heun) ignore the step count and scheduler and pick \
+their own steps, as the other ODE samplers do. The fixed-step solvers (Euler, Midpoint, RK4, Heun3 and the two Adams \
+methods) take one step per scheduled noise level instead. None of them adds noise, so the same seed gives the same \
+image. The ComfyUI node it comes from is an alpha release made for flow models such as SD3, whose author advises \
+leaving the solvers other than the four named ones alone unless you know what you are doing. reForge only."""
+how_it_works = """It hands the denoising path to the chosen torchdiffeq solver, one image of the batch at a time. An \
+adaptive solver integrates from the schedule's highest noise level straight to its lowest, resizing each step from \
+an error estimate. A fixed-step solver steps through every noise level in the schedule. The code is copied from \
+RedHotTensors' ComfyUI-ODE node; reForge passes the tolerances only to the adaptive solvers."""
+sources = ["comfyui_ode_readme", "comfyui_ode_nodes", "torchdiffeq_readme", "torchdiffeq_rk_common", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_ode_custom", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "It denoises a batch one image at a time but passes the whole batch's prompt conditioning; check that a batch size above 1 works in reForge.",
+    "Its traits follow the chosen solver; the record describes the default, Dopri5 (noted for #205).",
+]
+tier = "experimental"
+tier_sources = ["comfyui_ode_readme", "reforge_commit_ode_samplers"]
+base_models = ["sd3"]
+family = "ode_custom"
+category = "adaptive"
+convergent = true
+model_calls_per_step = 6
+
+[origin]
+source = "comfyui_ode_readme"
+year = 2024
 
 [names]
 forge = ["ODE Custom", "ode_custom"]
+
+[usage]
+ignores = ["steps", "scheduler"]
+
+[[usage.settings]]
+id = "solver"
+label = "Solver"
+summary = "The torchdiffeq solver to run."
+names = { forge = "ode_custom_solver" }
+type = "enum"
+default = "dopri5"
+choices = ["adaptive_heun", "bosh3", "dopri5", "dopri8", "euler", "explicit_adams", "fehlberg2", "heun3", "implicit_adams", "midpoint", "rk4"]
+
+[[usage.settings]]
+id = "log_rtol"
+label = "Log Relative Tolerance"
+summary = "For adaptive solvers, the relative error each step may have, as a power of 10; lower is slower and more accurate."
+names = { forge = "ode_custom_rtol" }
+type = "float"
+default = -3.0
+range = [-7.0, 0.0]
+
+[[usage.settings]]
+id = "log_atol"
+label = "Log Absolute Tolerance"
+summary = "For adaptive solvers, the absolute error each step may have, as a power of 10; lower is slower and more accurate."
+names = { forge = "ode_custom_atol" }
+type = "float"
+default = -4.0
+range = [-7.0, 0.0]
+
+[[usage.settings]]
+id = "max_steps"
+label = "Max Steps"
+summary = "A limit on the steps an adaptive solver may take; generation fails with an error past it."
+names = { forge = "ode_custom_max_steps" }
+type = "int"
+default = 250
+range = [1.0, 500.0]
+
+[[usage.notes]]
+id = "fixed_step_solvers"
+text = "With Euler, Midpoint, RK4 or Heun3 it follows the step count and scheduler, and the tolerances have no effect."
+
+[[usage.notes]]
+id = "adams_fail"
+text = "The explicit_adams and implicit_adams solvers fail with an error: reForge passes fixed-step solvers no tolerance values, and these two require them."
+
+[[usage.notes]]
+id = "noise_range"
+text = "With an adaptive solver, the step count and scheduler only set the starting and ending noise levels, so img2img denoising strength still applies."
+
+[[usage.notes]]
+id = "max_steps_error"
+text = "If an adaptive solver needs more steps than Max Steps allows, generation stops with an error; loosen the tolerances or raise the limit."
+
+[[usage.notes]]
+id = "no_previews"
+text = "Live previews don't work with the ODE samplers in reForge; only the final image appears."
+
+[[usage.notes]]
+id = "batch_one_at_a_time"
+text = "Each image in a batch is solved separately, so a batch takes as long as its images would one by one."

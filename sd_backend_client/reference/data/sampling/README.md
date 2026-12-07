@@ -110,7 +110,7 @@ lower one.
 
 | Kind | Records | Stub | Drafted | Verified |
 |---|---|---|---|---|
-| Samplers | 86 | 11 | 39 | 36 |
+| Samplers | 86 | 0 | 46 | 40 |
 | Schedulers | 29 | 29 | 0 | 0 |
 
 `python scripts/sampling_data.py` prints the current counts. Update this table when a session changes them.

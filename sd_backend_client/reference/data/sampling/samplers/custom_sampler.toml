@@ -1,6 +1,52 @@
 id = "custom_sampler"
 label = "Custom Sampler"
-research_status = "stub"
+summary = "Runs a sampler chosen in reForge's settings; most choices fail with an error, so pick that sampler from the list instead"
+description = """Custom Sampler runs whichever sampler reForge's Custom Sampler settings name, Euler Comfy by \
+default. Its settings add eta, noise scale, solver type, r and two CFG scales, but it passes those to samplers that \
+don't accept them, so 25 of its 37 choices fail with an error. The 12 that work receive none of those settings and run \
+as they would if chosen directly, except that euler_ancestral_turbo loses its Turbo schedule. The two CFG scale settings never reach any sampler. reForge only."""
+how_it_works = """It looks up the named sampler and adds keyword arguments by name: a CFG scale when the name contains \
+"cfg", eta and noise scale when it contains "sde", a solver type when it contains "2m_sde", and r when it contains \
+"sde" or "dpmpp". Each sampler that gets an argument it doesn't take raises an error. The choices that work are \
+euler_comfy, euler_ancestral_comfy, euler_a2, heun_comfy, euler_ancestral_turbo, ddpm, heunpp2, ipndm, ipndm_v, \
+deis, sample_euler_ancestral_RF and res_solver."""
+sources = ["reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_custom_sampler", "recorded_fixtures"]
+research_status = "verified"
+tier = "experimental"
+tier_sources = ["reforge_k_sampling"]
+family = "custom_sampler"
+category = "experimental"
+convergent = true
+model_calls_per_step = 1
+
+[origin]
+source = "reforge_commit_custom_sampler"
+year = 2024
 
 [names]
 forge = ["Custom Sampler", "custom_sampler"]
+
+[[usage.settings]]
+id = "sampler_name"
+label = "Sampler"
+summary = "The sampler to run."
+names = { forge = "custom_sampler_name" }
+type = "enum"
+default = "euler_comfy"
+choices = ["euler_comfy", "euler_ancestral_comfy", "euler_a2", "heun_comfy", "dpmpp_2s_ancestral_comfy", "dpmpp_sde_comfy", "dpmpp_2m_comfy", "dpmpp_2m_sde_comfy", "dpmpp_3m_sde_comfy", "euler_ancestral_turbo", "dpmpp_2m_turbo", "dpmpp_2m_sde_turbo", "ddpm", "heunpp2", "ipndm", "ipndm_v", "deis", "euler_cfg_pp", "euler_ancestral_cfg_pp", "sample_euler_ancestral_RF", "dpmpp_2s_ancestral_cfg_pp", "sample_dpmpp_2s_ancestral_RF", "dpmpp_2s_ancestral_cfg_pp_dyn", "dpmpp_2s_ancestral_cfg_pp_intern", "dpmpp_sde_cfg_pp", "dpmpp_2m_cfg_pp", "dpmpp_3m_sde_cfg_pp", "dpmpp_2m_dy", "dpmpp_3m_dy", "dpmpp_3m_sde_dy", "euler_dy_cfg_pp", "euler_smea_dy_cfg_pp", "euler_ancestral_dy_cfg_pp", "dpmpp_2m_dy_cfg_pp", "clyb_4m_sde_momentumized", "res_solver", "kohaku_lonyu_yog_cfg_pp"]
+
+[[usage.notes]]
+id = "most_choices_fail"
+text = "Only 12 of its 37 sampler choices run; the rest fail with an error because it passes them settings they don't accept."
+
+[[usage.notes]]
+id = "settings_unused"
+text = "None of the working choices receives its eta, noise scale, solver type, r or CFG scale settings, so those settings have no effect."
+
+[[usage.notes]]
+id = "traits_follow_choice"
+text = "Its noise, cost per step and other traits are those of the chosen sampler; the record gives Euler Comfy's, the default."
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
