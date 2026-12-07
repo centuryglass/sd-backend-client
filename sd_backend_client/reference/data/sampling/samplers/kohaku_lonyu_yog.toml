@@ -1,9 +1,85 @@
 id = "kohaku_lonyu_yog"
 label = "Kohaku LoNyu Yog"
-research_status = "stub"
-open_questions = [
-    "Forge Neo and reForge list this under different names with the same alias; confirm both run the same implementation.",
-]
+summary = "An experimental three-call sampler its author suggests at 10 steps; slower per step, with at most a slight quality gain by its author's account"
+description = """Kohaku LoNyu Yog comes from the Euler-Smea-Dyn-Sampler extension. Its author recommends 10 steps, \
+and says it is slower than other samplers and gives no significant gain in quality or speed, perhaps a slight quality \
+improvement. For the first half of the steps each step runs the model three times and adds fresh noise, so the image \
+changes with the step count; the second half takes plain Euler steps. reForge and Forge Neo run the same code."""
+how_it_works = """For the first half of the steps it asks the model for a direction at the current image and at its \
+sign-flipped copy, steps along their average to a trial point, asks the model again there, and moves along the \
+average of the first and trial directions. It then adds fresh noise as Euler a does. Its author derived this from a \
+three-dimensional geometric picture of the image moving toward its target, and found that it strays in the last steps, \
+so the second half takes plain Euler steps toward the same lower noise level, without adding noise back."""
+sources = ["koishi_smea_dyn_readme", "koishi_smea_dyn_sampling", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_samplers_common", "reforge_commit_kohaku", "neo_k_sampling", "neo_samplers_kdiffusion", "neo_samplers_common", "neo_commit_kohaku", "recorded_fixtures"]
+research_status = "verified"
+tier = "experimental"
+tier_sources = ["koishi_smea_dyn_readme"]
+family = "kohaku_lonyu_yog"
+category = "experimental"
+convergent = false
+model_calls_per_step = 3
+
+[origin]
+source = "koishi_smea_dyn_readme"
+year = 2024
 
 [names]
 forge = ["Kohaku LoNyu Yog", "Kohaku_LoNyu_Yog"]
+
+[[usage.settings]]
+id = "eta"
+label = "Eta"
+summary = "How much fresh noise each step of the first half adds."
+names = { forge = "eta_ancestral" }
+type = "float"
+default = 1.0
+
+[[usage.settings]]
+id = "s_churn"
+label = "Sigma Churn"
+summary = "Extra noise added before each step; 0 adds none."
+names = { forge = "kohaku_lonyu_yog_s_churn" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_tmin"
+label = "Sigma Tmin"
+summary = "The lowest noise level at which churn applies."
+names = { forge = "kohaku_lonyu_yog_s_tmin" }
+type = "float"
+default = 0.0
+range = [-1.0, 2.0]
+
+[[usage.settings]]
+id = "s_noise"
+label = "Noise Scale"
+summary = "Scales the noise added each step."
+names = { forge = "kohaku_lonyu_yog_s_noise" }
+type = "float"
+default = 1.0
+range = [-1.0, 2.0]
+
+[[usage.notes]]
+id = "step_count"
+text = "Its author recommends 10 steps."
+
+[[usage.notes]]
+id = "second_half"
+text = "Only the first half of the steps make three model calls; the rest make one."
+
+[[usage.notes]]
+id = "shared_eta"
+text = "reForge and Forge Neo pass their shared ancestral eta setting to this sampler, so reForge's own Kohaku eta setting has no effect."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "neo_settings"
+text = "Only reForge exposes its churn and noise settings; Forge Neo runs it with churn off and noise scale 1."
+backends = ["forge"]
+
+[[usage.notes]]
+id = "automatic_normal"
+text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
+backends = ["forge"]

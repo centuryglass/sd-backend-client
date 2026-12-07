@@ -1,7 +1,49 @@
 id = "restart"
 label = "Restart"
-research_status = "stub"
+summary = "A Heun-based sampler that adds noise back partway through and denoises again, which its authors found beats earlier samplers; restarts start at 20 steps"
+description = """Restart runs Heun steps, so each step costs about two model calls. From 20 steps up it stops near \
+the end, adds fresh noise to climb back to a higher noise level, and denoises that stretch again; from 36 steps it \
+does this twice. The total number of steps stays at the step setting. Its authors found that on Stable Diffusion it \
+balances prompt alignment and image quality against variety better than earlier samplers. Below 20 steps it is plain \
+Heun. The added noise means the image does not settle as the step count rises."""
+how_it_works = """Restart follows Xu et al. (2023). It solves the image's denoising path with Heun steps, which add \
+no noise, and at a set noise level adds fresh noise to move back up to a higher one, then solves that stretch again. \
+The paper argues the added noise shrinks errors built up in earlier steps, while the noise-free steps keep each pass \
+accurate. In the WebUI, from 20 steps the schedule is rebuilt as a Karras schedule. The restart runs from noise level \
+0.1 back up to 2: once over 9 steps, or from 36 steps twice over a quarter of the steps each. The fresh noise comes \
+from the WebUI's seeded generator."""
+sources = ["restart_paper", "a1111_pr_restart", "a1111_samplers_extra", "a1111_samplers_kdiffusion", "forge_samplers_extra", "forge_samplers_kdiffusion", "reforge_samplers_extra", "reforge_samplers_kdiffusion", "neo_samplers_extra", "neo_samplers_kdiffusion", "recorded_fixtures"]
+research_status = "drafted"
+open_questions = [
+    "Its restart interval, noise level 0.1 back up to 2, and the way it adds noise assume a model whose noise runs well above 1; check whether it works on Flux in Forge and Forge Neo, whose noise runs from 0 to 1.",
+]
+tier = "standard"
+base_models = ["sd15"]
+family = "restart"
+category = "stochastic"
+convergent = false
+model_calls_per_step = 2
+
+[origin]
+source = "restart_paper"
+year = 2023
 
 [names]
 webui = ["Restart", "restart"]
 forge = ["Restart", "restart"]
+
+[[usage.notes]]
+id = "automatic_karras"
+text = "With the scheduler on Automatic, the WebUI uses the Karras schedule for Restart."
+
+[[usage.notes]]
+id = "below_20_steps"
+text = "Below 20 steps it makes no restarts and works as Heun."
+
+[[usage.notes]]
+id = "karras_from_20"
+text = "From 20 steps it replaces the chosen schedule with a Karras schedule between the same start and end noise levels."
+
+[[usage.notes]]
+id = "last_step"
+text = "The last step makes one model call instead of two."
