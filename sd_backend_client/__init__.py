@@ -19,7 +19,7 @@ from sd_backend_client.api.comfyui_webservice import ComfyUiWebservice
 from sd_backend_client.api.detect import connect_to_backend
 from sd_backend_client.api.shared_data.api_datatypes import DiffusionUpscalingParams
 from sd_backend_client.api.shared_data.backend import Backend
-from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendOption
+from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendKind, BackendOption
 from sd_backend_client.api.shared_data.controlnet.controlnet_category_builder import CONTROLNET_MODEL_NONE, \
     PREPROCESSOR_NONE
 from sd_backend_client.api.shared_data.controlnet.controlnet_constants import ControlTypeDef
@@ -35,7 +35,7 @@ from sd_backend_client.api.webui.controlnet_webui_constants import CONTROL_MODE_
 from sd_backend_client.api.webui.diffusion_request_body import DiffusionRequestBody, InpaintFillOption, ResizeMode
 from sd_backend_client.api.webui.script_info_types import ScriptRequestData
 from sd_backend_client.discovery.backend_detector import SearchLocations, default_search_locations, detect
-from sd_backend_client.discovery.detected_backend import BackendKind, DetectedInstall, DetectedServer, \
+from sd_backend_client.discovery.detected_backend import DetectedInstall, DetectedServer, \
     DetectionResult, Finding, FindingCode, FindingSeverity, InstallOwner
 from sd_backend_client.errors import AuthError, BackendConnectionError, BackendLaunchError, BackendTimeoutError, \
     GenerationError, LaunchCancelledError, SDBackendError, ServerError, UnexpectedResponseError, \

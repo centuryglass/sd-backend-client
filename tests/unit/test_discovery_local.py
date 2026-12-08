@@ -94,8 +94,15 @@ def _make_portable(folder: Path) -> Path:
 
 def _comfyui_backend(argv: list[str], version: str = '0.3.10') -> Backend:
     backend = mock.MagicMock(spec=ComfyUiWebservice)
+    backend.kind = BackendKind.COMFYUI
     backend.get_system_stats.return_value.system.comfyui_version = version
     backend.get_system_stats.return_value.system.argv = argv
+    return backend
+
+
+def _webui_backend() -> Backend:
+    backend = mock.MagicMock(spec=A1111Webservice)
+    backend.kind = BackendKind.WEBUI
     return backend
 
 
@@ -561,8 +568,8 @@ class BackendDetectorTest(unittest.TestCase):
         """A WebUI server links to the one install whose `--port` matches, or that uses the default port."""
         _make_webui(self.root / 'custom_port', args='--api --port 7861')
         _make_webui(self.root / 'default_port', args='--api')
-        connect = _servers({DEFAULT_WEBUI_URL: mock.MagicMock(spec=A1111Webservice),
-                            'http://localhost:7861': mock.MagicMock(spec=A1111Webservice)})
+        connect = _servers({DEFAULT_WEBUI_URL: _webui_backend(),
+                            'http://localhost:7861': _webui_backend()})
         result = self._detect(connect=connect)
         servers = {install.path.name: install.server.url if install.server else None for install in result.installs}
         self.assertEqual(servers, {'custom_port': 'http://localhost:7861', 'default_port': DEFAULT_WEBUI_URL})
@@ -572,7 +579,7 @@ class BackendDetectorTest(unittest.TestCase):
         """An install with unknown launch arguments could use any port, so a server it could be running isn't linked."""
         _make_webui(self.root / 'custom_port', args='--api --port 7861')
         _make_webui(self.root / 'unknown_args', args=None)
-        result = self._detect(connect=_servers({'http://localhost:7861': mock.MagicMock(spec=A1111Webservice)}))
+        result = self._detect(connect=_servers({'http://localhost:7861': _webui_backend()}))
         self.assertEqual([install.server for install in result.installs], [None, None])
         self.assertEqual([server.url for server in result.servers], ['http://localhost:7861'])
 
@@ -580,7 +587,7 @@ class BackendDetectorTest(unittest.TestCase):
         """A WebUI server matching two installs' ports isn't linked."""
         _make_webui(self.root / 'one')
         _make_webui(self.root / 'two')
-        result = self._detect(connect=_servers({DEFAULT_WEBUI_URL: mock.MagicMock(spec=A1111Webservice)}))
+        result = self._detect(connect=_servers({DEFAULT_WEBUI_URL: _webui_backend()}))
         self.assertEqual([install.server for install in result.installs], [None, None])
         self.assertEqual([server.kind for server in result.servers], [BackendKind.WEBUI])
 

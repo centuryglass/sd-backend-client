@@ -1,7 +1,9 @@
 # Discovery
 
-The types `Backend`'s `list_*` methods and `get_capabilities` return, and `ParameterDef`, which describes each
+The types `Backend`'s `kind`, `list_*` methods and `get_capabilities` return, and `ParameterDef`, which describes each
 setting of a ControlNet preprocessor or of soft inpainting.
+
+::: sd_backend_client.BackendKind
 
 ::: sd_backend_client.BackendOption
 

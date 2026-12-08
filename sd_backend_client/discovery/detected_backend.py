@@ -9,15 +9,11 @@ from enum import Enum
 from pathlib import Path
 from typing import Optional
 
+from sd_backend_client.api.shared_data.backend_options import BackendKind
+
 DEFAULT_COMFYUI_URL = 'http://localhost:8188'
 DEFAULT_WEBUI_URL = 'http://localhost:7860'
 DEFAULT_WEBUI_PORT = 7860
-
-
-class BackendKind(Enum):
-    """The API a backend serves: ComfyUI's, or the WebUI API that A1111 and Forge share."""
-    COMFYUI = 'comfyui'
-    WEBUI = 'webui'
 
 
 class InstallOwner(Enum):

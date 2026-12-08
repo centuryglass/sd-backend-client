@@ -18,12 +18,12 @@ from urllib.parse import urlsplit
 
 from pydantic import ValidationError
 
-from sd_backend_client.api.a1111_webservice import A1111Webservice
 from sd_backend_client.api.comfyui_webservice import ComfyUiWebservice
 from sd_backend_client.api.detect import connect_to_backend
 from sd_backend_client.api.shared_data.backend import Backend
+from sd_backend_client.api.shared_data.backend_options import BackendKind
 from sd_backend_client.discovery.detected_backend import DEFAULT_COMFYUI_URL, DEFAULT_WEBUI_PORT, DEFAULT_WEBUI_URL, \
-    BackendKind, DetectedInstall, DetectedServer, DetectionResult, Finding, FindingCode, InstallOwner
+    DetectedInstall, DetectedServer, DetectionResult, Finding, FindingCode, InstallOwner
 from sd_backend_client.errors import AuthError, SDBackendError, UnexpectedResponseError
 
 # Folders below each candidate root that are checked for installs. An install deeper than this isn't found.
@@ -865,8 +865,7 @@ def probe_server(url: str, connect: ConnectFunction) -> Optional[DetectedServer]
             if main_py is not None and main_py.is_absolute():
                 server.install_path = main_py.parent
             return server
-        kind = BackendKind.WEBUI if isinstance(backend, A1111Webservice) else None
-        return DetectedServer(url=url, kind=kind)
+        return DetectedServer(url=url, kind=backend.kind)
     finally:
         disconnect = getattr(backend, 'disconnect', None)
         if callable(disconnect):

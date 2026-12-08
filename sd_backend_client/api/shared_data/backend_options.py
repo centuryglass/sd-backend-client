@@ -1,13 +1,20 @@
-"""The types `Backend`'s discovery methods return, so callers can list a server's options without knowing its backend.
+"""The types `Backend`'s `kind` and discovery methods return, so callers can inspect a server without knowing its kind.
 
 Each `BackendOption.name` is the value a caller passes back to the same server, so it differs between backends for
 the same file. `BackendCapabilities` reports the optional features a server has.
 """
+from enum import Enum
 from typing import Optional
 
 from pydantic import BaseModel, ConfigDict
 
-__all__ = ['BackendOption', 'BackendCapabilities']
+__all__ = ['BackendKind', 'BackendOption', 'BackendCapabilities']
+
+
+class BackendKind(Enum):
+    """The API a backend serves: ComfyUI's, or the WebUI API that A1111 and Forge share."""
+    COMFYUI = 'comfyui'
+    WEBUI = 'webui'
 
 
 class BackendOption(BaseModel):

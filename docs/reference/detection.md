@@ -22,6 +22,4 @@ details dict, and the caller decides what to show and what to launch.
 
 ::: sd_backend_client.FindingSeverity
 
-::: sd_backend_client.BackendKind
-
 ::: sd_backend_client.InstallOwner
