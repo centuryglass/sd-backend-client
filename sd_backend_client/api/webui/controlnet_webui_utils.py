@@ -2,7 +2,8 @@
 import logging
 from typing import Optional
 
-from sd_backend_client.api.shared_data.controlnet.controlnet_descriptions import describe_preprocessor
+from sd_backend_client.api.shared_data.controlnet.controlnet_descriptions import describe_preprocessor, \
+    describe_preprocessor_parameters
 from sd_backend_client.api.shared_data.controlnet.controlnet_preprocessor import ControlNetPreprocessor, ParameterDef
 from sd_backend_client.api.webui.controlnet_webui_constants import RESIZE_MODE_PARAM_KEY, RESIZE_MODE_LABEL, \
     RESIZE_MODE_DEFAULT, \
@@ -12,6 +13,7 @@ from sd_backend_client.api.webui.controlnet_webui_constants import RESIZE_MODE_P
     PREPROCESSOR_RES_DEFAULTS, PREPROCESSOR_RES_LABEL, PREPROCESSOR_RES_MIN, PREPROCESSOR_RES_MAX, \
     PREPROCESSOR_RES_STEP, THRESHOLD_A_PARAMETER_NAMES, THRESHOLD_B_PARAMETER_NAMES, PREPROCESSOR_MODEL_FREE
 from sd_backend_client.errors import UnexpectedResponseError
+from sd_backend_client.reference.controlnet_records import ReferenceBackend
 
 logger = logging.getLogger(__name__)
 
@@ -107,9 +109,11 @@ def get_all_preprocessors(preprocessor_names: list[str],
                                                step_val=threshold_def.step))
         # create preprocessor:
         # The client can't tell A1111 from the Forge family, so both name sets are searched.
-        preprocessor = ControlNetPreprocessor(name=preprocessor_name, parameters=parameters,
-                                              description=describe_preprocessor(preprocessor_name,
-                                                                                ('webui', 'forge')))
+        backends: tuple[ReferenceBackend, ...] = ('webui', 'forge')
+        preprocessor = ControlNetPreprocessor(
+            name=preprocessor_name,
+            parameters=describe_preprocessor_parameters(preprocessor_name, backends, parameters),
+            description=describe_preprocessor(preprocessor_name, backends))
         if preprocessor_details is not None and preprocessor_name in preprocessor_details:
             preprocessor.model_free = preprocessor_details[preprocessor_name].model_free
         else:

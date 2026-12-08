@@ -37,9 +37,12 @@ class ParameterDef(BaseModel):
     """Default for the parameter, sent whenever the caller leaves it unset (see `required`). Every parameter carries
        one so there's always a type to validate provided values against, too."""
     display_name: str = ''
-    """Short label for the parameter in a UI. Empty when the backend provides none (ComfyUI); fall back to `key`."""
+    """Short label for the parameter in a UI. ControlNet preprocessor discovery takes it from the reference record's
+       setting where one matches, else from the backend, which gives none on ComfyUI; fall back to `key`."""
     description: str = ''
-    """Tooltip-style explanation of the parameter. Empty when the backend provides none (WebUI)."""
+    """Tooltip-style explanation of the parameter. ControlNet preprocessor discovery puts the reference record's
+       setting summary first, then any backend tooltip. Empty when neither has text, as for any WebUI setting with
+       no record."""
     required: bool = False
     """Whether the backend's schema marks this parameter as required rather than optional.
 

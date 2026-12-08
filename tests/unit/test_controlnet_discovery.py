@@ -199,10 +199,10 @@ def test_webui_reads_a1111_module_list_response():
     assert mlsd['threshold_a'].display_name == 'MLSD Value Threshold'
     assert (mlsd['threshold_b'].default_value, mlsd['threshold_b'].max_val) == (0.1, 20.0)
 
-    # The preset table names this slider 'Style Fidelity', so the label shows the API definition was used.
-    reference = preprocessors['reference_only']
-    assert reference.parameters[-1].display_name == 'Style Fidelity (only for Balanced mode)'
-    assert reference.model_free is True
+    # The preset table gives canny's thresholds a 0-256 range, so 1-255 shows the API definition was used.
+    canny = {param.key: param for param in preprocessors['canny'].parameters}
+    assert (canny['threshold_a'].min_val, canny['threshold_a'].max_val) == (1, 255)
+    assert preprocessors['reference_only'].model_free is True
     assert [param.key for param in preprocessors['inpaint_only'].parameters] == ['control_mode']
 
 

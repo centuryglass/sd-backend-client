@@ -8,6 +8,9 @@ advice, settings, file hashes and citations. The same records build the
 The `find_*` functions take a name from discovery and return its record, or `None` when no record matches. Nothing
 is loaded until the first lookup.
 
+Discovery applies the short text itself: each `ControlNetPreprocessor.description` starts with its record's summary,
+and each of its `parameters` takes the matching setting's label as `display_name` and its summary as `description`.
+
 ```python
 from sd_backend_client import connect_to_backend, find_controlnet_model, find_control_type, find_preprocessor
 

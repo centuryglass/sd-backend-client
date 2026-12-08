@@ -12,11 +12,15 @@ from sd_backend_client.api.comfyui.comfyui_types import NodeInfoResponse
 from sd_backend_client.api.comfyui.controlnet_comfyui_utils import get_all_preprocessors as comfy_preprocessors
 from sd_backend_client.api.comfyui_webservice import ComfyUiWebservice
 from sd_backend_client.api.shared_data.controlnet.controlnet_descriptions import describe_control_type, \
-    describe_model, describe_preprocessor
+    describe_model, describe_preprocessor, describe_preprocessor_parameters
 from sd_backend_client.api.shared_data.controlnet.controlnet_model import ControlNetModel
+from sd_backend_client.api.shared_data.parameter_def import ParameterDef
 from sd_backend_client.api.webservice import WebService
+from sd_backend_client.api.webui.controlnet_webui_constants import CONTROL_MODE_LABEL, CONTROL_MODE_PARAM_KEY, \
+    RESIZE_MODE_LABEL, RESIZE_MODE_PARAM_KEY
 from sd_backend_client.api.webui.controlnet_webui_utils import get_all_preprocessors as webui_preprocessors
-from sd_backend_client.reference.controlnet_reference import find_control_type, find_preprocessor
+from sd_backend_client.reference.controlnet_reference import controlnet_reference, find_control_type, \
+    find_preprocessor
 
 from .recorded_replay import recordings, replay
 from .test_controlnet_data import NOT_PREPROCESSORS
@@ -34,10 +38,12 @@ def _service(recording: dict[str, Any]) -> WebService:
 
 
 def _node(name: str, display_name: str | None = None, description: str | None = None,
-          category: str = 'ControlNet Preprocessors/Line Extractors') -> NodeInfoResponse:
-    """A preprocessor node in /object_info form, with only an image input."""
+          category: str = 'ControlNet Preprocessors/Line Extractors',
+          inputs: dict[str, list[Any]] | None = None) -> NodeInfoResponse:
+    """A preprocessor node in /object_info form, with an image input followed by `inputs`."""
+    required = {'image': ['IMAGE'], **(inputs or {})}
     return NodeInfoResponse.model_validate({
-        'input': {'required': {'image': ['IMAGE']}}, 'input_order': {'required': ['image']}, 'output': ['IMAGE'],
+        'input': {'required': required}, 'input_order': {'required': list(required)}, 'output': ['IMAGE'],
         'output_is_list': [False], 'output_name': ['IMAGE'], 'name': name, 'display_name': display_name,
         'description': description, 'python_module': 'custom_nodes.comfyui_controlnet_aux', 'category': category,
         'output_node': False})
@@ -105,6 +111,89 @@ def test_webui_preprocessors_have_no_display_name():
     canny = webui_preprocessors(['canny'])[0]
     assert canny.display_name == ''
     assert canny.description == find_preprocessor('canny').summary  # type: ignore[union-attr]
+
+
+# Setting labels and tooltips
+
+def _setting_text(name: str, backend: str, key: str) -> tuple[str, str]:
+    """(label, summary) of the setting named `key` on `backend` in the record for the preprocessor `name`."""
+    record = find_preprocessor(name, backend)  # type: ignore[arg-type]
+    assert record is not None
+    setting = next(setting for setting in record.parameters if setting.names.get(backend) == key)
+    assert setting.summary
+    return setting.label, setting.summary
+
+
+def test_webui_settings_get_record_text():
+    """WebUI canny's settings take the record's labels and summaries; the generic unit settings keep their own."""
+    by_key = {parameter.key: parameter for parameter in webui_preprocessors(['canny'])[0].parameters}
+    for key in ('processor_res', 'threshold_a', 'threshold_b'):
+        assert (by_key[key].display_name, by_key[key].description) == _setting_text('canny', 'webui', key)
+    assert by_key[CONTROL_MODE_PARAM_KEY].display_name == CONTROL_MODE_LABEL
+    assert by_key[CONTROL_MODE_PARAM_KEY].description == ''
+    assert by_key[RESIZE_MODE_PARAM_KEY].display_name == RESIZE_MODE_LABEL
+
+
+def test_comfyui_settings_get_record_text_before_the_server_tooltip():
+    """A ComfyUI input takes its setting's label, and its summary followed by the server tooltip after a blank line."""
+    nodes = {'CannyEdgePreprocessor': _node('CannyEdgePreprocessor', inputs={
+        'low_threshold': ['INT', {'default': 100, 'min': 0, 'max': 255}],
+        'high_threshold': ['INT', {'default': 200, 'min': 0, 'max': 255, 'tooltip': 'Server tooltip.'}],
+        'unrecorded': ['INT', {'default': 1, 'tooltip': 'Only server text.'}]})}
+    by_key = {parameter.key: parameter for parameter in comfy_preprocessors(nodes)[0].parameters}
+    assert (by_key['low_threshold'].display_name, by_key['low_threshold'].description) \
+        == _setting_text('CannyEdgePreprocessor', 'comfyui', 'low_threshold')
+    label, summary = _setting_text('CannyEdgePreprocessor', 'comfyui', 'high_threshold')
+    assert by_key['high_threshold'].display_name == label
+    assert by_key['high_threshold'].description == f'{summary}\n\nServer tooltip.'
+    assert (by_key['unrecorded'].display_name, by_key['unrecorded'].description) == ('', 'Only server text.')
+
+
+def test_unrecorded_preprocessor_keeps_server_parameter_text():
+    """Parameters of a preprocessor with no record come back unchanged."""
+    parameters = [ParameterDef(key='threshold_a', default_value=1, display_name='Server Label')]
+    assert describe_preprocessor_parameters('zzz_unknown', ('webui', 'forge'), parameters) == parameters
+
+
+def test_records_sharing_a_comfyui_node_share_setting_text():
+    """Records sharing a ComfyUI node give each shared setting the same text, so the default record suits them all.
+
+    Discovery lists a shared node once and applies its default record's settings (`describe_preprocessor_parameters`).
+    """
+    by_node: dict[str, list] = {}
+    for record in controlnet_reference().preprocessors.values():
+        for node_name in record.names.comfyui:
+            by_node.setdefault(node_name, []).append(record)
+    shared = {node_name: records for node_name, records in by_node.items() if len(records) > 1}
+    assert shared
+    for node_name, records in shared.items():
+        texts: dict[str, set[tuple[str, str]]] = {}
+        for record in records:
+            for setting in record.parameters:
+                if 'comfyui' in setting.names:
+                    texts.setdefault(setting.names['comfyui'], set()).add((setting.label, setting.summary))
+        assert {key: text for key, text in texts.items() if len(text) > 1} == {}, node_name
+
+
+@pytest.mark.parametrize('recording', ALL_RECORDINGS)
+def test_recorded_settings_get_record_labels(recording):
+    """Every recorded preprocessor setting that a record names carries that setting's label and summary."""
+    backends: tuple = ('comfyui',) if recording['meta']['backend'] == 'comfyui' else ('webui', 'forge')
+    checked = 0
+    for preprocessor in _service(recording).get_controlnet_preprocessors():  # type: ignore[attr-defined]
+        record, backend = next(((found, backend) for backend in backends
+                                if (found := find_preprocessor(preprocessor.name, backend)) is not None),
+                               (None, None))
+        if record is None:
+            continue
+        settings = {setting.names[backend]: setting for setting in record.parameters if backend in setting.names}
+        for parameter in preprocessor.parameters:
+            if parameter.key in settings:
+                setting = settings[parameter.key]
+                assert parameter.display_name == setting.label
+                assert parameter.description.startswith(setting.summary)
+                checked += 1
+    assert checked
 
 
 # Record text

@@ -5,7 +5,8 @@ from typing import Any, Optional, TypeAlias
 from sd_backend_client.api.comfyui.comfyui_types import (NodeInfoResponse, CONTROLNET_PREPROCESSOR_CATEGORY,
                                                          IntParamDef, BoolParamDef, FloatParamDef, StrParamDef,
                                                          ParamDef)
-from sd_backend_client.api.shared_data.controlnet.controlnet_descriptions import describe_preprocessor
+from sd_backend_client.api.shared_data.controlnet.controlnet_descriptions import describe_preprocessor, \
+    describe_preprocessor_parameters
 from sd_backend_client.api.shared_data.controlnet.controlnet_preprocessor import ControlNetPreprocessor, ParameterDef
 
 # Type name newer ComfyUI versions use for combo inputs, with the choices in the param-def dict's "options".
@@ -175,7 +176,8 @@ def get_all_preprocessors(node_data: dict[str, NodeInfoResponse]) -> list[Contro
         if node_info.description:
             description = f'{description}\n\n{node_info.description}' if description else node_info.description
         preprocessor = ControlNetPreprocessor(name=node_name, display_name=display_name, description=description,
-                                              parameters=parameter_list)
+                                              parameters=describe_preprocessor_parameters(node_name, ('comfyui',),
+                                                                                          parameter_list))
         preprocessor.category_name = category
         preprocessor.has_image_input = has_image_input
         preprocessor.has_mask_input = has_mask_input
