@@ -127,6 +127,15 @@ def test_kind_names_the_backend(name: str, kind: BackendKind):
     assert BACKENDS[name]()[0].kind == kind
 
 
+def test_subclass_without_kind_reports_none():
+    """A third-party `Backend` that implements only the abstract members still instantiates, with no kind."""
+    stubs = {name: lambda *args, **kwargs: None for name in Backend.__abstractmethods__}
+    custom_backend = type('CustomBackend', (Backend,), stubs)
+    assert 'kind' not in Backend.__abstractmethods__
+    # The stubs above implement every abstract method; pylint can't see members added by type().
+    assert custom_backend().kind is None  # pylint: disable=abstract-class-instantiated
+
+
 # Shared listings: one expectation on both backends.
 
 def test_checkpoints_list_the_relative_file_name(backend: Backend):

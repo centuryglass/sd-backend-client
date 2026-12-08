@@ -31,12 +31,18 @@ class Backend(ABC):
     Every `submit_*` method validates its inputs before contacting the server, raising `ValueError` for a missing
     image or mask, or for an upscale size that is not larger than the image. A returned handle's job runs with its
     arguments as they were at submit time, so the caller may change or reuse them afterwards.
+
+    Library users may subclass `Backend` to support another server. Every member added from `kind` on has a default
+    implementation and is never `@abstractmethod`, so a new member doesn't break existing subclasses.
     """
 
     @property
-    @abstractmethod
-    def kind(self) -> BackendKind:
-        """The API the client talks to: ComfyUI's, or the WebUI API that A1111 and Forge share."""
+    def kind(self) -> Optional[BackendKind]:
+        """The API the client talks to, or None for a subclass that doesn't say.
+
+        `A1111Webservice` and `ComfyUiWebservice` always report theirs, and their own `kind` isn't optional.
+        """
+        return None
 
     @abstractmethod
     def submit_txt2img(self, diffusion_params: DiffusionParams) -> GenerationHandle:
