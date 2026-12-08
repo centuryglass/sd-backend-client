@@ -16,7 +16,8 @@ from pathlib import Path, PurePath
 from typing import Iterable, Sequence
 
 from sd_backend_client.api.shared_data.backend import Backend
-from sd_backend_client.discovery.detected_backend import BackendKind, DetectedInstall, DetectionResult, InstallOwner
+from sd_backend_client.api.shared_data.backend_options import BackendKind
+from sd_backend_client.discovery.detected_backend import DetectedInstall, DetectionResult, InstallOwner
 
 FILE_HEADER = '# Extra model folders for ComfyUI, written by sd_backend_client. Rewritten on each write.\n'
 

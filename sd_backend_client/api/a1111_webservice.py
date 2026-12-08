@@ -19,7 +19,7 @@ from sd_backend_client.api.shared_data.controlnet.controlnet_preprocessor import
 from sd_backend_client.api.shared_data.api_datatypes import DiffusionUpscalingParams, REDRAW_MODES, SEAM_FIX_MODES
 from sd_backend_client.api.shared_data.backend import Backend, require_init_image, require_mask, \
     require_soft_inpainting, require_upscale_size
-from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendOption
+from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendKind, BackendOption
 from sd_backend_client.api.shared_data.controlnet.controlnet_constants import ControlTypeDef
 from sd_backend_client.api.shared_data.controlnet.controlnet_model import ControlNetModel
 from sd_backend_client.api.shared_data.controlnet.controlnet_unit import ControlNetUnit
@@ -838,6 +838,11 @@ class A1111Webservice(WebService, Backend):
         server has none.
         """
         return self._soft_inpainting_parameters() or []
+
+    @property
+    def kind(self) -> BackendKind:
+        """`BackendKind.WEBUI`, implementing `Backend.kind`."""
+        return BackendKind.WEBUI
 
     def get_capabilities(self) -> BackendCapabilities:
         """Report optional features, implementing `Backend.get_capabilities`.

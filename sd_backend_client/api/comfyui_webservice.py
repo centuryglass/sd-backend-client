@@ -38,7 +38,7 @@ from sd_backend_client.api.comfyui.preprocessor_preview_workflow_builder import 
 from sd_backend_client.api.shared_data.api_datatypes import DiffusionUpscalingParams
 from sd_backend_client.api.shared_data.backend import Backend, require_init_image, require_mask, \
     require_soft_inpainting, require_upscale_size
-from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendOption
+from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendKind, BackendOption
 from sd_backend_client.api.shared_data.controlnet.controlnet_category_builder import ControlNetCategoryBuilder
 from sd_backend_client.api.shared_data.controlnet.controlnet_constants import ControlTypeDef
 from sd_backend_client.api.shared_data.controlnet.controlnet_model import ControlNetModel
@@ -370,6 +370,11 @@ class ComfyUiWebservice(WebService, Backend):
         Holds `strength` on ComfyUI builds whose `DifferentialDiffusion` node has it, and nothing on older ones.
         """
         return self._soft_inpainting_parameters() or []
+
+    @property
+    def kind(self) -> BackendKind:
+        """`BackendKind.COMFYUI`, implementing `Backend.kind`."""
+        return BackendKind.COMFYUI
 
     def get_capabilities(self) -> BackendCapabilities:
         """Report optional features, implementing `Backend.get_capabilities`.

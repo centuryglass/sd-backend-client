@@ -17,7 +17,7 @@ from sd_backend_client.api.comfyui.nodes.ultimate_upscale_node import ULTIMATE_U
 from sd_backend_client.api.comfyui_webservice import ComfyEndpoints, ComfyUiWebservice
 from sd_backend_client.api.detect import connect_to_backend
 from sd_backend_client.api.shared_data.backend import Backend
-from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendOption
+from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendKind, BackendOption
 from sd_backend_client.api.shared_data.controlnet.controlnet_model import ControlNetModel
 from sd_backend_client.api.shared_data.diffusion_params import DiffusionParams
 from sd_backend_client.api.webui.soft_inpainting import SOFT_INPAINTING_PARAMETERS
@@ -119,6 +119,12 @@ def _backend_fixture(request) -> Backend:
 
 def _names(options: list[BackendOption]) -> list[str]:
     return [option.name for option in options]
+
+
+@pytest.mark.parametrize('name, kind', [('comfyui', BackendKind.COMFYUI), ('webui', BackendKind.WEBUI)])
+def test_kind_names_the_backend(name: str, kind: BackendKind):
+    """Each client reports the API it talks to."""
+    assert BACKENDS[name]()[0].kind == kind
 
 
 # Shared listings: one expectation on both backends.

@@ -2,9 +2,10 @@
 
 `A1111Webservice` and `ComfyUiWebservice` subclass `Backend`. Each `submit_*` method copies what it needs from its
 arguments before returning, and returns a `GenerationHandle` for the queued job. Fields that only the other backend
-supports are ignored. The `list_*` methods and `get_capabilities` report what the server offers, in the same types on
-both backends. Methods outside this class (blocking `txt2img` and `upscale`, `get_*` listings in each server's own
-format, `interrupt`) are backend-specific and differ in signature and return type.
+supports are ignored. `kind` names the client's backend, and the `list_*` methods and `get_capabilities` report what
+the server offers, in the same types on both backends. Methods outside this class (blocking `txt2img` and `upscale`,
+`get_*` listings in each server's own format, `interrupt`) are backend-specific and differ in signature and return
+type.
 """
 from abc import ABC, abstractmethod
 from typing import Callable, Optional
@@ -12,7 +13,7 @@ from typing import Callable, Optional
 from PIL import Image
 
 from sd_backend_client.api.shared_data.api_datatypes import DiffusionUpscalingParams
-from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendOption
+from sd_backend_client.api.shared_data.backend_options import BackendCapabilities, BackendKind, BackendOption
 from sd_backend_client.api.shared_data.controlnet.controlnet_constants import ControlTypeDef
 from sd_backend_client.api.shared_data.controlnet.controlnet_model import ControlNetModel
 from sd_backend_client.api.shared_data.controlnet.controlnet_preprocessor import ControlNetPreprocessor, \
@@ -31,6 +32,11 @@ class Backend(ABC):
     image or mask, or for an upscale size that is not larger than the image. A returned handle's job runs with its
     arguments as they were at submit time, so the caller may change or reuse them afterwards.
     """
+
+    @property
+    @abstractmethod
+    def kind(self) -> BackendKind:
+        """The API the client talks to: ComfyUI's, or the WebUI API that A1111 and Forge share."""
 
     @abstractmethod
     def submit_txt2img(self, diffusion_params: DiffusionParams) -> GenerationHandle:
