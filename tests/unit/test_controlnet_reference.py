@@ -15,7 +15,7 @@ from sd_backend_client import ControlNetReference, controlnet_reference, find_co
 from sd_backend_client.reference.controlnet_reference import ReferenceDataError, data_dir, load_records
 
 from .recorded_replay import RECORDED_DIR
-from .test_controlnet_data import NOT_PREPROCESSORS, UNIDENTIFIED_MODEL_FILES, WEBUI_MODEL_NAME, WEIGHT_EXTENSION
+from .test_controlnet_data import NOT_PREPROCESSORS, UNCLAIMED_MODEL_FILES, WEBUI_MODEL_NAME, WEIGHT_EXTENSION
 
 # Control type names the WebUI extensions list that aren't control types: "All" shows every preprocessor and model.
 NOT_CONTROL_TYPES = {'All'}
@@ -46,13 +46,13 @@ def _recorded_preprocessors() -> list[tuple[str, str]]:
 
 
 def _recorded_models() -> list[str]:
-    """Every ControlNet model name the recorded servers list, as listed, apart from UNIDENTIFIED_MODEL_FILES."""
+    """Every ControlNet model name the recorded servers list, as listed, apart from UNCLAIMED_MODEL_FILES."""
     names = set()
     for responses in _recordings().values():
         names.update(responses.get('/controlnet/model_list', {}).get('model_list', []))
         names.update(responses.get('/models/controlnet', []))
     return sorted(name for name in names - {'None'}
-                  if WEIGHT_EXTENSION.sub('', _stem(name)) not in UNIDENTIFIED_MODEL_FILES)
+                  if WEIGHT_EXTENSION.sub('', _stem(name)) not in UNCLAIMED_MODEL_FILES)
 
 
 def _stem(name: str) -> str:
@@ -112,7 +112,7 @@ def test_most_specific_parameter_match_wins():
 
 @pytest.mark.parametrize('name', _recorded_models())
 def test_recorded_models_resolve(name):
-    """Every model a recorded server lists has a record, apart from UNIDENTIFIED_MODEL_FILES."""
+    """Every model a recorded server lists has a record, apart from UNCLAIMED_MODEL_FILES."""
     assert find_controlnet_model(name) is not None
 
 

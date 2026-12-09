@@ -1228,6 +1228,15 @@ project = "stable-diffusion-webui-forge"
 commit = "dfdcbab685e57677014f05a3309b48cc87383167"
 path = "extensions-builtin/sd_forge_ipadapter/scripts/forge_ipadapter.py"
 
+[forge_ipadapter_lib]
+title = "Forge IP-Adapter implementation (IPAdapterApply model detection and projections)"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/extensions-builtin/sd_forge_ipadapter/lib_ipadapter/IPAdapterPlus.py"
+kind = "local_code"
+accessed = "2026-12-09"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "extensions-builtin/sd_forge_ipadapter/lib_ipadapter/IPAdapterPlus.py"
+
 [forge_revision]
 title = "Forge Revision preprocessors"
 url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/extensions-builtin/forge_preprocessor_revision/scripts/preprocessor_revision.py"

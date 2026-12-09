@@ -28,13 +28,10 @@ good_for = ["outpainting", "inpainting"]
 sources = [
     "hf_destitech_controlnet_inpaint_dreamer_sdxl",
     "civitai_controlnetxl_cnxl",
-    "recorded_fixtures",
     "paper_controlnet",
 ]
-research_status = "drafted"
-open_questions = [
-    "controlnetxlCNXL_destitechInpaint-inpainting.safetensors, in the recorded ComfyUI fixture, matches Civitai's name for the destitech-inpaint version of ControlNetXL, whose primary file is the fp16 one. Hash a copy to confirm which precision it is.",
-]
+research_status = "verified"
+open_questions = []
 
 [[files]]
 filename = "diffusion_pytorch_model.fp16.safetensors"
