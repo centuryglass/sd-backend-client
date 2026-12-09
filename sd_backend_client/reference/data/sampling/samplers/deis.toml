@@ -17,7 +17,6 @@ open_questions = [
 tier = "standard"
 tags = ["low_step_counts"]
 family = "deis"
-category = "multistep"
 convergent = true
 model_calls_per_step = 1
 
@@ -27,27 +26,23 @@ year = 2022
 
 [names]
 forge = ["DEIS", "deis"]
+reforge = ["DEIS", "deis"]
 comfyui = ["deis"]
 
 [[usage.settings]]
 id = "max_order"
 label = "Max Order"
 summary = "How many model readings each step draws on."
-names = { forge = "deis_max_order" }
 type = "int"
 default = 3
 range = [1.0, 4.0]
+backends = { reforge = { name = "deis_max_order" }, forge = {}, comfyui = {} }
 
 [[usage.settings]]
 id = "mode"
 label = "Coefficient Mode"
 summary = "How the step weights are worked out from the schedule."
-names = { forge = "deis_mode" }
 type = "enum"
 default = "tab"
 choices = ["tab", "newton"]
-
-[[usage.notes]]
-id = "reforge_settings"
-text = "Only reForge exposes the max order and coefficient mode; the other backends fix them at 3 and tab."
-backends = ["forge"]
+backends = { reforge = { name = "deis_mode" }, forge = {}, comfyui = {} }

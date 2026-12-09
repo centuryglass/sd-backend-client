@@ -23,8 +23,5 @@ year = 2024
 
 [names]
 forge = ["turbo", "Turbo"]
-
-[[usage.notes]]
-id = "turbo_samplers"
-text = "reForge's DPM++ 2M Turbo and DPM++ 2M SDE Turbo samplers always use this schedule."
-backends = ["forge"]
+reforge = ["turbo", "Turbo"]
+forge_neo = ["turbo", "Turbo"]

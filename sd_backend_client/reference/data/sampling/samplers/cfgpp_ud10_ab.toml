@@ -18,8 +18,8 @@ open_questions = [
 ]
 tier = "experimental"
 tier_sources = ["comfyui_pr_cfgpp_ud10_ab"]
+base_models = ["anima"]
 family = "cfgpp_ud10_ab"
-category = "multistep"
 convergent = true
 model_calls_per_step = 1
 

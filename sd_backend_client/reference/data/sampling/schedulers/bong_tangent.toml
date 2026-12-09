@@ -15,10 +15,10 @@ open_questions = [
 ]
 tier = "experimental"
 tier_sources = ["res4lyf_sigmas"]
-category = "experimental"
+category = "noise_shaped"
 
 [names]
-forge = ["bong_tangent", "Bong Tangent"]
+forge_neo = ["bong_tangent", "Bong Tangent"]
 
 [usage]
 requires = "flow"

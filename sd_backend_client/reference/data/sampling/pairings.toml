@@ -1,0 +1,102 @@
+# Suggested sampler-scheduler pairings, keyed by pairing id. Each is recorded once, with the cases it holds for.
+# See README.md, "Usage guidance".
+
+[dpm_2_karras]
+sampler = "dpm_2"
+scheduler = "karras"
+note = "The WebUI's default for this sampler."
+sources = ["a1111_samplers_kdiffusion"]
+
+[dpm_2_ancestral_karras]
+sampler = "dpm_2_ancestral"
+scheduler = "karras"
+note = "The WebUI's default for this sampler."
+sources = ["a1111_samplers_kdiffusion"]
+
+[dpmpp_2m_align_your_steps]
+sampler = "dpmpp_2m"
+scheduler = "align_your_steps"
+note = "Its authors' comparisons use DPM++ 2M at 10 steps."
+sources = ["ays_paper"]
+
+[dpmpp_2m_karras]
+sampler = "dpmpp_2m"
+scheduler = "karras"
+note = "The WebUI's default for DPM++ 2M, and community guides' general-purpose pick."
+sources = ["a1111_samplers_kdiffusion", "sda_samplers_guide"]
+
+[dpmpp_2m_cfg_pp_karras]
+sampler = "dpmpp_2m_cfg_pp"
+scheduler = "karras"
+note = "Forge Neo's default for this sampler."
+sources = ["neo_samplers_kdiffusion"]
+
+[dpmpp_2m_sde_exponential]
+sampler = "dpmpp_2m_sde"
+scheduler = "exponential"
+note = "Its author found Exponential gives better results than Karras with it; the WebUI's default."
+sources = ["a1111_pr_exponential_2m_sde", "a1111_samplers_kdiffusion"]
+
+[dpmpp_2m_sde_heun_exponential]
+sampler = "dpmpp_2m_sde_heun"
+scheduler = "exponential"
+note = "The WebUI's default for this sampler."
+sources = ["a1111_samplers_kdiffusion"]
+
+[dpmpp_2s_ancestral_karras]
+sampler = "dpmpp_2s_ancestral"
+scheduler = "karras"
+note = "The WebUI's default for this sampler."
+sources = ["a1111_samplers_kdiffusion"]
+
+[dpmpp_3m_sde_exponential]
+sampler = "dpmpp_3m_sde"
+scheduler = "exponential"
+note = "The WebUI's default for this sampler."
+sources = ["a1111_samplers_kdiffusion"]
+
+[dpmpp_sde_karras]
+sampler = "dpmpp_sde"
+scheduler = "karras"
+note = "The WebUI's default for this sampler."
+sources = ["a1111_samplers_kdiffusion"]
+
+[euler_sgm_uniform_lightning]
+sampler = "euler"
+scheduler = "sgm_uniform"
+base_models = ["sdxl"]
+model_kinds = ["distilled"]
+note = "The SDXL-Lightning card asks for Euler with SGM Uniform in ComfyUI."
+sources = ["hf_sdxl_lightning"]
+
+[euler_sgm_uniform_sd35]
+sampler = "euler"
+scheduler = "sgm_uniform"
+base_models = ["sd3"]
+note = "ComfyUI's SD3.5 examples use Euler with SGM Uniform."
+sources = ["comfyui_examples_sd3"]
+
+[euler_simple]
+sampler = "euler"
+scheduler = "simple"
+base_models = ["flux"]
+note = "ComfyUI's Flux examples use Euler with Simple."
+sources = ["comfyui_examples_flux"]
+
+[lcm_sgm_uniform]
+sampler = "lcm"
+scheduler = "sgm_uniform"
+note = "ComfyUI's LCM example suggests SGM Uniform or Simple with the LCM sampler."
+sources = ["comfyui_examples_lcm"]
+
+[lcm_simple]
+sampler = "lcm"
+scheduler = "simple"
+note = "ComfyUI's LCM example suggests Simple or SGM Uniform with the LCM sampler."
+sources = ["comfyui_examples_lcm"]
+
+[restart_karras]
+sampler = "restart"
+scheduler = "karras"
+note = "The WebUI's default for this sampler."
+sources = ["a1111_samplers_kdiffusion"]

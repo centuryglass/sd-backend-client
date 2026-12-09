@@ -20,7 +20,7 @@ source = "neo_commit_flow_match"
 year = 2026
 
 [names]
-forge = ["flow_match", "FlowMatchEulerDiscrete"]
+forge_neo = ["flow_match", "FlowMatchEulerDiscrete"]
 
 [usage]
 requires = "flow"

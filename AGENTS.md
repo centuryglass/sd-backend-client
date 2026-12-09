@@ -165,9 +165,8 @@ they share.
   `controlnet_reference.py` loads them on first use and matches backend names to records (`find_*`). Cross-record
   checks: `scripts/controlnet_data.py`.
 - `data/sampling/`: samplers and schedulers. `sampling_records.py` is the schema and `sampling_reference.py` the
-  loader, both internal and provisional until
-  [#205](https://github.com/centuryglass/sd-backend-client/issues/205). Cross-record checks:
-  `scripts/sampling_data.py`.
+  loader, both internal until [#204](https://github.com/centuryglass/sd-backend-client/issues/204) adds the
+  lookups. Cross-record checks: `scripts/sampling_data.py`.
 
 ### `util/`
 

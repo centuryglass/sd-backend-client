@@ -15,9 +15,7 @@ open_questions = [
 ]
 tier = "standard"
 family = "uni_pc"
-variant_of = "uni_pc"
-variant_kinds = ["other"]
-category = "multistep"
+variant_traits = ["bh2"]
 convergent = true
 model_calls_per_step = 1
 
@@ -28,7 +26,7 @@ year = 2023
 [names]
 comfyui = ["uni_pc_bh2"]
 
-[[usage.notes]]
-id = "webui_variant_setting"
-text = "In A1111, Forge and reForge, choose UniPC and set the UniPC variant setting to bh2 for the same choice."
-backends = ["webui", "forge"]
+[[equivalents]]
+sampler = "uni_pc"
+settings = { variant = "bh2" }
+backends = ["a1111", "forge", "reforge"]

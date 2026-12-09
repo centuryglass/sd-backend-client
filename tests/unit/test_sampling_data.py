@@ -4,14 +4,16 @@ The schema is `sd_backend_client/reference/sampling_records.py` and the cross-re
 `scripts/sampling_data.py`; this file runs them, and checks the data against `fixtures/recorded/` so a new recording
 with an unknown sampler or scheduler fails here.
 """
+import dataclasses
 import json
 
 import pytest
 from pydantic import ValidationError
 
 from sd_backend_client.api.shared_data.sampler_names import SAMPLER_WEBUI_NAMES, SCHEDULER_WEBUI_NAMES
-from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SamplerRecord, SchedulerRecord, \
-    TagRecord, UsageNote, derived_tags
+from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SAMPLING_BACKENDS, Equivalent, \
+    Override, Pairing, SamplerRecord, SamplingSetting, SchedulerRecord, Scope, SettingBinding, TagRecord, UsageNote, \
+    derived_tags, expand_backends
 from sd_backend_client.reference.record_base import ReferenceDataError
 from sd_backend_client.reference.sampling_reference import SamplingReference, load_records
 
@@ -19,8 +21,9 @@ from .recorded_replay import RECORDED_DIR
 from .script_import import load_script
 
 DRAFTED_SAMPLER = {'id': 'x', 'label': 'X', 'summary': 'S.', 'description': 'D.', 'research_status': 'drafted',
-                   'tier': 'standard', 'family': 'x', 'category': 'first_order', 'convergent': True,
-                   'model_calls_per_step': 1}
+                   'tier': 'standard', 'family': 'euler', 'convergent': True, 'model_calls_per_step': 1}
+# The fork each recorded WebUI fixture comes from is its file's stem.
+WEBUI_FIXTURES = ('a1111', 'forge', 'reforge', 'forge_neo')
 
 
 sampling_data = load_script('sampling_data')
@@ -43,15 +46,16 @@ def _recorded_names(kind: str) -> list[tuple[str, str]]:
                          for name in responses['/object_info']['KSampler']['input']['required'][option][0])
         endpoint = f'/sdapi/v1/{kind}'
         if endpoint in responses:
-            backend = 'webui' if path.stem == 'a1111' else 'forge'
-            names.extend((backend, entry['name']) for entry in responses[endpoint])
+            assert path.stem in WEBUI_FIXTURES, path.stem
+            names.extend((path.stem, entry['name']) for entry in responses[endpoint])
     return names
 
 
-def _with(data: SamplingReference, samplers=None, schedulers=None) -> SamplingReference:
-    """`data` with some records replaced or added."""
-    return SamplingReference({**data.samplers, **(samplers or {})}, {**data.schedulers, **(schedulers or {})},
-                             data.tags, data.sources)
+def _with(data: SamplingReference, samplers=None, schedulers=None, pairings=None) -> SamplingReference:
+    """`data` with some records or pairings replaced or added."""
+    return dataclasses.replace(data, samplers={**data.samplers, **(samplers or {})},
+                               schedulers={**data.schedulers, **(schedulers or {})},
+                               pairings={**data.pairings, **(pairings or {})})
 
 
 def test_every_file_loads(data):
@@ -59,8 +63,9 @@ def test_every_file_loads(data):
     assert data.samplers and data.schedulers and data.tags
 
 
-@pytest.mark.parametrize('check', ['reference_errors', 'tag_errors', 'link_errors', 'family_errors', 'tier_errors',
-                                   'status_errors', 'text_errors', 'name_collision_errors'])
+@pytest.mark.parametrize('check', ['reference_errors', 'tag_errors', 'backend_errors', 'overlap_errors',
+                                   'variant_errors', 'tier_errors', 'status_errors', 'text_errors',
+                                   'name_collision_errors'])
 def test_cross_record_checks_pass(data, check):
     """Each cross-record check in `scripts/sampling_data.py` finds nothing."""
     assert getattr(sampling_data, check)(data) == []
@@ -68,9 +73,9 @@ def test_cross_record_checks_pass(data, check):
 
 @pytest.mark.parametrize('kind', ['samplers', 'schedulers'])
 def test_recorded_names_have_records(data, kind):
-    """Every sampler and scheduler name in the recorded fixtures belongs to a record."""
+    """Every sampler and scheduler name in the recorded fixtures belongs to a record, under the fork that lists it."""
     known = {(backend, name) for record in getattr(data, kind).values()
-             for backend in ('webui', 'forge', 'comfyui') for name in getattr(record.names, backend)}
+             for backend in SAMPLING_BACKENDS for name in record.names.on(backend)}
     assert sorted(set(_recorded_names(kind)) - known) == []
 
 
@@ -80,24 +85,84 @@ def test_shared_name_tables_agree_with_records(data, kind, table):
     for shared_name, webui_name in table.items():
         records = [record for record in getattr(data, kind).values() if shared_name in record.names.comfyui]
         assert len(records) == 1, shared_name
-        assert webui_name in records[0].names.webui + records[0].names.forge, shared_name
+        webui_names = {name for fork in WEBUI_FIXTURES for name in records[0].names.on(fork)}
+        assert webui_name in webui_names, shared_name
 
 
-def test_one_sided_pairing_is_reported(data):
-    """A sampler suggesting a scheduler that doesn't suggest it back is reported."""
-    sampler = SamplerRecord.model_validate({'id': 'euler', 'label': 'Euler',
-                                            'usage': {'suggested_schedulers': [{'id': 'karras'}]}})
-    errors = sampling_data.link_errors(_with(data, samplers={'euler': sampler}))
-    assert any('samplers/euler' in error and '"karras"' in error for error in errors)
+def test_unknown_references_are_reported(data):
+    """Unknown families, traits, shared notes, equivalent settings and pairing samplers are reported."""
+    base = data.samplers['euler_ancestral']
+    sampler = base.model_copy(update={
+        'family': 'nope', 'variant_traits': ('nope_trait',),
+        'usage': base.usage.model_copy(update={'shared_notes': ('nope_note',)}),
+        'equivalents': (Equivalent(sampler='euler', settings={'nope_setting': 1}),)})
+    pairing = Pairing.model_validate({'sampler': 'nope_sampler', 'scheduler': 'karras', 'sources': ['ays_paper']})
+    errors = '\n'.join(sampling_data.reference_errors(
+        _with(data, samplers={'euler_ancestral': sampler}, pairings={'bad': pairing})))
+    for unknown in ('"nope"', '"nope_trait"', '"nope_note"', '"nope_setting"', '"nope_sampler"'):
+        assert unknown in errors
 
 
-def test_variant_family_mismatch_is_reported(data):
-    """A variant whose family differs from its base's is reported."""
-    base = SamplerRecord.model_validate({**DRAFTED_SAMPLER, 'id': 'euler', 'family': 'euler'})
-    variant = SamplerRecord.model_validate({**DRAFTED_SAMPLER, 'id': 'euler_ancestral', 'family': 'heun',
-                                            'variant_of': 'euler', 'variant_kinds': ['ancestral']})
-    errors = sampling_data.family_errors(_with(data, samplers={'euler': base, 'euler_ancestral': variant}))
-    assert any('samplers/euler_ancestral' in error for error in errors)
+def test_scope_on_an_unlisted_backend_is_reported(data):
+    """A note or setting binding naming a fork that doesn't list the record is reported; `webui` is always allowed."""
+    record = data.samplers['euler_comfy']
+    usage = record.usage.model_copy(update={
+        'notes': (UsageNote(id='n', text='T.', backends=('forge_neo',)),
+                  UsageNote(id='w', text='T.', backends=('webui',))),
+        'settings': (SamplingSetting(id='s', label='S', type='float',
+                                     backends={'comfyui': SettingBinding(name='s', node='SamplerX')}),)})
+    changed = record.model_copy(update={'usage': usage})
+    errors = sampling_data.backend_errors(_with(data, samplers={'euler_comfy': changed}))
+    assert errors == ['samplers/euler_comfy: usage.notes names forge_neo, which does not list this record',
+                      'samplers/euler_comfy: setting "s" names comfyui, which does not list this record',
+                      'samplers/euler_comfy: setting "s" names node SamplerX, which is not in names.comfyui_nodes']
+
+
+def test_overlapping_overrides_of_one_field_are_reported(data):
+    """Two overrides that can hold in one case may not set the same field; disjoint scopes or fields may."""
+    overrides = (Override(backends=('webui',), convergent=False), Override(backends=('reforge',), convergent=True),
+                 Override(backends=('comfyui',), convergent=True), Override(backends=('reforge',), cfg={'max': 2.0}))
+    sampler = data.samplers['euler'].model_copy(update={'overrides': overrides})
+    assert sampling_data.overlap_errors(_with(data, samplers={'euler': sampler})) == [
+        'samplers/euler: overrides 0 and 1 overlap and both set convergent']
+
+
+def test_duplicate_variant_traits_are_reported(data):
+    """Two samplers in one family with the same set of traits are reported."""
+    copy = data.samplers['euler_ancestral_cfg_pp'].model_copy(update={'id': 'copy', 'variant_traits': ('cfg_pp',
+                                                                                                         'ancestral')})
+    errors = sampling_data.variant_errors(_with(data, samplers={'copy': copy}))
+    assert errors == ['samplers/copy: same family and variant traits as samplers/euler_ancestral_cfg_pp']
+
+
+@pytest.mark.parametrize('first, second, overlaps', [
+    ({}, {'backends': ['comfyui']}, True),
+    ({'backends': ['webui']}, {'backends': ['reforge']}, True),
+    ({'backends': ['webui']}, {'backends': ['comfyui']}, False),
+    ({'base_models': ['sdxl']}, {'base_models': ['sd15']}, False),
+    ({'base_models': ['sdxl']}, {'model_kinds': ['distilled']}, True),
+])
+def test_scope_overlap(first, second, overlaps):
+    """Scopes overlap unless some field rules out every shared case; an empty field covers everything."""
+    assert Scope.model_validate(first).overlaps(Scope.model_validate(second)) is overlaps
+
+
+def test_webui_scope_expands_to_every_fork():
+    """`webui` stands for the four WebUI forks, and an empty scope for every backend."""
+    assert expand_backends(('webui',)) == {'a1111', 'forge', 'reforge', 'forge_neo'}
+    assert expand_backends(()) == set(SAMPLING_BACKENDS)
+
+
+def test_setting_binding_prefers_the_fork():
+    """A fork's own binding wins over `webui`, which covers only WebUI forks."""
+    setting = SamplingSetting(id='eta', label='Eta', type='float',
+                              backends={'webui': SettingBinding(name='eta_ancestral', shared=True),
+                                        'reforge': SettingBinding(name='own_eta')})
+    assert setting.binding('a1111') == SettingBinding(name='eta_ancestral', shared=True)
+    assert setting.binding('reforge') == SettingBinding(name='own_eta')
+    assert setting.binding('comfyui') is None
+    with pytest.raises(ValidationError):
+        SettingBinding(node='SamplerX')
 
 
 def test_hand_listed_derived_tag_is_reported(data):
@@ -120,10 +185,13 @@ def test_derived_tags_have_rules(data):
 
 
 def test_derived_tags_follow_traits():
-    """A record's traits give it the matching derived tags."""
+    """A record's traits give it the matching derived tags, and an average cost replaces the typical one."""
     sampler = SamplerRecord.model_validate({**DRAFTED_SAMPLER, 'convergent': False, 'model_calls_per_step': 2,
                                             'usage': {'requires': 'distilled', 'ignores': ['steps']}})
     assert derived_tags(sampler) == ('stochastic', 'slower_steps', 'needs_distilled_model', 'ignores_steps')
+    cheap = SamplerRecord.model_validate({**DRAFTED_SAMPLER, 'model_calls_per_step': 2,
+                                          'average_model_calls_per_step': 1.0, 'usage': {'made_for': 'distilled'}})
+    assert derived_tags(cheap) == ('for_distilled_models',)
     scheduler = SchedulerRecord.model_validate({'id': 'x', 'label': 'X', 'usage': {'requires': 'flow'}})
     assert derived_tags(scheduler) == ('needs_flow_model',)
 
@@ -131,7 +199,7 @@ def test_derived_tags_follow_traits():
 def test_drafted_record_needs_classification_but_not_how_it_works():
     """Past `stub`, a sampler needs its traits and tier; `how_it_works` stays optional."""
     SamplerRecord.model_validate(DRAFTED_SAMPLER)
-    for missing in ('tier', 'family', 'category', 'convergent', 'model_calls_per_step', 'description'):
+    for missing in ('tier', 'family', 'convergent', 'model_calls_per_step', 'description'):
         with pytest.raises(ValidationError, match=missing):
             SamplerRecord.model_validate({key: value for key, value in DRAFTED_SAMPLER.items() if key != missing})
     with pytest.raises(ValidationError, match='category'):
@@ -139,26 +207,39 @@ def test_drafted_record_needs_classification_but_not_how_it_works():
                                         'research_status': 'drafted', 'tier': 'standard'})
 
 
-@pytest.mark.parametrize('update', [{'variant_of': 'euler'}, {'variant_kinds': ['ancestral']}])
-def test_variant_fields_are_set_together(update):
-    """`variant_of` and `variant_kinds` are both set or both empty."""
+@pytest.mark.parametrize('record', [
+    {'variant_traits': ['ancestral', 'ancestral']},
+    {'overrides': [{'backends': ['comfyui']}]},
+    {'overrides': [{'backends': ['vlad']}]},
+])
+def test_sampler_rejects_bad_structure(record):
+    """Traits don't repeat, an override sets something, and scopes name known backends."""
     with pytest.raises(ValidationError):
-        SamplerRecord.model_validate({'id': 'x', 'label': 'X', **update})
+        SamplerRecord.model_validate({'id': 'x', 'label': 'X', **record})
+
+
+def test_only_automatic_has_fallbacks():
+    """`fallbacks` belongs to the `automatic` category."""
+    fallbacks = [{'scheduler': 'uniform'}]
+    SchedulerRecord.model_validate({'id': 'x', 'label': 'X', 'category': 'automatic', 'fallbacks': fallbacks})
+    with pytest.raises(ValidationError):
+        SchedulerRecord.model_validate({'id': 'x', 'label': 'X', 'category': 'basic', 'fallbacks': fallbacks})
 
 
 @pytest.mark.parametrize('usage', [{'steps': {}}, {'steps': {'min': 8, 'max': 4}}, {'cfg': {'min': 2.0, 'max': 1.0}},
-                                   {'ignores': ['seed']}, {'requires': 'lora'}])
+                                   {'ignores': ['seed']}, {'requires': 'lora'}, {'made_for': 'lora'}])
 def test_usage_rejects_bad_values(usage):
-    """Ranges need an end and an order, and `ignores` and `requires` take fixed values."""
+    """Ranges need an end and an order, and `ignores`, `requires` and `made_for` take fixed values."""
     with pytest.raises(ValidationError):
         SamplerRecord.model_validate({'id': 'x', 'label': 'X', 'usage': usage})
 
 
 def test_usage_notes_are_single_lines_with_known_scopes():
     """A note is one line, and its scopes take fixed values."""
-    UsageNote.model_validate({'id': 'n', 'text': 'Text.', 'base_models': ['sdxl'], 'backends': ['comfyui'],
-                              'contexts': ['img2img']})
-    for bad in ({'text': 'two\nlines'}, {'text': 'T.', 'contexts': ['video']}, {'text': 'T.', 'base_models': ['x']}):
+    UsageNote.model_validate({'id': 'n', 'text': 'Text.', 'base_models': ['sdxl'], 'backends': ['forge_neo'],
+                              'model_kinds': ['distilled']})
+    for bad in ({'text': 'two\nlines'}, {'text': 'T.', 'model_kinds': ['video']}, {'text': 'T.', 'base_models': ['x']},
+                {'text': 'T.', 'backends': ['forge_classic']}):
         with pytest.raises(ValidationError):
             UsageNote.model_validate({'id': 'n', **bad})
 
@@ -170,13 +251,20 @@ def test_tags_need_a_target():
 
 
 def test_usage_accepts_structured_guidance():
-    """A full `usage` table validates: ranges, ignored parameters, pairings, settings and scoped notes."""
-    sampler = SamplerRecord.model_validate({'id': 'x', 'label': 'X', 'usage': {
-        'requires': 'distilled', 'ignores': ['scheduler'], 'steps': {'min': 4, 'max': 8}, 'cfg': {'max': 2.0},
-        'suggested_schedulers': [{'id': 'sgm_uniform', 'note': 'N.'}],
-        'settings': [{'id': 'eta', 'label': 'Eta', 'names': {'comfyui': 'eta'}, 'type': 'float', 'range': [0, 1]}],
-        'notes': [{'id': 'n', 'text': 'T.', 'contexts': ['inpaint']}]}})
+    """A full sampler validates: ranges, ignored parameters, settings, scoped notes, overrides and equivalents."""
+    sampler = SamplerRecord.model_validate({
+        'id': 'x', 'label': 'X',
+        'usage': {'made_for': 'distilled', 'ignores': ['scheduler'], 'steps': {'min': 4, 'max': 8},
+                  'cfg': {'max': 2.0}, 'automatic_scheduler': 'karras', 'shared_notes': ['cfg_pp_scale'],
+                  'settings': [{'id': 'eta', 'label': 'Eta', 'type': 'float', 'range': [0, 1],
+                                'backends': {'webui': {'name': 'eta_ancestral', 'shared': True},
+                                             'reforge': {'ignored_names': ['x_eta'], 'default': 0.5},
+                                             'comfyui': {'name': 'eta', 'node': 'SamplerX'}}}],
+                  'notes': [{'id': 'n', 'text': 'T.', 'backends': ['webui']}]},
+        'overrides': [{'model_kinds': ['distilled'], 'steps': {'min': 1, 'max': 4}}],
+        'equivalents': [{'sampler': 'y', 'settings': {'eta': 0.0}, 'scheduler': 'turbo', 'backends': ['reforge']}]})
     assert sampler.usage.steps is not None and sampler.usage.steps.max == 8
+    assert sampler.overrides[0].set_fields() == ('steps',)
 
 
 @pytest.mark.parametrize('update', [{'label': ' X'}, {'description': 'word ' * 151}])
@@ -200,6 +288,8 @@ def test_load_errors_list_every_failing_file(tmp_path):
     """A broken tag, an unreadable sources file and a misnamed record are all listed in one error."""
     for folder in ('samplers', 'schedulers'):
         (tmp_path / folder).mkdir()
+    for name in ('families.toml', 'variants.toml', 'pairings.toml', 'notes.toml'):
+        (tmp_path / name).write_text('', encoding='utf-8')
     (tmp_path / 'sources.toml').write_text('not toml [', encoding='utf-8')
     (tmp_path / 'tags.toml').write_text('[bad]\nlabel = "Bad"\n', encoding='utf-8')
     (tmp_path / 'samplers' / 'renamed.toml').write_text('id = "other"\nlabel = "Other"\n', encoding='utf-8')

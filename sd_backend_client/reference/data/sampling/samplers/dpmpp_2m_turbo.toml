@@ -20,9 +20,7 @@ open_questions = [
 tier = "standard"
 base_models = ["sd2", "sdxl"]
 family = "dpmpp_2m"
-variant_of = "dpmpp_2m"
-variant_kinds = ["distilled"]
-category = "distilled"
+variant_traits = ["turbo_schedule"]
 convergent = true
 model_calls_per_step = 1
 
@@ -31,16 +29,18 @@ source = "forge_commit_turbo_samplers"
 year = 2024
 
 [names]
-forge = ["DPM++ 2M Turbo", "dpmpp_2m_turbo"]
+reforge = ["DPM++ 2M Turbo", "dpmpp_2m_turbo"]
 
 [usage]
 ignores = ["scheduler"]
+made_for = "distilled"
 
-[[usage.notes]]
-id = "turbo_models"
-text = "With SDXL-Turbo or SD-Turbo, use 1 to 4 steps and CFG 1; their model cards recommend a single step with guidance off."
+[[overrides]]
+model_kinds = ["distilled"]
+steps = { min = 1, max = 4 }
+cfg = { min = 1.0, max = 1.0 }
 
-[[usage.notes]]
-id = "same_as_turbo_scheduler"
-text = "DPM++ 2M with reForge's Turbo scheduler steps through the same noise levels."
-backends = ["forge"]
+[[equivalents]]
+sampler = "dpmpp_2m"
+scheduler = "turbo"
+backends = ["reforge"]

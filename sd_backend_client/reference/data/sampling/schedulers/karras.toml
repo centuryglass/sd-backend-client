@@ -11,7 +11,7 @@ level raised to the power one over rho, then raises each value back to the power
 shortens the steps near the lowest noise level at the expense of longer ones near the highest. The paper found that 3 \
 nearly equalizes the error of each step, but that 5 to 10 gives much better images, which suggests errors near the end \
 matter most."""
-sources = ["edm_paper", "kdiff_sampling", "comfyui_samplers", "comfyui_commit_initial", "a1111_schedulers", "a1111_samplers_kdiffusion", "a1111_shared_options", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "neo_samplers_kdiffusion", "sda_samplers_guide", "mccormick_choosing_sampler", "recorded_fixtures"]
+sources = ["edm_paper", "kdiff_sampling", "comfyui_samplers", "comfyui_commit_initial", "a1111_schedulers", "a1111_samplers_kdiffusion", "a1111_shared_options", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "neo_samplers_kdiffusion", "sda_samplers_guide", "mccormick_choosing_sampler", "comfyui_custom_sampler_nodes", "reforge_shared_options", "recorded_fixtures"]
 research_status = "drafted"
 open_questions = [
     "The tier rests on community guides' recommendation of DPM++ 2M Karras with SD1.5 models, and one guide saw no clear advantage over the plain samplers; confirm it with a committed comparison grid, and check SDXL and flow models.",
@@ -26,44 +26,27 @@ source = "edm_paper"
 year = 2022
 
 [names]
-webui = ["karras", "Karras"]
+a1111 = ["karras", "Karras"]
 forge = ["karras", "Karras"]
+reforge = ["karras", "Karras"]
+forge_neo = ["karras", "Karras"]
 comfyui = ["karras"]
+comfyui_nodes = ["KarrasScheduler"]
 
-[[usage.suggested_samplers]]
-id = "dpmpp_2m"
-note = "The WebUI's default for DPM++ 2M, and community guides' general-purpose pick."
-
-[[usage.suggested_samplers]]
-id = "dpmpp_sde"
-note = "The WebUI's default for this sampler."
-
-[[usage.suggested_samplers]]
-id = "dpmpp_2s_ancestral"
-note = "The WebUI's default for this sampler."
-
-[[usage.suggested_samplers]]
-id = "dpm_2"
-note = "The WebUI's default for this sampler."
-
-[[usage.suggested_samplers]]
-id = "dpm_2_ancestral"
-note = "The WebUI's default for this sampler."
-
-[[usage.suggested_samplers]]
-id = "restart"
-note = "The WebUI's default for this sampler."
-
-[[usage.suggested_samplers]]
-id = "dpmpp_2m_cfg_pp"
-note = "Forge Neo's default for this sampler."
-
-[[usage.notes]]
-id = "rho_setting"
-text = "The WebUI's rho setting replaces the default rho of 7; a higher value shortens the last steps further."
-backends = ["webui", "forge"]
+[[usage.settings]]
+id = "rho"
+label = "Rho"
+summary = "How sharply the steps shorten toward the end; higher shortens the last steps further."
+type = "float"
+default = 7.0
+backends = { webui = { name = "rho", shared = true }, reforge = { name = "karras_rho", range = [1.0, 20.0] }, comfyui = { name = "rho", node = "KarrasScheduler" } }
 
 [[usage.notes]]
 id = "flow_models"
 text = "On flow models it puts about half of its steps below a tenth of full noise."
 base_models = ["sd3", "flux"]
+
+[[usage.notes]]
+id = "rho_option_zero"
+text = "The WebUI's rho option replaces the default rho of 7 when it isn't 0."
+backends = ["a1111", "forge", "forge_neo"]

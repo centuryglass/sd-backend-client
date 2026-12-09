@@ -7,11 +7,13 @@ run the checks that span records, which `tests/unit/test_sampling_data.py` asser
 Usage: python scripts/sampling_data.py    # load everything and print a status count, or the errors
 """
 import sys
-from typing import Mapping, Sequence
+from itertools import combinations
+from typing import Iterable, Mapping
 
-from sd_backend_client.reference.record_base import BACKENDS, ReferenceDataError, forbidden_character_errors, \
+from sd_backend_client.reference.record_base import ReferenceDataError, forbidden_character_errors, \
     verified_status_errors
-from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SamplerRecord, SamplingRecord
+from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SAMPLING_BACKENDS, SamplerRecord, \
+    SamplingRecord, Scope
 from sd_backend_client.reference.sampling_reference import SamplingReference, load_records
 
 # SamplingReference fields holding records, in report order, with the tag target each kind is.
@@ -25,11 +27,22 @@ def _all_records(data: SamplingReference) -> list[tuple[str, SamplingRecord]]:
             for record_id, record in getattr(data, kind).items()]
 
 
+def _scoped_entries(record: SamplingRecord) -> list[tuple[str, Scope]]:
+    """(field name, entry) for every scoped entry on a record."""
+    entries: list[tuple[str, Scope]] = [('usage.notes', note) for note in record.usage.notes]
+    if isinstance(record, SamplerRecord):
+        entries += [('overrides', override) for override in record.overrides]
+        entries += [('equivalents', equivalent) for equivalent in record.equivalents]
+    else:
+        entries += [('fallbacks', fallback) for fallback in record.fallbacks]
+    return entries
+
+
 def reference_errors(data: SamplingReference) -> list[str]:
     """Every id reference that doesn't resolve to an entry of the right kind."""
     errors: list[str] = []
 
-    def check(owner: str, field_name: str, ids: Sequence[str], known: Mapping) -> None:
+    def check(owner: str, field_name: str, ids: Iterable[str], known: Mapping) -> None:
         errors.extend(f'{owner}: {field_name} names unknown id "{ref}"' for ref in ids if ref not in known)
 
     for owner, record in _all_records(data):
@@ -38,16 +51,31 @@ def reference_errors(data: SamplingReference) -> list[str]:
         check(owner, 'tier_sources', record.tier_sources, data.sources)
         check(owner, 'tags', record.tags, data.tags)
         check(owner, 'similar_to', record.similar_to, same_kind)
+        check(owner, 'usage.shared_notes', record.usage.shared_notes, data.notes)
         if record.origin is not None:
             check(owner, 'origin.source', (record.origin.source,), data.sources)
         if isinstance(record, SamplerRecord):
-            check(owner, 'family', () if record.family is None else (record.family,), data.samplers)
-            check(owner, 'variant_of', () if record.variant_of is None else (record.variant_of,), data.samplers)
-            check(owner, 'usage.suggested_schedulers', [pair.id for pair in record.usage.suggested_schedulers],
-                  data.schedulers)
+            check(owner, 'family', () if record.family is None else (record.family,), data.families)
+            check(owner, 'variant_traits', record.variant_traits, data.variants)
+            automatic = [record.usage.automatic_scheduler] + [override.automatic_scheduler
+                                                              for override in record.overrides]
+            check(owner, 'automatic_scheduler', [ref for ref in automatic if ref is not None], data.schedulers)
+            for equivalent in record.equivalents:
+                check(owner, 'equivalents.sampler', (equivalent.sampler,), data.samplers)
+                if equivalent.scheduler is not None:
+                    check(owner, 'equivalents.scheduler', (equivalent.scheduler,), data.schedulers)
+                other = data.samplers.get(equivalent.sampler)
+                if other is not None:
+                    check(owner, f'equivalents ({equivalent.sampler}) settings', equivalent.settings,
+                          {setting.id: setting for setting in other.usage.settings})
         else:
-            check(owner, 'usage.suggested_samplers', [pair.id for pair in record.usage.suggested_samplers],
-                  data.samplers)
+            check(owner, 'fallbacks.scheduler', [fallback.scheduler for fallback in record.fallbacks],
+                  data.schedulers)
+    for pairing_id, pairing in data.pairings.items():
+        owner = f'pairings.toml [{pairing_id}]'
+        check(owner, 'sampler', (pairing.sampler,), data.samplers)
+        check(owner, 'scheduler', (pairing.scheduler,), data.schedulers)
+        check(owner, 'sources', pairing.sources, data.sources)
     return errors
 
 
@@ -75,40 +103,67 @@ def tag_errors(data: SamplingReference) -> list[str]:
     return errors
 
 
-def link_errors(data: SamplingReference) -> list[str]:
-    """Every pairing only one side records.
+def backend_errors(data: SamplingReference) -> list[str]:
+    """Every scope or setting binding that names a backend the record isn't on.
 
-    A sampler's `usage.suggested_schedulers` and each listed scheduler's `usage.suggested_samplers` name each other.
+    A record is on a backend whose `names` list it. ComfyUI also counts when the record has `names.comfyui_nodes`,
+    and a scope may always name `webui`. `equivalents` are exempt, since they say how to get the record's results
+    where it isn't listed.
     """
     errors: list[str] = []
-    for sampler_id, sampler in data.samplers.items():
-        for pair in sampler.usage.suggested_schedulers:
-            scheduler = data.schedulers.get(pair.id)
-            if scheduler is not None and sampler_id not in {back.id for back in scheduler.usage.suggested_samplers}:
-                errors.append(f'samplers/{sampler_id}: suggests scheduler "{pair.id}", which does not suggest it back')
-    for scheduler_id, scheduler in data.schedulers.items():
-        for pair in scheduler.usage.suggested_samplers:
-            sampler = data.samplers.get(pair.id)
-            if sampler is not None and scheduler_id not in {back.id for back in sampler.usage.suggested_schedulers}:
-                errors.append(f'schedulers/{scheduler_id}: suggests sampler "{pair.id}", which does not suggest it '
-                              'back')
+    for owner, record in _all_records(data):
+        present = set(record.names.backends())
+        if record.names.comfyui_nodes:
+            present.add('comfyui')
+        named = [(field_name, entry.backends) for field_name, entry in _scoped_entries(record)
+                 if field_name != 'equivalents']
+        named += [(f'setting "{setting.id}"', tuple(setting.backends)) for setting in record.usage.settings]
+        errors.extend(f'{owner}: {where} names {backend}, which does not list this record'
+                      for where, backends in named for backend in backends
+                      if backend != 'webui' and backend not in present)
+        for setting in record.usage.settings:
+            comfyui = setting.backends.get('comfyui')
+            if comfyui is not None and comfyui.node and comfyui.node not in record.names.comfyui_nodes:
+                errors.append(f'{owner}: setting "{setting.id}" names node {comfyui.node}, which is not in '
+                              'names.comfyui_nodes')
     return errors
 
 
-def family_errors(data: SamplingReference) -> list[str]:
-    """Every variant whose family differs from its base's, and every family that names a record outside itself.
+def overlap_errors(data: SamplingReference) -> list[str]:
+    """Every pair of overrides that can hold in one case and set the same field, and every overlapping fallbacks.
 
-    A family is the id of its base algorithm's record, so that record's own `family` is its id.
+    This is what keeps the result of applying overrides independent of their order.
     """
     errors: list[str] = []
+    for owner, record in _all_records(data):
+        if isinstance(record, SamplerRecord):
+            for (first, a), (second, b) in combinations(enumerate(record.overrides), 2):
+                shared = set(a.set_fields()) & set(b.set_fields())
+                if shared and a.overlaps(b):
+                    errors.append(f'{owner}: overrides {first} and {second} overlap and both set '
+                                  f'{", ".join(sorted(shared))}')
+        else:
+            for (first, a), (second, b) in combinations(enumerate(record.fallbacks), 2):
+                if a.overlaps(b):
+                    errors.append(f'{owner}: fallbacks {first} and {second} overlap')
+    return errors
+
+
+def variant_errors(data: SamplingReference) -> list[str]:
+    """Every sampler sharing its family and set of variant traits with another.
+
+    A family's records differ by their traits, so the pair identifies one record.
+    """
+    seen: dict[tuple[str, frozenset[str]], str] = {}
+    errors: list[str] = []
     for sampler_id, sampler in data.samplers.items():
-        base = data.samplers.get(sampler.variant_of or '')
-        if base is not None and None not in (sampler.family, base.family) and sampler.family != base.family:
-            errors.append(f'samplers/{sampler_id}: family "{sampler.family}" differs from its base "{base.id}"\'s '
-                          f'family "{base.family}"')
-        family = data.samplers.get(sampler.family or '')
-        if family is not None and family.family is not None and family.family != family.id:
-            errors.append(f'samplers/{sampler_id}: family "{family.id}" is itself in family "{family.family}"')
+        if sampler.family is None:
+            continue
+        key = (sampler.family, frozenset(sampler.variant_traits))
+        if key in seen:
+            errors.append(f'samplers/{sampler_id}: same family and variant traits as samplers/{seen[key]}')
+        else:
+            seen[key] = sampler_id
     return errors
 
 
@@ -126,8 +181,12 @@ def status_errors(data: SamplingReference) -> list[str]:
 
 
 def text_errors(data: SamplingReference) -> list[str]:
-    """Every record or tag whose text contains a character the writing rules exclude."""
-    entries = [*_all_records(data), *((f'tags.toml [{tag_id}]', tag) for tag_id, tag in data.tags.items())]
+    """Every record or vocabulary entry whose text contains a character the writing rules exclude."""
+    entries = [*_all_records(data)]
+    for file_name, table in (('tags.toml', data.tags), ('families.toml', data.families),
+                             ('variants.toml', data.variants), ('notes.toml', data.notes),
+                             ('pairings.toml', data.pairings)):
+        entries.extend((f'{file_name} [{entry_id}]', entry) for entry_id, entry in table.items())
     return [error for owner, entry in entries for error in forbidden_character_errors(owner, entry)]
 
 
@@ -135,10 +194,10 @@ def name_collision_errors(data: SamplingReference) -> list[str]:
     """Every backend name that several records of one kind claim."""
     errors: list[str] = []
     for kind in _RECORD_KINDS:
-        for backend in BACKENDS:
+        for backend in SAMPLING_BACKENDS:
             claims: dict[str, list[str]] = {}
             for record_id, record in getattr(data, kind).items():
-                for name in getattr(record.names, backend):
+                for name in record.names.on(backend):
                     claims.setdefault(name, []).append(record_id)
             errors.extend(f'{kind}: {backend} name "{name}" is claimed by {", ".join(record_ids)}'
                           for name, record_ids in claims.items() if len(record_ids) > 1)
@@ -147,8 +206,9 @@ def name_collision_errors(data: SamplingReference) -> list[str]:
 
 def all_errors(data: SamplingReference) -> list[str]:
     """Every cross-record check's errors."""
-    return (reference_errors(data) + tag_errors(data) + link_errors(data) + family_errors(data) + tier_errors(data)
-            + status_errors(data) + text_errors(data) + name_collision_errors(data))
+    return (reference_errors(data) + tag_errors(data) + backend_errors(data) + overlap_errors(data)
+            + variant_errors(data) + tier_errors(data) + status_errors(data) + text_errors(data)
+            + name_collision_errors(data))
 
 
 def main() -> int:
@@ -166,7 +226,8 @@ def main() -> int:
             counts = ', '.join(f'{sum(1 for record in records if record.research_status == status)} {status}'
                                for status in ('stub', 'drafted', 'verified'))
             print(f'{kind}: {len(records)} records, {counts}')
-        print(f'tags: {len(data.tags)}, sources: {len(data.sources)}')
+        print(f'tags: {len(data.tags)}, sources: {len(data.sources)}, families: {len(data.families)}, '
+              f'variant traits: {len(data.variants)}, pairings: {len(data.pairings)}, shared notes: {len(data.notes)}')
     return 1 if errors else 0
 
 

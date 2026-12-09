@@ -20,9 +20,7 @@ open_questions = [
 tier = "standard"
 base_models = ["sd2", "sdxl"]
 family = "dpmpp_2m"
-variant_of = "dpmpp_2m_sde"
-variant_kinds = ["distilled"]
-category = "distilled"
+variant_traits = ["sde", "turbo_schedule"]
 convergent = false
 model_calls_per_step = 1
 
@@ -31,41 +29,43 @@ source = "forge_commit_turbo_samplers"
 year = 2024
 
 [names]
-forge = ["DPM++ 2M SDE Turbo", "dpmpp_2m_sde_turbo"]
+reforge = ["DPM++ 2M SDE Turbo", "dpmpp_2m_sde_turbo"]
 
 [usage]
 ignores = ["scheduler"]
+made_for = "distilled"
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 turns it into DPM++ 2M Turbo."
-names = { forge = "dpmpp_2m_sde_og_eta" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "dpmpp_2m_sde_og_eta" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { forge = "dpmpp_2m_sde_og_s_noise" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "dpmpp_2m_sde_og_s_noise" } }
 
 [[usage.settings]]
 id = "solver_type"
 label = "Solver Type"
 summary = "The rule for its second-order correction: midpoint, or heun as in DPM++ 2M SDE Heun."
-names = { forge = "dpmpp_2m_sde_og_solver_type" }
 type = "enum"
 default = "midpoint"
 choices = ["midpoint", "heun"]
+backends = { reforge = { name = "dpmpp_2m_sde_og_solver_type" } }
 
-[[usage.notes]]
-id = "turbo_models"
-text = "With SDXL-Turbo or SD-Turbo, use 1 to 4 steps and CFG 1; their model cards recommend a single step with guidance off."
+[[overrides]]
+model_kinds = ["distilled"]
+steps = { min = 1, max = 4 }
+cfg = { min = 1.0, max = 1.0 }
 
-[[usage.notes]]
-id = "same_as_turbo_scheduler"
-text = "DPM++ 2M SDE with reForge's Turbo scheduler steps through the same noise levels."
-backends = ["forge"]
+[[equivalents]]
+sampler = "dpmpp_2m_sde"
+scheduler = "turbo"
+backends = ["reforge"]

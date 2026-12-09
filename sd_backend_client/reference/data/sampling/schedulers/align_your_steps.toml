@@ -26,17 +26,16 @@ source = "ays_paper"
 year = 2024
 
 [names]
-webui = ["align_your_steps", "Align Your Steps"]
+a1111 = ["align_your_steps", "Align Your Steps"]
 forge = ["align_your_steps", "Align Your Steps"]
-
-[[usage.suggested_samplers]]
-id = "dpmpp_2m"
-note = "Its authors' comparisons use DPM++ 2M at 10 steps."
+reforge = ["align_your_steps", "Align Your Steps"]
+forge_neo = ["align_your_steps", "Align Your Steps"]
+comfyui_nodes = ["AlignYourStepsScheduler"]
 
 [[usage.notes]]
 id = "model_tables"
 text = "It has tables only for SD1.5 and SDXL, and uses the SD1.5 table on every other model."
-backends = ["webui", "forge"]
+backends = ["webui"]
 
 [[usage.notes]]
 id = "step_count"

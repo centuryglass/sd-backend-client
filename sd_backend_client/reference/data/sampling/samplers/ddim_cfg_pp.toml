@@ -19,9 +19,7 @@ open_questions = [
 tier = "standard"
 base_models = ["sd15", "sdxl"]
 family = "ddim"
-variant_of = "ddim"
-variant_kinds = ["cfg_pp"]
-category = "first_order"
+variant_traits = ["cfg_pp"]
 convergent = true
 model_calls_per_step = 1
 
@@ -30,7 +28,7 @@ source = "cfgpp_paper"
 year = 2024
 
 [names]
-webui = ["DDIM CFG++", "ddim_cfgpp"]
+a1111 = ["DDIM CFG++", "ddim_cfgpp"]
 forge = ["DDIM CFG++", "ddim_cfgpp"]
 
 [usage]
@@ -40,12 +38,12 @@ ignores = ["scheduler"]
 id = "eta"
 label = "Eta"
 summary = "How much random noise each step adds; 0 keeps the sampler deterministic."
-names = { webui = "eta_ddim", forge = "eta_ddim" }
 type = "float"
 default = 0.0
 range = [0.0, 1.0]
+backends = { webui = { name = "eta_ddim", shared = true } }
 
 [[usage.notes]]
 id = "webui_cfg_scaled"
 text = "A1111 divides the CFG scale by 12.5 for DDIM CFG++, so a usual CFG of 7 becomes a CFG++ scale of 0.56."
-backends = ["webui"]
+backends = ["a1111"]

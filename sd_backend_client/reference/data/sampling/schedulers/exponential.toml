@@ -9,25 +9,16 @@ than Karras there."""
 how_it_works = """Exponential takes the logarithms of the model's highest and lowest noise levels, spaces the step \
 count's worth of values evenly between them, converts them back, and appends zero. It is the same as Polyexponential \
 at its default rho of 1."""
-sources = ["kdiff_sampling", "comfyui_samplers", "comfyui_commit_exponential", "a1111_schedulers", "a1111_samplers_kdiffusion", "a1111_pr_exponential_2m_sde", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "recorded_fixtures"]
+sources = ["kdiff_sampling", "comfyui_samplers", "comfyui_commit_exponential", "a1111_schedulers", "a1111_samplers_kdiffusion", "a1111_pr_exponential_2m_sde", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "comfyui_custom_sampler_nodes", "recorded_fixtures"]
 research_status = "verified"
 tier = "standard"
 similar_to = ["polyexponential"]
 category = "noise_shaped"
 
 [names]
-webui = ["exponential", "Exponential"]
+a1111 = ["exponential", "Exponential"]
 forge = ["exponential", "Exponential"]
+reforge = ["exponential", "Exponential"]
+forge_neo = ["exponential", "Exponential"]
 comfyui = ["exponential"]
-
-[[usage.suggested_samplers]]
-id = "dpmpp_2m_sde"
-note = "Its author found Exponential gives better results than Karras with it; the WebUI's default."
-
-[[usage.suggested_samplers]]
-id = "dpmpp_2m_sde_heun"
-note = "The WebUI's default for this sampler."
-
-[[usage.suggested_samplers]]
-id = "dpmpp_3m_sde"
-note = "The WebUI's default for this sampler."
+comfyui_nodes = ["ExponentialScheduler"]

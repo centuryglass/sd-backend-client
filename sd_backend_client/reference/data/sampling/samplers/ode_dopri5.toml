@@ -22,7 +22,6 @@ tier = "experimental"
 tier_sources = ["comfyui_ode_readme", "reforge_commit_ode_samplers"]
 base_models = ["sd3"]
 family = "ode_dopri5"
-category = "adaptive"
 convergent = true
 model_calls_per_step = 6
 
@@ -31,54 +30,35 @@ source = "comfyui_ode_readme"
 year = 2024
 
 [names]
-forge = ["ODE (Dopri5)", "ode_dopri5"]
+reforge = ["ODE (Dopri5)", "ode_dopri5"]
 
 [usage]
 ignores = ["steps", "scheduler"]
+shared_notes = ["ode_noise_range", "ode_max_steps_error", "ode_tolerance_order", "ode_no_previews", "ode_batch_one_at_a_time"]
 
 [[usage.settings]]
 id = "log_rtol"
 label = "Log Relative Tolerance"
 summary = "The relative error each step may have, as a power of 10; lower is slower and more accurate."
-names = { forge = "ode_dopri5_rtol" }
 type = "float"
 default = -2.0
 range = [-7.0, 0.0]
+backends = { reforge = { name = "ode_dopri5_rtol" } }
 
 [[usage.settings]]
 id = "log_atol"
 label = "Log Absolute Tolerance"
 summary = "The absolute error each step may have, as a power of 10; lower is slower and more accurate."
-names = { forge = "ode_dopri5_atol" }
 type = "float"
 default = -3.0
 range = [-7.0, 0.0]
+backends = { reforge = { name = "ode_dopri5_atol" } }
 
 [[usage.settings]]
 id = "max_steps"
 label = "Max Steps"
 summary = "A limit on the steps the solver may take; generation fails with an error past it."
-names = { forge = "ode_dopri5_max_steps" }
 type = "int"
 default = 250
 range = [1.0, 500.0]
-
-[[usage.notes]]
-id = "noise_range"
-text = "The step count and scheduler only set the starting and ending noise levels, so img2img denoising strength still applies."
-
-[[usage.notes]]
-id = "max_steps_error"
-text = "If the tolerances need more steps than Max Steps allows, generation stops with an error; loosen the tolerances or raise the limit."
-
-[[usage.notes]]
-id = "tolerance_order"
-text = "Its author advises keeping the absolute tolerance about 1 below the relative tolerance, and never above it; reForge doesn't check this."
-
-[[usage.notes]]
-id = "no_previews"
-text = "Live previews don't work with the ODE samplers in reForge; only the final image appears."
-
-[[usage.notes]]
-id = "batch_one_at_a_time"
-text = "Each image in a batch is solved separately, so a batch takes as long as its images would one by one."
+backends = { reforge = { name = "ode_dopri5_max_steps" } }

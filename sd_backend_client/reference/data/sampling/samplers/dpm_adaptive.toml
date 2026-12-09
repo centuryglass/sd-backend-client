@@ -10,14 +10,9 @@ move twice, with a second- and a third-order DPM-Solver step, and compares them 
 accepts the step when the error is within tolerance and resizes the next step from it, so the number of steps follows \
 the image rather than the setting. Each attempted step costs three model calls at the default order."""
 sources = ["dpm_solver_paper", "kdiff_sampling", "kdiff_commit_dpm_solver_fast", "comfyui_k_sampling", "comfyui_samplers", "comfyui_custom_sampler_nodes", "a1111_samplers_kdiffusion", "a1111_samplers_common", "a1111_shared_options", "sda_samplers_guide", "recorded_fixtures"]
-research_status = "drafted"
-open_questions = [
-    "convergent is true for ComfyUI's eta 0 but false for the WebUI's eta 1; the schema holds one value (noted for #205).",
-    "model_calls_per_step counts calls per attempted step; with no fixed step count the field describes it poorly (noted for #205).",
-]
+research_status = "verified"
 tier = "standard"
 family = "dpm_adaptive"
-category = "adaptive"
 convergent = true
 model_calls_per_step = 3
 
@@ -26,9 +21,11 @@ source = "dpm_solver_paper"
 year = 2022
 
 [names]
-webui = ["DPM adaptive", "k_dpm_ad"]
+a1111 = ["DPM adaptive", "k_dpm_ad"]
 forge = ["DPM adaptive", "k_dpm_ad"]
+reforge = ["DPM adaptive", "k_dpm_ad"]
 comfyui = ["dpm_adaptive"]
+comfyui_nodes = ["SamplerDPMAdaptative"]
 
 [usage]
 ignores = ["steps", "scheduler"]
@@ -37,44 +34,43 @@ ignores = ["steps", "scheduler"]
 id = "order"
 label = "Order"
 summary = "The solver order; 3 is more accurate per step, 2 is cheaper."
-names = { comfyui = "order" }
 type = "int"
 default = 3
 range = [2.0, 3.0]
+backends = { comfyui = { name = "order", node = "SamplerDPMAdaptative" } }
 
 [[usage.settings]]
 id = "rtol"
 label = "Relative Tolerance"
 summary = "The relative error each step may have; higher finishes sooner with less accuracy."
-names = { comfyui = "rtol" }
 type = "float"
 default = 0.05
+backends = { comfyui = { name = "rtol", node = "SamplerDPMAdaptative" } }
 
 [[usage.settings]]
 id = "atol"
 label = "Absolute Tolerance"
 summary = "The absolute error each step may have; higher finishes sooner with less accuracy."
-names = { comfyui = "atol" }
 type = "float"
 default = 0.0078
+backends = { comfyui = { name = "atol", node = "SamplerDPMAdaptative" } }
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
-names = { webui = "eta_ancestral", forge = "eta_ancestral", comfyui = "eta" }
 type = "float"
+backends = { webui = { name = "eta_ancestral", shared = true, default = 1.0 }, comfyui = { name = "eta", node = "SamplerDPMAdaptative" } }
 
 [[usage.notes]]
 id = "slow"
 text = "Run time depends on the image, not the step count, and is often much longer than other samplers."
 
 [[usage.notes]]
-id = "webui_adds_noise"
-text = "The WebUI runs it with the ancestral eta setting (default 1), so it adds noise each step."
-backends = ["webui", "forge"]
-
-[[usage.notes]]
 id = "comfyui_deterministic"
 text = "ComfyUI's KSampler runs it with eta 0, so it adds no noise."
 backends = ["comfyui"]
+
+[[overrides]]
+backends = ["webui"]
+convergent = false

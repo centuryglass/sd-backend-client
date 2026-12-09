@@ -16,21 +16,30 @@ open_questions = [
 ]
 tier = "experimental"
 tier_sources = ["denofequity_extra_schedulers_readme"]
-category = "experimental"
+category = "noise_shaped"
 
 [origin]
 source = "laplace_schedule_paper"
 year = 2024
 
 [names]
-forge = ["laplace", "Laplace"]
+reforge = ["laplace", "Laplace"]
+comfyui_nodes = ["LaplaceScheduler"]
 
-[[usage.notes]]
-id = "settings"
-text = "reForge's Laplace mu setting, from -1 to 1, moves the cluster; its beta setting, from 0.1 to 2, widens it."
-backends = ["forge"]
+[[usage.settings]]
+id = "mu"
+label = "Mu"
+summary = "Moves the cluster of steps."
+type = "float"
+default = 0.0
+range = [-1.0, 1.0]
+backends = { reforge = { name = "laplace_mu" }, comfyui = { name = "mu", node = "LaplaceScheduler" } }
 
-[[usage.notes]]
-id = "comfyui_node"
-text = "ComfyUI has it as the LaplaceScheduler node, not as a KSampler choice."
-backends = ["comfyui"]
+[[usage.settings]]
+id = "beta"
+label = "Beta"
+summary = "Widens the cluster of steps."
+type = "float"
+default = 0.5
+range = [0.1, 2.0]
+backends = { reforge = { name = "laplace_beta" }, comfyui = { name = "beta", node = "LaplaceScheduler" } }

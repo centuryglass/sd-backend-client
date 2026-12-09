@@ -16,7 +16,6 @@ open_questions = [
 tier = "standard"
 base_models = ["sd15"]
 family = "lms"
-category = "multistep"
 convergent = true
 model_calls_per_step = 1
 
@@ -25,15 +24,18 @@ source = "kdiff_commit_initial"
 year = 2022
 
 [names]
-webui = ["LMS", "k_lms"]
+a1111 = ["LMS", "k_lms"]
 forge = ["LMS", "k_lms"]
+reforge = ["LMS", "k_lms"]
+forge_neo = ["LMS", "k_lms"]
 comfyui = ["lms"]
+comfyui_nodes = ["SamplerLMS"]
 
 [[usage.settings]]
 id = "order"
 label = "Order"
 summary = "How many past steps each step draws on."
-names = { comfyui = "order" }
 type = "int"
 default = 4
 range = [1.0, 100.0]
+backends = { comfyui = { name = "order", node = "SamplerLMS" } }

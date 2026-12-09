@@ -26,8 +26,8 @@ year = 2024
 
 [names]
 forge = ["align_your_steps_GITS", "Align Your Steps GITS"]
+reforge = ["align_your_steps_GITS", "Align Your Steps GITS"]
 
 [[usage.notes]]
 id = "comfyui_node"
 text = "ComfyUI has a GITSScheduler node with its own tables, not a KSampler choice."
-backends = ["comfyui"]

@@ -22,14 +22,8 @@ source = "comfyui_commit_initial"
 year = 2023
 
 [names]
-webui = ["simple", "Simple"]
+a1111 = ["simple", "Simple"]
 forge = ["simple", "Simple"]
+reforge = ["simple", "Simple"]
+forge_neo = ["simple", "Simple"]
 comfyui = ["simple"]
-
-[[usage.suggested_samplers]]
-id = "euler"
-note = "ComfyUI's Flux examples use Euler with Simple."
-
-[[usage.suggested_samplers]]
-id = "lcm"
-note = "ComfyUI's LCM example suggests Simple or SGM Uniform with the LCM sampler."

@@ -17,7 +17,6 @@ tier = "legacy"
 tier_sources = ["sda_samplers_guide", "mccormick_choosing_sampler"]
 base_models = ["sd15"]
 family = "plms"
-category = "multistep"
 convergent = true
 model_calls_per_step = 1
 
@@ -26,8 +25,10 @@ source = "pndm_paper"
 year = 2022
 
 [names]
-webui = ["PLMS", "plms"]
+a1111 = ["PLMS", "plms"]
 forge = ["PLMS", "plms"]
+reforge = ["PLMS", "plms"]
+forge_neo = ["PLMS", "plms"]
 
 [usage]
 ignores = ["scheduler"]

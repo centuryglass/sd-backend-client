@@ -16,9 +16,7 @@ tier = "experimental"
 tier_sources = ["koishi_smea_dyn_readme"]
 base_models = ["sd15", "sdxl"]
 family = "euler"
-variant_of = "euler"
-variant_kinds = ["other"]
-category = "experimental"
+variant_traits = ["negative"]
 convergent = false
 model_calls_per_step = 1
 
@@ -27,35 +25,34 @@ source = "koishi_smea_dyn_readme"
 year = 2024
 
 [names]
-forge = ["Euler Negative", "k_euler_negative"]
+reforge = ["Euler Negative", "k_euler_negative"]
+
+[usage]
+shared_notes = ["author_prefers_sdxl"]
 
 [[usage.settings]]
 id = "s_churn"
 label = "Sigma Churn"
 summary = "Extra noise added at each step; it can only raise the noise above the built-in amount."
-names = { forge = "euler_negative_s_churn" }
 type = "float"
 default = 0.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "euler_negative_s_churn" } }
 
 [[usage.settings]]
 id = "s_tmin"
 label = "Sigma Tmin"
 summary = "The lowest noise level at which noise is added."
-names = { forge = "euler_negative_s_tmin" }
 type = "float"
 default = 0.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "euler_negative_s_tmin" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { forge = "euler_negative_s_noise" }
 type = "float"
 default = 1.0
 range = [-1.0, 2.0]
-
-[[usage.notes]]
-id = "sdxl_slightly_better"
-text = "Its author finds it works a little better with SDXL than with SD1.5."
+backends = { reforge = { name = "euler_negative_s_noise" } }

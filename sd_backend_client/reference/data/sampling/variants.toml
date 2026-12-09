@@ -1,0 +1,78 @@
+# The ways a sampler can differ from its family's plain form, keyed by trait id. A record's `variant_traits` may only
+# name ids from here. See README.md, "Records and variants".
+
+[ancestral]
+label = "Ancestral"
+summary = "Adds fresh noise after each step, so the image keeps changing as the step count rises."
+
+[sde]
+label = "SDE"
+summary = "Solves the noise-adding form of the equation, so each step adds fresh noise and the image keeps changing."
+
+[churn]
+label = "DY Noise"
+summary = "Raises the noise level and adds matching fresh noise before each model call, as reForge's DY samplers do."
+
+[cfg_pp]
+label = "CFG++"
+summary = "Applies guidance the CFG++ way, which needs a CFG scale near 1."
+
+[gpu_noise]
+label = "GPU Noise"
+summary = "Generates its noise on the GPU: faster, but the same seed gives a different image than the CPU form."
+
+[rectified_flow]
+label = "Rectified Flow"
+summary = "The form for flow models such as SD3 and Flux, whose noise levels run from 0 to 1."
+
+[comfy_port]
+label = "ComfyUI Port"
+summary = "reForge's copy of ComfyUI's code for the sampler, beside the WebUI's own."
+
+[classic_port]
+label = "Classic Port"
+summary = "reForge's copy of the original k-diffusion code for the sampler."
+
+[turbo_schedule]
+label = "Turbo Schedule"
+summary = "Runs on a built-in schedule spread evenly over the model's noise range, and ignores the scheduler."
+
+[dy_steps]
+label = "Dy"
+summary = "Denoises a half-size copy of the image on some early steps, meant to keep large images coherent."
+
+[smea]
+label = "SMEA"
+summary = "Adds an enlarged first step to the Dy steps, meant for large or unusual image sizes."
+
+[negative]
+label = "Negative"
+summary = "Flips the latent image's sign on two early steps."
+
+[heun_solver]
+label = "Heun Solver"
+summary = "Combines each step's model reading with the previous one by a Heun-style rule instead of the midpoint rule."
+
+[dynamic_midpoint]
+label = "Dynamic Midpoint"
+summary = "Places the second model call of each step by a formula that changes with the step, instead of halfway."
+
+[half_size_calls]
+label = "Half-Size Calls"
+summary = "Makes the first model call of each step on a half-size copy of the image."
+
+[noise_extrapolation]
+label = "Noise Extrapolation"
+summary = "Averages two noise samples each step and pushes the result further by an adjustable amount."
+
+[pece]
+label = "PECE"
+summary = "Makes an extra model call on each corrected result to recheck it, at about twice the cost per step."
+
+[bh2]
+label = "BH2"
+summary = "Weights each step's update the way the UniPC authors found better for guided sampling."
+
+[variable_step]
+label = "Variable Step"
+summary = "Recomputes its weights from the actual spacing of the noise levels instead of assuming even steps."

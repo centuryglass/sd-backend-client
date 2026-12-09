@@ -13,9 +13,7 @@ sources = ["cfgpp_paper", "cfgpp_readme", "reforge_k_sampling", "reforge_alter_s
 research_status = "verified"
 tier = "standard"
 family = "euler"
-variant_of = "euler_ancestral_cfg_pp"
-variant_kinds = ["other"]
-category = "stochastic"
+variant_traits = ["ancestral", "dy_steps", "cfg_pp"]
 convergent = false
 model_calls_per_step = 1
 
@@ -24,47 +22,35 @@ source = "reforge_commit_dy_samplers"
 year = 2024
 
 [names]
-forge = ["Euler A DY CFG++", "euler_ancestral_dy_cfg_pp"]
+reforge = ["Euler A DY CFG++", "euler_ancestral_dy_cfg_pp"]
 
 [usage]
 cfg = { max = 2.0 }
+automatic_scheduler = "normal"
+shared_notes = ["cfg_pp_scale"]
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds back after the step."
-names = { forge = "eta_ancestral" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "eta_ancestral", shared = true, ignored_names = ["euler_ancestral_dy_cfg_pp_eta"] } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { forge = "euler_ancestral_dy_cfg_pp_s_noise" }
 type = "float"
 default = 1.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "euler_ancestral_dy_cfg_pp_s_noise" } }
 
 [[usage.settings]]
 id = "s_dy_pow"
 label = "Dynamic Power"
 summary = "At 0 or above, fades the added noise out over the steps; below 0 keeps it constant."
-names = { forge = "euler_ancestral_dy_cfg_pp_s_dy_pow" }
 type = "float"
 default = -1.0
 range = [-2.0, 5.0]
-
-[[usage.notes]]
-id = "cfg_scale"
-text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
-
-[[usage.notes]]
-id = "shared_eta"
-text = "reForge passes its shared ancestral eta setting to this sampler, so its own Euler A DY CFG++ eta setting has no effect."
-backends = ["forge"]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+backends = { reforge = { name = "euler_ancestral_dy_cfg_pp_s_dy_pow" } }

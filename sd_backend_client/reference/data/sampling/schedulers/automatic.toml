@@ -21,35 +21,31 @@ source = "a1111_pr_scheduler_selection"
 year = 2024
 
 [names]
-webui = ["automatic", "Automatic"]
+a1111 = ["automatic", "Automatic"]
 forge = ["automatic", "Automatic"]
+reforge = ["automatic", "Automatic"]
+forge_neo = ["automatic", "Automatic"]
 
 [[usage.notes]]
 id = "read_sampler_default"
 text = "To show what Automatic resolves to, read the chosen sampler's scheduler option from /sdapi/v1/samplers; a sampler without one gets Uniform."
-backends = ["webui", "forge"]
+backends = ["webui"]
 
 [[usage.notes]]
-id = "karras_samplers"
-text = "Automatic uses Karras for DPM++ 2M, DPM++ SDE, DPM++ 2S a, DPM2, DPM2 a and Restart."
-backends = ["webui", "forge"]
+id = "neo_flux2_klein"
+text = "In Forge Neo, Flux.2 Klein models use the Flux2 schedule for samplers with no default."
+backends = ["forge_neo"]
 
-[[usage.notes]]
-id = "exponential_samplers"
-text = "Automatic uses Exponential for DPM++ 2M SDE, DPM++ 2M SDE Heun and DPM++ 3M SDE."
-backends = ["webui", "forge"]
+[[fallbacks]]
+scheduler = "uniform"
+backends = ["a1111", "forge", "reforge"]
 
-[[usage.notes]]
-id = "neo_cfg_pp"
-text = "Forge Neo also uses Karras for DPM++ 2M CFG++."
-backends = ["forge"]
+[[fallbacks]]
+scheduler = "uniform"
+backends = ["forge_neo"]
+base_models = ["sd15", "sdxl"]
 
-[[usage.notes]]
-id = "neo_newer_models"
-text = "In Forge Neo, Flux.2 Klein models use the Flux2 schedule, and other models besides SD1.5 and SDXL use Normal for samplers with no default."
-backends = ["forge"]
-
-[[usage.notes]]
-id = "reforge_comfy_samplers"
-text = "Samplers reForge runs through its ComfyUI-style sampler class treat Automatic as Normal."
-backends = ["forge"]
+[[fallbacks]]
+scheduler = "normal"
+backends = ["forge_neo"]
+base_models = ["sd2", "sd3", "flux", "anima"]

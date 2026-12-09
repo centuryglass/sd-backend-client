@@ -1,0 +1,23 @@
+# Notes several sampler or scheduler records share word for word, keyed by note id. A record lists the ids it uses in
+# `usage.shared_notes`. Each note takes the scope fields a record's own notes do. See README.md, "Usage guidance".
+
+[cfg_pp_scale]
+text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
+
+[author_prefers_sdxl]
+text = "Its author finds it works a little better with SDXL than with SD1.5."
+
+[ode_noise_range]
+text = "The step count and scheduler only set the starting and ending noise levels, so img2img denoising strength still applies."
+
+[ode_max_steps_error]
+text = "If the tolerances need more steps than Max Steps allows, generation stops with an error; loosen the tolerances or raise the limit."
+
+[ode_tolerance_order]
+text = "Its author advises keeping the absolute tolerance about 1 below the relative tolerance, and never above it; reForge doesn't check this."
+
+[ode_no_previews]
+text = "Live previews don't work with the ODE samplers in reForge; only the final image appears."
+
+[ode_batch_one_at_a_time]
+text = "Each image in a batch is solved separately, so a batch takes as long as its images would one by one."

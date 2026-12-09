@@ -12,10 +12,8 @@ eta at 0."""
 sources = ["kdiff_sampling", "reforge_k_sampling", "reforge_alter_samplers", "reforge_shared_options", "reforge_commit_dy_samplers", "recorded_fixtures"]
 research_status = "verified"
 tier = "standard"
-family = "dpmpp_3m_sde"
-variant_of = "dpmpp_3m_sde"
-variant_kinds = ["other"]
-category = "stochastic"
+family = "dpmpp_3m"
+variant_traits = ["churn"]
 convergent = false
 model_calls_per_step = 1
 
@@ -24,27 +22,25 @@ source = "reforge_commit_dy_samplers"
 year = 2024
 
 [names]
-forge = ["DPM++ 3M DY", "dpmpp_3m_dy"]
+reforge = ["DPM++ 3M DY", "dpmpp_3m_dy"]
+
+[usage]
+automatic_scheduler = "normal"
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { forge = "dpmpp_3m_dy_s_noise" }
 type = "float"
 default = 1.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "dpmpp_3m_dy_s_noise" } }
 
 [[usage.settings]]
 id = "s_dy_pow"
 label = "Dynamic Power"
 summary = "At 0 or above, fades the added noise out over the steps; below 0 keeps it constant."
-names = { forge = "dpmpp_3m_dy_s_dy_pow" }
 type = "float"
 default = -1.0
 range = [-2.0, 5.0]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+backends = { reforge = { name = "dpmpp_3m_dy_s_dy_pow" } }

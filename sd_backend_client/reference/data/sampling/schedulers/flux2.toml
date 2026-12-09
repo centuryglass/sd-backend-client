@@ -19,7 +19,7 @@ source = "neo_commit_flux2"
 year = 2026
 
 [names]
-forge = ["flux2", "Flux2"]
+forge_neo = ["flux2", "Flux2"]
 
 [usage]
 requires = "flow"
@@ -27,4 +27,4 @@ requires = "flow"
 [[usage.notes]]
 id = "neo_automatic_klein"
 text = "Forge Neo uses it on Automatic for Flux.2 Klein models."
-backends = ["forge"]
+backends = ["forge_neo"]
