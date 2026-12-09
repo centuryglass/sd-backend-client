@@ -230,7 +230,7 @@ backend.submit_txt2img(params).wait().images[0].save('controlled.png')
 
 [`PreprocessorParams`](https://centuryglass.github.io/sd-backend-client/reference/controlnet/#sd_backend_client.PreprocessorParams) fills in the preprocessor's required parameters from their defaults. Set others by key in
 `parameter_values`; [`preprocessor.parameters`](https://centuryglass.github.io/sd-backend-client/reference/controlnet/#sd_backend_client.ControlNetPreprocessor.parameters) lists each key with its type,
-default and range. [`examples/preprocess.py`](examples/preprocess.py) shows a complete script.
+default, range, and a label and tooltip from the reference records below. [`examples/preprocess.py`](examples/preprocess.py) shows a complete script.
 
 ### What each preprocessor and model does
 
