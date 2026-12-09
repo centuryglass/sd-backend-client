@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.9.0](https://github.com/centuryglass/sd-backend-client/compare/v0.8.0...v0.9.0) (2026-12-09)
+
+
+### Features
+
+* add Backend.kind, and move BackendKind beside the Backend types ([#228](https://github.com/centuryglass/sd-backend-client/issues/228)) ([ccd096b](https://github.com/centuryglass/sd-backend-client/commit/ccd096be236d21e4d38308f40375f7978d0113c4))
+* **controlnet:** fill preprocessor setting labels and tooltips from the reference records ([#229](https://github.com/centuryglass/sd-backend-client/issues/229)) ([c412265](https://github.com/centuryglass/sd-backend-client/commit/c41226588829357676ebf4caf797feb0967b3ffb)), closes [#217](https://github.com/centuryglass/sd-backend-client/issues/217)
+
+
+### Documentation
+
+* adopt IntraPaint's state and kind issue labels and spec-body rule ([#221](https://github.com/centuryglass/sd-backend-client/issues/221)) ([02a1ea8](https://github.com/centuryglass/sd-backend-client/commit/02a1ea8854013da2d5e20c25fad787c81a079664)), closes [#219](https://github.com/centuryglass/sd-backend-client/issues/219)
+* port IntraPaint's agent policies for attribution, branches, CI failures and released fixes ([#220](https://github.com/centuryglass/sd-backend-client/issues/220)) ([2ad38ad](https://github.com/centuryglass/sd-backend-client/commit/2ad38ade20f5cd17de5ad1c31a892ae73fa16138))
+* research the distilled-model sampler records ([#210](https://github.com/centuryglass/sd-backend-client/issues/210)) ([3ce62ff](https://github.com/centuryglass/sd-backend-client/commit/3ce62ff9b302eee40adc3368422653715072b73c))
+* research the newer ComfyUI sampler records ([#213](https://github.com/centuryglass/sd-backend-client/issues/213)) ([48cadd0](https://github.com/centuryglass/sd-backend-client/commit/48cadd0d85ec72979f5e2a1d371cb55ab7d63429))
+* research the reForge extra sampler records ([#215](https://github.com/centuryglass/sd-backend-client/issues/215)) ([fccedd5](https://github.com/centuryglass/sd-backend-client/commit/fccedd55c2088f87b8cb4ffe183ee09be4dba89b))
+* research the sampler variant records ([#212](https://github.com/centuryglass/sd-backend-client/issues/212)) ([e2d54d1](https://github.com/centuryglass/sd-backend-client/commit/e2d54d1e198193127164528a7e615e0a34c2718b))
+* research the scheduler records ([#218](https://github.com/centuryglass/sd-backend-client/issues/218)) ([e1d1fb3](https://github.com/centuryglass/sd-backend-client/commit/e1d1fb386b5136a20dcc2b3dfc66d044bd7ef91f))
+
 ## [0.8.0](https://github.com/centuryglass/sd-backend-client/compare/v0.7.0...v0.8.0) (2026-12-03)
 
 
