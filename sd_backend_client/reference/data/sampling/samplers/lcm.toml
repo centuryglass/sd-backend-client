@@ -23,7 +23,6 @@ tier = "standard"
 tags = ["low_step_counts"]
 base_models = ["sd15", "sdxl"]
 family = "lcm"
-category = "distilled"
 convergent = false
 model_calls_per_step = 1
 
@@ -32,8 +31,10 @@ source = "lcm_paper"
 year = 2023
 
 [names]
-webui = ["LCM", "k_lcm"]
+a1111 = ["LCM", "k_lcm"]
 forge = ["LCM", "k_lcm"]
+reforge = ["LCM", "k_lcm"]
+forge_neo = ["LCM", "k_lcm"]
 comfyui = ["lcm"]
 
 [usage]
@@ -62,11 +63,3 @@ backends = ["comfyui"]
 id = "comfyui_model_sampling"
 text = "In ComfyUI, a ModelSamplingDiscrete node set to lcm before the sampler slightly improves results."
 backends = ["comfyui"]
-
-[[usage.suggested_schedulers]]
-id = "sgm_uniform"
-note = "ComfyUI's LCM example suggests SGM Uniform or Simple with the LCM sampler."
-
-[[usage.suggested_schedulers]]
-id = "simple"
-note = "ComfyUI's LCM example suggests Simple or SGM Uniform with the LCM sampler."

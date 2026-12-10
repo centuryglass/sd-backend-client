@@ -19,9 +19,7 @@ open_questions = [
 tier = "experimental"
 tier_sources = ["reforge_pr_yoinked_samplers"]
 family = "dpmpp_2s_ancestral"
-variant_of = "dpmpp_2s_ancestral_cfg_pp"
-variant_kinds = ["other"]
-category = "experimental"
+variant_traits = ["cfg_pp", "half_size_calls"]
 convergent = false
 model_calls_per_step = 2
 
@@ -30,42 +28,30 @@ source = "reforge_pr_yoinked_samplers"
 year = 2024
 
 [names]
-forge = ["DPM++ 2S Ancestral CFG++ Intern", "dpmpp_2s_ancestral_cfg_pp_intern"]
+reforge = ["DPM++ 2S Ancestral CFG++ Intern", "dpmpp_2s_ancestral_cfg_pp_intern"]
 
 [usage]
 cfg = { max = 2.0 }
+automatic_scheduler = "normal"
+shared_notes = ["cfg_pp_scale"]
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
-names = { forge = "eta_ancestral" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "eta_ancestral", shared = true, ignored_names = ["dpmpp_2s_ancestral_intern_eta"] } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { forge = "dpmpp_2s_ancestral_intern_s_noise" }
 type = "float"
 default = 1.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "dpmpp_2s_ancestral_intern_s_noise" } }
 
 [[usage.notes]]
 id = "size_multiple"
 text = "Width and height must be divisible by 16."
-
-[[usage.notes]]
-id = "cfg_scale"
-text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
-
-[[usage.notes]]
-id = "shared_eta"
-text = "reForge passes its shared ancestral eta setting to this sampler, so its own Intern eta setting has no effect."
-backends = ["forge"]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]

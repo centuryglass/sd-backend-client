@@ -13,14 +13,12 @@ sources = ["ddim_paper", "edm_paper", "comfyui_samplers", "a1111_samplers_timest
 research_status = "drafted"
 open_questions = [
     "The legacy tier rests on SD1.5 community comparisons; confirm with a committed comparison grid.",
-    "The WebUI form ignores the scheduler but ComfyUI's honors it; `usage.ignores` can't be scoped to a backend (noted for #205).",
 ]
 tier = "legacy"
 tier_sources = ["sda_samplers_guide", "mccormick_choosing_sampler"]
 base_models = ["sd15"]
 similar_to = ["euler"]
 family = "ddim"
-category = "first_order"
 convergent = true
 model_calls_per_step = 1
 
@@ -29,25 +27,25 @@ source = "ddim_paper"
 year = 2020
 
 [names]
-webui = ["DDIM", "ddim"]
+a1111 = ["DDIM", "ddim"]
 forge = ["DDIM", "ddim"]
+reforge = ["DDIM", "ddim"]
+forge_neo = ["DDIM", "ddim"]
 comfyui = ["ddim"]
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much random noise each step adds; 0 keeps the sampler deterministic."
-names = { webui = "eta_ddim", forge = "eta_ddim" }
 type = "float"
 default = 0.0
 range = [0.0, 1.0]
+backends = { webui = { name = "eta_ddim", shared = true } }
 
-[[usage.notes]]
-id = "webui_ignores_scheduler"
-text = "The WebUI spaces DDIM's steps evenly over the model's timesteps and ignores the scheduler setting."
-backends = ["webui", "forge"]
+[[overrides]]
+backends = ["a1111", "forge", "reforge"]
+ignores = ["scheduler"]
 
-[[usage.notes]]
-id = "comfyui_is_euler"
-text = "ComfyUI's ddim runs the Euler sampler, so it gives the same results as euler."
+[[equivalents]]
+sampler = "euler"
 backends = ["comfyui"]

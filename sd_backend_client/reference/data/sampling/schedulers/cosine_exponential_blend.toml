@@ -14,17 +14,26 @@ sources = ["denofequity_extra_schedulers_readme", "denofequity_extra_schedulers"
 research_status = "verified"
 tier = "experimental"
 tier_sources = ["denofequity_extra_schedulers_readme"]
-category = "experimental"
+category = "noise_shaped"
 
 [names]
-forge = ["cosine-exponential blend", "Cosine-exponential Blend"]
+reforge = ["cosine-exponential blend", "Cosine-exponential Blend"]
+
+[[usage.settings]]
+id = "decay"
+label = "Exponential Decay"
+summary = "How fast the exponential part of the blend decays."
+type = "float"
+default = 0.9
+range = [0.1, 0.99]
+backends = { reforge = { name = "cosexpblend_exp_decay" } }
 
 [[usage.notes]]
 id = "reforge_last_step"
 text = "In reForge at the default decay of 0.9, the last noise level before zero is 90 percent of the highest, so one step does nearly all the denoising."
-backends = ["forge"]
+backends = ["reforge"]
 
 [[usage.notes]]
 id = "decay_range"
 text = "No value in reForge's 0.1 to 0.99 decay range gives the original's curve, which decays to the model's lowest noise level."
-backends = ["forge"]
+backends = ["reforge"]

@@ -11,10 +11,8 @@ including the step itself and the eta and noise settings, is shared with DPM++ 3
 sources = ["comfyui_k_sampling", "comfyui_samplers", "comfyui_custom_sampler_nodes", "comfyui_commit_gpu_sde", "comfyui_commit_3m_sde_gpu", "recorded_fixtures"]
 research_status = "verified"
 tier = "standard"
-family = "dpmpp_3m_sde"
-variant_of = "dpmpp_3m_sde"
-variant_kinds = ["gpu_noise"]
-category = "stochastic"
+family = "dpmpp_3m"
+variant_traits = ["sde", "gpu_noise"]
 convergent = false
 model_calls_per_step = 1
 
@@ -24,22 +22,23 @@ year = 2023
 
 [names]
 comfyui = ["dpmpp_3m_sde_gpu"]
+comfyui_nodes = ["SamplerDPMPP_3M_SDE"]
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 makes the sampler deterministic."
-names = { comfyui = "eta" }
 type = "float"
 default = 1.0
+backends = { comfyui = { name = "eta", node = "SamplerDPMPP_3M_SDE" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { comfyui = "s_noise" }
 type = "float"
 default = 1.0
+backends = { comfyui = { name = "s_noise", node = "SamplerDPMPP_3M_SDE" } }
 
 [[usage.notes]]
 id = "custom_node_default"

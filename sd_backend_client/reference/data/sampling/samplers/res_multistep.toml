@@ -18,7 +18,6 @@ open_questions = [
 ]
 tier = "standard"
 family = "res_multistep"
-category = "multistep"
 convergent = true
 model_calls_per_step = 1
 
@@ -27,10 +26,10 @@ source = "res_paper"
 year = 2023
 
 [names]
-forge = ["Res Multistep", "res_multistep", "RES Multistep"]
+reforge = ["res_multistep", "RES Multistep"]
+forge_neo = ["Res Multistep", "res_multistep"]
 comfyui = ["res_multistep"]
 
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+[[overrides]]
+backends = ["reforge"]
+automatic_scheduler = "normal"

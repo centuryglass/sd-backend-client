@@ -1,0 +1,143 @@
+# Sampler families, keyed by family id: the group header and solver category each family's records share.
+
+# See README.md, "Records and variants".
+
+[cfgpp_ud10_ab]
+label = "CFG++ UD10 AB"
+category = "multistep"
+
+[custom_sampler]
+label = "Custom Sampler"
+category = "dispatcher"
+
+[ddim]
+label = "DDIM"
+category = "first_order"
+
+[ddpm]
+label = "DDPM"
+category = "first_order"
+
+[deis]
+label = "DEIS"
+category = "multistep"
+
+[dpm_2]
+label = "DPM2"
+category = "single_step"
+
+[dpm_adaptive]
+label = "DPM Adaptive"
+category = "adaptive"
+
+[dpm_fast]
+label = "DPM Fast"
+category = "single_step"
+
+[dpmpp_2m]
+label = "DPM++ 2M"
+category = "multistep"
+
+[dpmpp_2s_ancestral]
+label = "DPM++ 2S Ancestral"
+category = "single_step"
+
+[dpmpp_3m]
+label = "DPM++ 3M"
+category = "multistep"
+
+[dpmpp_sde]
+label = "DPM++ SDE"
+category = "single_step"
+
+[er_sde]
+label = "ER SDE"
+category = "multistep"
+
+[euler]
+label = "Euler"
+category = "first_order"
+
+[exp_heun_2_x0]
+label = "EXP Heun 2 x0"
+category = "single_step"
+
+[gradient_estimation]
+label = "Gradient Estimation"
+category = "multistep"
+
+[heun]
+label = "Heun"
+category = "single_step"
+
+[heunpp2]
+label = "Heun++ 2"
+category = "single_step"
+
+[ipndm]
+label = "IPNDM"
+category = "multistep"
+
+[kohaku_lonyu_yog]
+label = "Kohaku LoNyu Yog"
+category = "single_step"
+
+[lcm]
+label = "LCM"
+category = "first_order"
+
+[lms]
+label = "LMS"
+category = "multistep"
+
+[ode_adaptive_heun]
+label = "ODE Adaptive Heun"
+category = "adaptive"
+
+[ode_bosh3]
+label = "ODE Bosh3"
+category = "adaptive"
+
+[ode_custom]
+label = "ODE Custom"
+category = "adaptive"
+
+[ode_dopri5]
+label = "ODE Dopri5"
+category = "adaptive"
+
+[ode_fehlberg2]
+label = "ODE Fehlberg2"
+category = "adaptive"
+
+[plms]
+label = "PLMS"
+category = "multistep"
+
+[res_multistep]
+label = "RES Multistep"
+category = "multistep"
+
+[res_solver]
+label = "RES Solver"
+category = "single_step"
+
+[restart]
+label = "Restart"
+category = "single_step"
+
+[sa_solver]
+label = "SA-Solver"
+category = "multistep"
+
+[seeds_2]
+label = "SEEDS 2"
+category = "single_step"
+
+[seeds_3]
+label = "SEEDS 3"
+category = "single_step"
+
+[uni_pc]
+label = "UniPC"
+category = "multistep"

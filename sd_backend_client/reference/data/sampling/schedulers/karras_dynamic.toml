@@ -16,12 +16,16 @@ open_questions = [
 ]
 tier = "experimental"
 tier_sources = ["denofequity_extra_schedulers_readme"]
-category = "experimental"
+category = "noise_shaped"
 
 [names]
-forge = ["karras dynamic", "Karras Dynamic"]
+reforge = ["karras dynamic", "Karras Dynamic"]
 
-[[usage.notes]]
-id = "base_rho"
-text = "reForge's Karras Dynamic base rho setting, 7 by default, ranges from 1 to 20."
-backends = ["forge"]
+[[usage.settings]]
+id = "rho"
+label = "Base Rho"
+summary = "The rho the schedule starts from."
+type = "float"
+default = 7.0
+range = [1.0, 20.0]
+backends = { reforge = { name = "karras_dynamic_rho" } }

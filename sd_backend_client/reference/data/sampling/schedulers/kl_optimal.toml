@@ -26,8 +26,10 @@ source = "a1111_pr_kl_optimal"
 year = 2024
 
 [names]
-webui = ["kl_optimal", "KL Optimal"]
+a1111 = ["kl_optimal", "KL Optimal"]
 forge = ["kl_optimal", "KL Optimal"]
+reforge = ["kl_optimal", "KL Optimal"]
+forge_neo = ["kl_optimal", "KL Optimal"]
 comfyui = ["kl_optimal"]
 
 [[usage.notes]]
@@ -37,4 +39,4 @@ text = "Its WebUI author found zero-terminal-SNR models gave black borders on so
 [[usage.notes]]
 id = "webui_ends_at_sigma_min"
 text = "The WebUIs' KL Optimal ends at the model's lowest noise level rather than zero."
-backends = ["webui", "forge"]
+backends = ["webui"]

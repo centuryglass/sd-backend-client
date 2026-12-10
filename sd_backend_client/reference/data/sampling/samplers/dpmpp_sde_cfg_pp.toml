@@ -17,9 +17,7 @@ open_questions = [
 ]
 tier = "standard"
 family = "dpmpp_sde"
-variant_of = "dpmpp_sde"
-variant_kinds = ["cfg_pp"]
-category = "stochastic"
+variant_traits = ["cfg_pp"]
 convergent = false
 model_calls_per_step = 2
 
@@ -28,40 +26,33 @@ source = "reforge_commit_cfgpp_samplers"
 year = 2024
 
 [names]
-forge = ["DPM++ SDE CFG++", "dpmpp_sde_cfg_pp"]
+reforge = ["DPM++ SDE CFG++", "dpmpp_sde_cfg_pp"]
 
 [usage]
 cfg = { max = 2.0 }
+automatic_scheduler = "normal"
+shared_notes = ["cfg_pp_scale"]
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
-names = { forge = "dpmpp_sde_cfg_pp_eta" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "dpmpp_sde_cfg_pp_eta" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { forge = "dpmpp_sde_cfg_pp_s_noise" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "dpmpp_sde_cfg_pp_s_noise" } }
 
 [[usage.settings]]
 id = "r"
 label = "Midpoint Ratio"
 summary = "Where along each step the second model call is made."
-names = { forge = "dpmpp_sde_cfg_pp_r" }
 type = "float"
 default = 0.5
-
-[[usage.notes]]
-id = "cfg_scale"
-text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+backends = { reforge = { name = "dpmpp_sde_cfg_pp_r" } }

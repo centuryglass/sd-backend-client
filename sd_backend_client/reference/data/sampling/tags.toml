@@ -20,6 +20,12 @@ summary = "Works only with a distilled model or LoRA, such as LCM, TCD, Lightnin
 applies_to = ["sampler", "scheduler"]
 derived = true
 
+[for_distilled_models]
+label = "For Distilled Models"
+summary = "Named or tuned for distilled models such as Turbo, though it runs on others."
+applies_to = ["sampler", "scheduler"]
+derived = true
+
 [needs_flow_model]
 label = "Needs a Flow Model"
 summary = "Made for rectified-flow models such as SD3 and Flux."

@@ -14,9 +14,7 @@ sources = ["cfgpp_paper", "comfyui_k_sampling", "comfyui_custom_sampler_nodes", 
 research_status = "verified"
 tier = "standard"
 family = "res_multistep"
-variant_of = "res_multistep_ancestral"
-variant_kinds = ["cfg_pp"]
-category = "stochastic"
+variant_traits = ["ancestral", "cfg_pp"]
 convergent = false
 model_calls_per_step = 1
 
@@ -25,36 +23,19 @@ source = "comfyui_pr_res_multistep_ancestral"
 year = 2025
 
 [names]
-forge = ["RES Multistep Ancestral CFG++", "res_multistep_ancestral_cfg_pp"]
+reforge = ["RES Multistep Ancestral CFG++", "res_multistep_ancestral_cfg_pp"]
 comfyui = ["res_multistep_ancestral_cfg_pp"]
 
 [usage]
 cfg = { max = 2.0 }
+automatic_scheduler = "normal"
+shared_notes = ["cfg_pp_scale"]
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 turns it into RES Multistep CFG++."
-names = { forge = "eta_ancestral" }
 type = "float"
 default = 1.0
 range = [0.0, 1.0]
-
-[[usage.notes]]
-id = "cfg_scale"
-text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
-
-[[usage.notes]]
-id = "comfyui_eta"
-text = "ComfyUI runs it at eta 1, and no ComfyUI node changes its eta."
-backends = ["comfyui"]
-
-[[usage.notes]]
-id = "reforge_eta"
-text = "reForge reads this sampler's eta from the shared eta setting for k-diffusion samplers, eta_ancestral."
-backends = ["forge"]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+backends = { reforge = { name = "eta_ancestral", shared = true }, comfyui = {} }

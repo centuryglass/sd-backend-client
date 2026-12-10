@@ -18,7 +18,6 @@ open_questions = [
 ]
 tier = "standard"
 family = "er_sde"
-category = "stochastic"
 convergent = false
 model_calls_per_step = 1
 
@@ -27,56 +26,52 @@ source = "er_sde_paper"
 year = 2023
 
 [names]
-forge = ["ER SDE", "er_sde"]
+reforge = ["ER SDE"]
+forge_neo = ["ER SDE", "er_sde"]
 comfyui = ["er_sde"]
+comfyui_nodes = ["SamplerER_SDE"]
 
 [[usage.settings]]
 id = "solver_type"
 label = "Solver Type"
 summary = "The noise scaling: the paper's ER-SDE default, a plain reverse-time SDE, or a deterministic ODE."
-names = { comfyui = "solver_type" }
 type = "enum"
 default = "ER-SDE"
 choices = ["ER-SDE", "Reverse-time SDE", "ODE"]
+backends = { comfyui = { name = "solver_type", node = "SamplerER_SDE" } }
 
 [[usage.settings]]
 id = "max_stage"
 label = "Max Stage"
 summary = "How many earlier predictions each step draws on, up to 3."
-names = { comfyui = "max_stage" }
 type = "int"
 default = 3
 range = [1.0, 3.0]
+backends = { comfyui = { name = "max_stage", node = "SamplerER_SDE" } }
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "Strength of the added noise; 0 makes the sampler deterministic."
-names = { comfyui = "eta" }
 type = "float"
 default = 1.0
 range = [0.0, 10.0]
+backends = { comfyui = { name = "eta", node = "SamplerER_SDE" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { comfyui = "s_noise" }
 type = "float"
 default = 1.0
 range = [0.0, 100.0]
-
-[[usage.notes]]
-id = "custom_node"
-text = "Only ComfyUI's SamplerER_SDE node exposes its settings; the KSampler and the Forge-family WebUIs run the defaults."
-backends = ["comfyui"]
+backends = { comfyui = { name = "s_noise", node = "SamplerER_SDE" } }
 
 [[usage.notes]]
 id = "large_eta"
 text = "ComfyUI's SamplerER_SDE node warns that a large eta may give invalid outputs; lower it if that happens."
 backends = ["comfyui"]
 
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+[[overrides]]
+backends = ["reforge"]
+automatic_scheduler = "normal"

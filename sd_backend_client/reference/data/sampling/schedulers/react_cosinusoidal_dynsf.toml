@@ -16,16 +16,20 @@ open_questions = [
 ]
 tier = "experimental"
 tier_sources = ["reforge_pr_yoinked_samplers"]
-category = "experimental"
+category = "noise_shaped"
 
 [origin]
 source = "reforge_pr_yoinked_samplers"
 year = 2024
 
 [names]
-forge = ["react_cosinusoidal_dynsf", "React Cosinusoidal DynSF"]
+reforge = ["react_cosinusoidal_dynsf", "React Cosinusoidal DynSF"]
 
-[[usage.notes]]
+[[usage.settings]]
 id = "factor"
-text = "reForge's React Cosinusoidal DynSF factor setting, 2.15 by default, ranges from 0.1 to 10."
-backends = ["forge"]
+label = "Factor"
+summary = "Shapes the cosine curve."
+type = "float"
+default = 2.15
+range = [0.1, 10.0]
+backends = { reforge = { name = "react_cosinusoidal_dynsf_factor" } }

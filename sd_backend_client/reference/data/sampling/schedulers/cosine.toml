@@ -15,12 +15,16 @@ open_questions = [
 ]
 tier = "experimental"
 tier_sources = ["denofequity_extra_schedulers_readme"]
-category = "experimental"
+category = "noise_shaped"
 
 [names]
-forge = ["cosine", "Cosine"]
+reforge = ["cosine", "Cosine"]
 
-[[usage.notes]]
+[[usage.settings]]
 id = "scale_factor"
-text = "reForge's Cosine scale factor setting, from 0.1 to 5, multiplies every noise level."
-backends = ["forge"]
+label = "Scale Factor"
+summary = "Multiplies every noise level."
+type = "float"
+default = 1.0
+range = [0.1, 5.0]
+backends = { reforge = { name = "cosine_sf_factor" } }

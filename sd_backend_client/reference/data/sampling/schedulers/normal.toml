@@ -20,11 +20,8 @@ source = "comfyui_commit_initial"
 year = 2023
 
 [names]
-webui = ["normal", "Normal"]
+a1111 = ["normal", "Normal"]
 forge = ["normal", "Normal"]
+reforge = ["normal", "Normal"]
+forge_neo = ["normal", "Normal"]
 comfyui = ["normal"]
-
-[[usage.notes]]
-id = "automatic_fallback"
-text = "Forge Neo uses Normal on Automatic for samplers with no default on models other than SD1.5 and SDXL, and reForge's ComfyUI-style samplers use it on Automatic."
-backends = ["forge"]

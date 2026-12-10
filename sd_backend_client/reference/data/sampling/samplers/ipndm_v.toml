@@ -17,26 +17,20 @@ open_questions = [
 ]
 tier = "standard"
 family = "ipndm"
-variant_of = "ipndm"
-variant_kinds = ["other"]
-category = "multistep"
+variant_traits = ["variable_step"]
 convergent = true
 model_calls_per_step = 1
 
 [names]
 forge = ["IPNDM_V", "ipndm_v"]
+reforge = ["IPNDM_V", "ipndm_v"]
 comfyui = ["ipndm_v"]
 
 [[usage.settings]]
 id = "max_order"
 label = "Max Order"
 summary = "How many model readings each step draws on."
-names = { forge = "ipndm_v_max_order" }
 type = "int"
 default = 4
 range = [1.0, 4.0]
-
-[[usage.notes]]
-id = "reforge_settings"
-text = "Only reForge exposes the max order; the other backends fix it at 4."
-backends = ["forge"]
+backends = { reforge = { name = "ipndm_v_max_order" }, forge = {}, comfyui = {} }

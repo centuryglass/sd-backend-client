@@ -16,9 +16,7 @@ research_status = "verified"
 tier = "standard"
 base_models = ["sd15"]
 family = "euler"
-variant_of = "euler"
-variant_kinds = ["ancestral"]
-category = "stochastic"
+variant_traits = ["ancestral"]
 convergent = false
 model_calls_per_step = 1
 
@@ -27,27 +25,30 @@ source = "kdiff_commit_ancestral"
 year = 2022
 
 [names]
-webui = ["Euler a", "k_euler_a", "k_euler_ancestral"]
+a1111 = ["Euler a", "k_euler_a", "k_euler_ancestral"]
 forge = ["Euler a", "k_euler_a", "k_euler_ancestral"]
+reforge = ["Euler a", "k_euler_a", "k_euler_ancestral"]
+forge_neo = ["Euler a", "k_euler_a", "k_euler_ancestral"]
 comfyui = ["euler_ancestral"]
+comfyui_nodes = ["SamplerEulerAncestral"]
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 turns it into Euler."
-names = { webui = "eta_ancestral", forge = "eta_ancestral", comfyui = "eta" }
 type = "float"
 default = 1.0
+backends = { webui = { name = "eta_ancestral", shared = true }, comfyui = { name = "eta", node = "SamplerEulerAncestral" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { comfyui = "s_noise" }
 type = "float"
 default = 1.0
+backends = { comfyui = { name = "s_noise", node = "SamplerEulerAncestral" } }
 
 [[usage.notes]]
 id = "flow_models"
 text = "ComfyUI and Forge Neo run Euler a in its rectified-flow form on flow models such as Flux and SD3, and Forge does so on Flux."
-backends = ["comfyui", "forge"]
+backends = ["comfyui", "forge", "forge_neo"]

@@ -13,9 +13,7 @@ sources = ["sa_solver_paper", "comfyui_k_sampling", "comfyui_custom_sampler_node
 research_status = "verified"
 tier = "standard"
 family = "sa_solver"
-variant_of = "sa_solver"
-variant_kinds = ["other"]
-category = "stochastic"
+variant_traits = ["pece"]
 convergent = false
 model_calls_per_step = 2
 
@@ -24,15 +22,14 @@ source = "comfyui_pr_sa_solver"
 year = 2025
 
 [names]
-forge = ["SA-Solver-Pece"]
+reforge = ["SA-Solver-Pece"]
 comfyui = ["sa_solver_pece"]
+comfyui_nodes = ["SamplerSASolver"]
 
-[[usage.notes]]
-id = "custom_node"
-text = "ComfyUI's SamplerSASolver node runs this form with use_pece on, and exposes the rest of SA-Solver's settings."
+[usage]
+automatic_scheduler = "normal"
+
+[[equivalents]]
+sampler = "sa_solver"
+settings = { use_pece = true }
 backends = ["comfyui"]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]

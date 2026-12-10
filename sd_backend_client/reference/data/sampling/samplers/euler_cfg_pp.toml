@@ -16,9 +16,7 @@ research_status = "verified"
 tier = "standard"
 base_models = ["sd15", "sdxl"]
 family = "euler"
-variant_of = "euler"
-variant_kinds = ["cfg_pp"]
-category = "first_order"
+variant_traits = ["cfg_pp"]
 convergent = true
 model_calls_per_step = 1
 
@@ -27,17 +25,14 @@ source = "comfyui_commit_cfgpp"
 year = 2024
 
 [names]
-forge = ["Euler CFG++", "euler_cfg_pp"]
+reforge = ["Euler CFG++", "euler_cfg_pp"]
+forge_neo = ["Euler CFG++", "euler_cfg_pp"]
 comfyui = ["euler_cfg_pp"]
 
 [usage]
 cfg = { max = 2.0 }
+shared_notes = ["cfg_pp_scale"]
 
-[[usage.notes]]
-id = "cfg_scale"
-text = "Use a CFG scale near 1: the CFG++ authors' range of 0 to 1 does about what a regular CFG scale of 1 to 12.5 does."
-
-[[usage.notes]]
-id = "neo_cfg_warning"
-text = "Forge Neo recommends a CFG scale of 1 to 2 with its CFG++ samplers and logs a warning above 2."
-backends = ["forge"]
+[[overrides]]
+backends = ["forge_neo"]
+cfg = { min = 1.0, max = 2.0 }

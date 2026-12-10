@@ -23,8 +23,10 @@ source = "comfyui_commit_ddim"
 year = 2023
 
 [names]
-webui = ["ddim", "DDIM"]
+a1111 = ["ddim", "DDIM"]
 forge = ["ddim", "DDIM"]
+reforge = ["ddim", "DDIM"]
+forge_neo = ["ddim", "DDIM"]
 comfyui = ["ddim_uniform"]
 
 [[usage.notes]]

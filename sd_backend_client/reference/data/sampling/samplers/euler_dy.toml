@@ -19,9 +19,7 @@ open_questions = [
 tier = "standard"
 base_models = ["sd15", "sdxl"]
 family = "euler"
-variant_of = "euler"
-variant_kinds = ["other"]
-category = "stochastic"
+variant_traits = ["dy_steps"]
 convergent = false
 model_calls_per_step = 1
 
@@ -30,25 +28,25 @@ source = "koishi_smea_dyn_readme"
 year = 2024
 
 [names]
-forge = ["Euler Dy", "k_euler_dy"]
+reforge = ["Euler Dy", "k_euler_dy"]
 
 [[usage.settings]]
 id = "s_churn"
 label = "Sigma Churn"
 summary = "Extra noise added at each step; it can only raise the noise above the built-in amount."
-names = { forge = "euler_dy_s_churn" }
 type = "float"
 default = 0.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "euler_dy_s_churn" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { forge = "euler_dy_s_noise" }
 type = "float"
 default = 1.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "euler_dy_s_noise" } }
 
 [[usage.notes]]
 id = "sdxl_low_res_training"

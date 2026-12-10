@@ -25,9 +25,28 @@ source = "beta_sampling_paper"
 year = 2024
 
 [names]
-webui = ["beta", "Beta"]
+a1111 = ["beta", "Beta"]
 forge = ["beta", "Beta"]
+reforge = ["beta", "Beta"]
+forge_neo = ["beta", "Beta"]
 comfyui = ["beta"]
+comfyui_nodes = ["BetaSamplingScheduler"]
+
+[[usage.settings]]
+id = "alpha"
+label = "Alpha"
+summary = "How strongly steps cluster at the noisy start of denoising."
+type = "float"
+default = 0.6
+backends = { a1111 = { name = "beta_dist_alpha", range = [0.01, 1.0] }, forge = { name = "beta_dist_alpha" }, reforge = { name = "beta_dist_alpha", range = [0.01, 2.0] }, forge_neo = { name = "beta_dist_alpha", range = [0.01, 2.0] }, comfyui = { name = "alpha", node = "BetaSamplingScheduler" } }
+
+[[usage.settings]]
+id = "beta"
+label = "Beta"
+summary = "How strongly steps cluster at the low-noise end of denoising."
+type = "float"
+default = 0.6
+backends = { a1111 = { name = "beta_dist_beta", range = [0.01, 1.0] }, forge = { name = "beta_dist_beta" }, reforge = { name = "beta_dist_beta", range = [0.01, 2.0] }, forge_neo = { name = "beta_dist_beta", range = [0.01, 2.0] }, comfyui = { name = "beta", node = "BetaSamplingScheduler" } }
 
 [[usage.notes]]
 id = "step_count"
@@ -36,14 +55,4 @@ text = "Its WebUI author found it worse than other schedulers at 10 steps or few
 [[usage.notes]]
 id = "a1111_spacing"
 text = "A1111 and Forge spread Beta's steps linearly between the lowest and highest noise levels, so they give different noise levels from ComfyUI, reForge and Forge Neo."
-backends = ["webui", "forge"]
-
-[[usage.notes]]
-id = "webui_settings"
-text = "The Beta alpha and beta settings default to 0.6; A1111 allows 0.01 to 1, and reForge and Forge Neo up to 2."
-backends = ["webui", "forge"]
-
-[[usage.notes]]
-id = "comfyui_settings"
-text = "ComfyUI's KSampler uses alpha and beta of 0.6; the BetaSamplingScheduler node lets you change both."
-backends = ["comfyui"]
+backends = ["a1111", "forge"]

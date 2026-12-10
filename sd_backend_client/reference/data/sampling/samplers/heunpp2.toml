@@ -17,7 +17,6 @@ open_questions = [
 ]
 tier = "standard"
 family = "heunpp2"
-category = "single_step"
 convergent = true
 model_calls_per_step = 3
 
@@ -27,34 +26,35 @@ year = 2023
 
 [names]
 forge = ["HeunPP2", "heunpp2"]
+reforge = ["HeunPP2", "heunpp2"]
 comfyui = ["heunpp2"]
 
 [[usage.settings]]
 id = "s_churn"
 label = "Sigma Churn"
 summary = "Adds noise back at each step; 0 keeps the sampler deterministic."
-names = { forge = "heunpp2_s_churn" }
 type = "float"
 default = 0.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "heunpp2_s_churn" }, forge = {}, comfyui = {} }
 
 [[usage.settings]]
 id = "s_tmin"
 label = "Sigma Tmin"
 summary = "The lowest noise level at which churn applies."
-names = { forge = "heunpp2_s_tmin" }
 type = "float"
 default = 0.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "heunpp2_s_tmin" }, forge = {}, comfyui = {} }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise churn adds."
-names = { forge = "heunpp2_s_noise" }
 type = "float"
 default = 1.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "heunpp2_s_noise" }, forge = {}, comfyui = {} }
 
 [[usage.notes]]
 id = "step_range"
@@ -64,12 +64,6 @@ text = "Its author says 10 to 20 steps are enough in most cases, and that above 
 id = "last_steps"
 text = "The last two steps make fewer model calls: two for the second-to-last and one for the last."
 
-[[usage.notes]]
-id = "reforge_settings"
-text = "Only reForge exposes its churn settings; ComfyUI and Forge run it with churn off."
-backends = ["forge"]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+[[overrides]]
+backends = ["reforge"]
+automatic_scheduler = "normal"

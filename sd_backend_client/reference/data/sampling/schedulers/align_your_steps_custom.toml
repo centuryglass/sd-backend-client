@@ -13,9 +13,9 @@ tier = "standard"
 category = "model_tuned"
 
 [names]
-forge = ["align_your_steps_custom", "Align Your Steps Custom"]
+reforge = ["align_your_steps_custom", "Align Your Steps Custom"]
 
 [[usage.notes]]
 id = "setting"
 text = "Set the list in reForge's settings, under Align Your Steps Custom - sigma values."
-backends = ["forge"]
+backends = ["reforge"]

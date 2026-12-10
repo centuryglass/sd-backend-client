@@ -16,9 +16,7 @@ research_status = "verified"
 tier = "standard"
 base_models = ["sd3", "flux"]
 family = "dpmpp_2s_ancestral"
-variant_of = "dpmpp_2s_ancestral"
-variant_kinds = ["rectified_flow"]
-category = "stochastic"
+variant_traits = ["rectified_flow"]
 convergent = false
 model_calls_per_step = 2
 
@@ -27,7 +25,8 @@ source = "comfyui_commit_dpmpp_2s_ancestral_rf"
 year = 2024
 
 [names]
-forge = ["DPM++ 2s a RF", "sample_dpmpp_2s_ancestral_RF", "DPM++ 2S Ancestral Comfy RF"]
+reforge = ["sample_dpmpp_2s_ancestral_RF", "DPM++ 2S Ancestral Comfy RF"]
+forge_neo = ["DPM++ 2s a RF", "sample_dpmpp_2s_ancestral_RF"]
 
 [usage]
 requires = "flow"
@@ -36,11 +35,10 @@ requires = "flow"
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
-names = { forge = "eta_ancestral" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "eta_ancestral", shared = true }, forge_neo = { name = "eta_ancestral", shared = true } }
 
 [[usage.notes]]
 id = "same_code"
 text = "Forge Neo's DPM++ 2s a RF and reForge's DPM++ 2S Ancestral Comfy RF run the same ComfyUI code."
-backends = ["forge"]

@@ -15,16 +15,20 @@ open_questions = [
 ]
 tier = "experimental"
 tier_sources = ["reforge_pr_yoinked_samplers"]
-category = "experimental"
+category = "noise_shaped"
 
 [origin]
 source = "reforge_pr_yoinked_samplers"
 year = 2024
 
 [names]
-forge = ["sinusoidal_sf", "Sinusoidal SF"]
+reforge = ["sinusoidal_sf", "Sinusoidal SF"]
 
-[[usage.notes]]
+[[usage.settings]]
 id = "factor"
-text = "reForge's Sinusoidal SF factor setting, 3.5 by default, ranges from 0.1 to 10."
-backends = ["forge"]
+label = "Factor"
+summary = "Shapes the sinusoidal curve."
+type = "float"
+default = 3.5
+range = [0.1, 10.0]
+backends = { reforge = { name = "sinusoidal_sf_factor" } }

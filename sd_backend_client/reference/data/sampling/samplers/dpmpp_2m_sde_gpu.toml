@@ -12,9 +12,7 @@ sources = ["comfyui_k_sampling", "comfyui_samplers", "comfyui_custom_sampler_nod
 research_status = "verified"
 tier = "standard"
 family = "dpmpp_2m"
-variant_of = "dpmpp_2m_sde"
-variant_kinds = ["gpu_noise"]
-category = "stochastic"
+variant_traits = ["sde", "gpu_noise"]
 convergent = false
 model_calls_per_step = 1
 
@@ -24,22 +22,23 @@ year = 2023
 
 [names]
 comfyui = ["dpmpp_2m_sde_gpu"]
+comfyui_nodes = ["SamplerDPMPP_2M_SDE"]
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 turns it into DPM++ 2M."
-names = { comfyui = "eta" }
 type = "float"
 default = 1.0
+backends = { comfyui = { name = "eta", node = "SamplerDPMPP_2M_SDE" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { comfyui = "s_noise" }
 type = "float"
 default = 1.0
+backends = { comfyui = { name = "s_noise", node = "SamplerDPMPP_2M_SDE" } }
 
 [[usage.notes]]
 id = "custom_node_default"

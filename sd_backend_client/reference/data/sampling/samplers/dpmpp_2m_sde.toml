@@ -13,9 +13,7 @@ sources = ["kdiff_sampling", "kdiff_commit_dpmpp_2m_sde", "comfyui_k_sampling", 
 research_status = "verified"
 tier = "standard"
 family = "dpmpp_2m"
-variant_of = "dpmpp_2m"
-variant_kinds = ["sde"]
-category = "stochastic"
+variant_traits = ["sde"]
 convergent = false
 model_calls_per_step = 1
 
@@ -24,31 +22,28 @@ source = "kdiff_commit_dpmpp_2m_sde"
 year = 2023
 
 [names]
-webui = ["DPM++ 2M SDE", "k_dpmpp_2m_sde"]
+a1111 = ["DPM++ 2M SDE", "k_dpmpp_2m_sde"]
 forge = ["DPM++ 2M SDE", "k_dpmpp_2m_sde"]
+reforge = ["DPM++ 2M SDE", "k_dpmpp_2m_sde"]
+forge_neo = ["DPM++ 2M SDE", "k_dpmpp_2m_sde"]
 comfyui = ["dpmpp_2m_sde"]
+comfyui_nodes = ["SamplerDPMPP_2M_SDE"]
+
+[usage]
+automatic_scheduler = "exponential"
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 turns it into DPM++ 2M."
-names = { webui = "eta_ancestral", forge = "eta_ancestral", comfyui = "eta" }
 type = "float"
 default = 1.0
+backends = { webui = { name = "eta_ancestral", shared = true }, comfyui = { name = "eta", node = "SamplerDPMPP_2M_SDE" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { webui = "s_noise", forge = "s_noise", comfyui = "s_noise" }
 type = "float"
 default = 1.0
-
-[[usage.notes]]
-id = "automatic_exponential"
-text = "With the scheduler on Automatic, the WebUI uses the Exponential schedule for DPM++ 2M SDE."
-backends = ["webui", "forge"]
-
-[[usage.suggested_schedulers]]
-id = "exponential"
-note = "Its author found Exponential gives better results than Karras with it; the WebUI's default."
+backends = { webui = { name = "s_noise", shared = true }, comfyui = { name = "s_noise", node = "SamplerDPMPP_2M_SDE" } }

@@ -14,14 +14,12 @@ research_status = "drafted"
 open_questions = [
     "The tier rests on an SD1.5 community comparison; confirm it holds for SDXL and flow models with a committed comparison grid.",
     "The UniPC paper finds bh2 better for guided sampling, which is how Stable Diffusion runs, yet every backend defaults to bh1; a comparison grid would show whether the default should be bh2.",
-    "A1111, Forge and reForge ignore the scheduler here but Forge Neo and ComfyUI honor it; `usage.ignores` can't be scoped to a backend (noted for #205).",
 ]
 tier = "recommended"
 tier_sources = ["sda_samplers_guide"]
 tags = ["low_step_counts"]
 base_models = ["sd15"]
 family = "uni_pc"
-category = "multistep"
 convergent = true
 model_calls_per_step = 1
 
@@ -30,47 +28,43 @@ source = "unipc_paper"
 year = 2023
 
 [names]
-webui = ["UniPC", "unipc"]
+a1111 = ["UniPC", "unipc"]
 forge = ["UniPC", "unipc"]
+reforge = ["UniPC", "unipc"]
+forge_neo = ["UniPC", "unipc"]
 comfyui = ["uni_pc"]
 
 [[usage.settings]]
 id = "variant"
 label = "Variant"
 summary = "The B(h) form: bh1 suits very few steps, bh2 suits guided sampling."
-names = { webui = "uni_pc_variant", forge = "uni_pc_variant" }
 type = "enum"
 default = "bh1"
 choices = ["bh1", "bh2", "vary_coeff"]
+backends = { a1111 = { name = "uni_pc_variant" }, forge = { name = "uni_pc_variant" }, reforge = { name = "uni_pc_variant" } }
 
 [[usage.settings]]
 id = "order"
 label = "Order"
 summary = "How many past steps each step draws on; must be below the step count."
-names = { webui = "uni_pc_order", forge = "uni_pc_order" }
 type = "int"
 default = 3
 range = [1.0, 50.0]
+backends = { a1111 = { name = "uni_pc_order" }, forge = { name = "uni_pc_order" }, reforge = { name = "uni_pc_order" } }
 
 [[usage.settings]]
 id = "skip_type"
 label = "Skip Type"
 summary = "How the WebUI spaces UniPC's steps, in place of the scheduler."
-names = { webui = "uni_pc_skip_type", forge = "uni_pc_skip_type" }
 type = "enum"
 default = "time_uniform"
 choices = ["time_uniform", "time_quadratic", "logSNR"]
-
-[[usage.notes]]
-id = "webui_ignores_scheduler"
-text = "A1111, Forge and reForge space UniPC's steps with the UniPC skip type setting and ignore the scheduler."
-backends = ["webui", "forge"]
-
-[[usage.notes]]
-id = "neo_uses_scheduler"
-text = "Forge Neo runs the same UniPC as ComfyUI, which follows the scheduler and ignores the variant, order and skip type settings."
-backends = ["forge"]
+backends = { a1111 = { name = "uni_pc_skip_type" }, forge = { name = "uni_pc_skip_type" }, reforge = { name = "uni_pc_skip_type" } }
 
 [[usage.notes]]
 id = "step_range"
 text = "A community guide suggests 20 to 30 steps."
+
+[[overrides]]
+backends = ["a1111", "forge", "reforge"]
+ignores = ["scheduler"]

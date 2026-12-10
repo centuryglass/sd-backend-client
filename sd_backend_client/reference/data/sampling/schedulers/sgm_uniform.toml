@@ -22,17 +22,11 @@ source = "comfyui_commit_sgm_uniform"
 year = 2023
 
 [names]
-webui = ["sgm_uniform", "SGM Uniform", "SGMUniform"]
+a1111 = ["sgm_uniform", "SGM Uniform", "SGMUniform"]
 forge = ["sgm_uniform", "SGM Uniform", "SGMUniform"]
+reforge = ["sgm_uniform", "SGM Uniform", "SGMUniform"]
+forge_neo = ["sgm_uniform", "SGM Uniform", "SGMUniform"]
 comfyui = ["sgm_uniform"]
-
-[[usage.suggested_samplers]]
-id = "euler"
-note = "The SDXL-Lightning card asks for Euler with SGM Uniform in ComfyUI, and ComfyUI's SD3.5 examples use the same pair."
-
-[[usage.suggested_samplers]]
-id = "lcm"
-note = "ComfyUI's LCM example suggests SGM Uniform or Simple with the LCM sampler."
 
 [[usage.notes]]
 id = "lightning"

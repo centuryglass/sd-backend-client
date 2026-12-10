@@ -20,7 +20,6 @@ open_questions = [
 tier = "standard"
 base_models = ["sd15"]
 family = "restart"
-category = "stochastic"
 convergent = false
 model_calls_per_step = 2
 
@@ -29,12 +28,13 @@ source = "restart_paper"
 year = 2023
 
 [names]
-webui = ["Restart", "restart"]
+a1111 = ["Restart", "restart"]
 forge = ["Restart", "restart"]
+reforge = ["Restart", "restart"]
+forge_neo = ["Restart", "restart"]
 
-[[usage.notes]]
-id = "automatic_karras"
-text = "With the scheduler on Automatic, the WebUI uses the Karras schedule for Restart."
+[usage]
+automatic_scheduler = "karras"
 
 [[usage.notes]]
 id = "below_20_steps"
@@ -47,7 +47,3 @@ text = "From 20 steps it replaces the chosen schedule with a Karras schedule bet
 [[usage.notes]]
 id = "last_step"
 text = "The last step makes one model call instead of two."
-
-[[usage.suggested_schedulers]]
-id = "karras"
-note = "The WebUI's default for this sampler."

@@ -15,51 +15,52 @@ research_status = "verified"
 tier = "experimental"
 tier_sources = ["koishi_smea_dyn_readme"]
 family = "kohaku_lonyu_yog"
-category = "experimental"
 convergent = false
 model_calls_per_step = 3
+average_model_calls_per_step = 2.0
 
 [origin]
 source = "koishi_smea_dyn_readme"
 year = 2024
 
 [names]
-forge = ["Kohaku LoNyu Yog", "Kohaku_LoNyu_Yog"]
+reforge = ["Kohaku_LoNyu_Yog"]
+forge_neo = ["Kohaku LoNyu Yog", "Kohaku_LoNyu_Yog"]
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step of the first half adds."
-names = { forge = "eta_ancestral" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "eta_ancestral", shared = true, ignored_names = ["kohaku_lonyu_yog_eta"] }, forge_neo = { name = "eta_ancestral", shared = true } }
 
 [[usage.settings]]
 id = "s_churn"
 label = "Sigma Churn"
 summary = "Extra noise added before each step; 0 adds none."
-names = { forge = "kohaku_lonyu_yog_s_churn" }
 type = "float"
 default = 0.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "kohaku_lonyu_yog_s_churn" }, forge_neo = {} }
 
 [[usage.settings]]
 id = "s_tmin"
 label = "Sigma Tmin"
 summary = "The lowest noise level at which churn applies."
-names = { forge = "kohaku_lonyu_yog_s_tmin" }
 type = "float"
 default = 0.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "kohaku_lonyu_yog_s_tmin" }, forge_neo = {} }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { forge = "kohaku_lonyu_yog_s_noise" }
 type = "float"
 default = 1.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "kohaku_lonyu_yog_s_noise" }, forge_neo = {} }
 
 [[usage.notes]]
 id = "step_count"
@@ -69,17 +70,6 @@ text = "Its author recommends 10 steps."
 id = "second_half"
 text = "Only the first half of the steps make three model calls; the rest make one."
 
-[[usage.notes]]
-id = "shared_eta"
-text = "reForge and Forge Neo pass their shared ancestral eta setting to this sampler, so reForge's own Kohaku eta setting has no effect."
-backends = ["forge"]
-
-[[usage.notes]]
-id = "neo_settings"
-text = "Only reForge exposes its churn and noise settings; Forge Neo runs it with churn off and noise scale 1."
-backends = ["forge"]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+[[overrides]]
+backends = ["reforge"]
+automatic_scheduler = "normal"

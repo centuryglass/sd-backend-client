@@ -16,9 +16,7 @@ research_status = "verified"
 tier = "standard"
 base_models = ["sd3", "flux"]
 family = "euler"
-variant_of = "euler_ancestral"
-variant_kinds = ["rectified_flow"]
-category = "stochastic"
+variant_traits = ["ancestral", "rectified_flow"]
 convergent = false
 model_calls_per_step = 1
 
@@ -27,20 +25,16 @@ source = "comfyui_commit_euler_ancestral_rf"
 year = 2024
 
 [names]
-forge = ["Euler A Comfy RF", "euler_ancestral_comfy_RF"]
+reforge = ["Euler A Comfy RF", "euler_ancestral_comfy_RF"]
 
 [usage]
 requires = "flow"
+automatic_scheduler = "normal"
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
-names = { forge = "eta_ancestral" }
 type = "float"
 default = 1.0
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+backends = { reforge = { name = "eta_ancestral", shared = true } }

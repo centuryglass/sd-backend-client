@@ -18,7 +18,6 @@ open_questions = [
 ]
 tier = "standard"
 family = "seeds_3"
-category = "stochastic"
 convergent = false
 model_calls_per_step = 3
 
@@ -27,33 +26,21 @@ source = "seeds_paper"
 year = 2023
 
 [names]
-forge = ["SEEDS 3 DP", "SEEDS_3"]
+reforge = ["SEEDS 3 DP", "SEEDS_3"]
 comfyui = ["seeds_3"]
+
+[usage]
+automatic_scheduler = "normal"
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "Strength of the added noise; 0 makes the sampler deterministic."
-names = { forge = "eta_ancestral" }
 type = "float"
 default = 1.0
 range = [0.0, 1.0]
+backends = { reforge = { name = "eta_ancestral", shared = true }, comfyui = {} }
 
 [[usage.notes]]
 id = "cfg_scale"
 text = "Its ComfyUI contributor suggests a lower CFG scale than the 4 used in their comparison."
-
-[[usage.notes]]
-id = "comfyui_settings"
-text = "ComfyUI runs it at eta 1, and no ComfyUI node changes its settings."
-backends = ["comfyui"]
-
-[[usage.notes]]
-id = "reforge_eta"
-text = "reForge reads this sampler's eta from the shared eta setting for k-diffusion samplers, eta_ancestral."
-backends = ["forge"]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]

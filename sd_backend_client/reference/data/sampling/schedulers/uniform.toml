@@ -20,8 +20,10 @@ source = "a1111_pr_scheduler_selection"
 year = 2024
 
 [names]
-webui = ["uniform", "Uniform"]
+a1111 = ["uniform", "Uniform"]
 forge = ["uniform", "Uniform"]
+reforge = ["uniform", "Uniform"]
+forge_neo = ["uniform", "Uniform"]
 
 [[usage.notes]]
 id = "same_as_normal"
@@ -30,4 +32,4 @@ text = "On SD1.5 and SDXL it gives the same noise levels as Normal."
 [[usage.notes]]
 id = "reforge_comfy_samplers"
 text = "reForge's ComfyUI-style samplers have no Uniform and run Normal in its place, which gives the same noise levels."
-backends = ["forge"]
+backends = ["reforge"]

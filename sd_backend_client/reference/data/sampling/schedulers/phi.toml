@@ -16,7 +16,7 @@ open_questions = [
 ]
 tier = "experimental"
 tier_sources = ["denofequity_extra_schedulers_readme"]
-category = "experimental"
+category = "noise_shaped"
 
 [names]
-forge = ["phi", "Phi"]
+reforge = ["phi", "Phi"]

@@ -18,7 +18,6 @@ open_questions = [
 ]
 tier = "standard"
 family = "sa_solver"
-category = "stochastic"
 convergent = false
 model_calls_per_step = 1
 
@@ -27,66 +26,65 @@ source = "sa_solver_paper"
 year = 2023
 
 [names]
-forge = ["SA-Solver"]
+reforge = ["SA-Solver"]
 comfyui = ["sa_solver"]
+comfyui_nodes = ["SamplerSASolver"]
+
+[usage]
+automatic_scheduler = "normal"
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "Strength of the added noise; 0 makes the sampler deterministic."
-names = { comfyui = "eta" }
 type = "float"
 default = 1.0
 range = [0.0, 10.0]
+backends = { comfyui = { name = "eta", node = "SamplerSASolver" } }
 
 [[usage.settings]]
 id = "sde_start_percent"
 label = "Noise Start"
 summary = "How far through the schedule noise starts being added."
-names = { comfyui = "sde_start_percent" }
 type = "float"
 default = 0.2
 range = [0.0, 1.0]
+backends = { comfyui = { name = "sde_start_percent", node = "SamplerSASolver" } }
 
 [[usage.settings]]
 id = "sde_end_percent"
 label = "Noise End"
 summary = "How far through the schedule noise stops being added."
-names = { comfyui = "sde_end_percent" }
 type = "float"
 default = 0.8
 range = [0.0, 1.0]
+backends = { comfyui = { name = "sde_end_percent", node = "SamplerSASolver" } }
 
 [[usage.settings]]
 id = "predictor_order"
 label = "Predictor Order"
 summary = "How many earlier predictions the predictor draws on."
-names = { comfyui = "predictor_order" }
 type = "int"
 default = 3
 range = [1.0, 6.0]
+backends = { comfyui = { name = "predictor_order", node = "SamplerSASolver" } }
 
 [[usage.settings]]
 id = "corrector_order"
 label = "Corrector Order"
 summary = "How many predictions the corrector draws on; 0 turns the corrector off."
-names = { comfyui = "corrector_order" }
 type = "int"
 default = 4
 range = [0.0, 6.0]
+backends = { comfyui = { name = "corrector_order", node = "SamplerSASolver" } }
 
 [[usage.settings]]
 id = "use_pece"
 label = "PECE Mode"
 summary = "Runs the model again on each corrected result, as SA-Solver PECE does."
-names = { comfyui = "use_pece" }
 type = "bool"
 default = false
-
-[[usage.notes]]
-id = "custom_node"
-text = "Only ComfyUI's SamplerSASolver node exposes its settings; the KSampler and reForge run the defaults."
-backends = ["comfyui"]
+backends = { comfyui = { name = "use_pece", node = "SamplerSASolver" } }
 
 [[usage.notes]]
 id = "noise_modes"
@@ -97,8 +95,3 @@ backends = ["comfyui"]
 id = "high_orders"
 text = "Its ComfyUI contributor found that higher orders may need smaller steps, full precision and PECE mode to stay stable."
 backends = ["comfyui"]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]

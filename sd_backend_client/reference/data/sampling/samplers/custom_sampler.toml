@@ -15,7 +15,6 @@ research_status = "verified"
 tier = "experimental"
 tier_sources = ["reforge_k_sampling"]
 family = "custom_sampler"
-category = "experimental"
 convergent = true
 model_calls_per_step = 1
 
@@ -24,16 +23,19 @@ source = "reforge_commit_custom_sampler"
 year = 2024
 
 [names]
-forge = ["Custom Sampler", "custom_sampler"]
+reforge = ["Custom Sampler", "custom_sampler"]
+
+[usage]
+automatic_scheduler = "normal"
 
 [[usage.settings]]
 id = "sampler_name"
 label = "Sampler"
 summary = "The sampler to run."
-names = { forge = "custom_sampler_name" }
 type = "enum"
 default = "euler_comfy"
 choices = ["euler_comfy", "euler_ancestral_comfy", "euler_a2", "heun_comfy", "dpmpp_2s_ancestral_comfy", "dpmpp_sde_comfy", "dpmpp_2m_comfy", "dpmpp_2m_sde_comfy", "dpmpp_3m_sde_comfy", "euler_ancestral_turbo", "dpmpp_2m_turbo", "dpmpp_2m_sde_turbo", "ddpm", "heunpp2", "ipndm", "ipndm_v", "deis", "euler_cfg_pp", "euler_ancestral_cfg_pp", "sample_euler_ancestral_RF", "dpmpp_2s_ancestral_cfg_pp", "sample_dpmpp_2s_ancestral_RF", "dpmpp_2s_ancestral_cfg_pp_dyn", "dpmpp_2s_ancestral_cfg_pp_intern", "dpmpp_sde_cfg_pp", "dpmpp_2m_cfg_pp", "dpmpp_3m_sde_cfg_pp", "dpmpp_2m_dy", "dpmpp_3m_dy", "dpmpp_3m_sde_dy", "euler_dy_cfg_pp", "euler_smea_dy_cfg_pp", "euler_ancestral_dy_cfg_pp", "dpmpp_2m_dy_cfg_pp", "clyb_4m_sde_momentumized", "res_solver", "kohaku_lonyu_yog_cfg_pp"]
+backends = { reforge = { name = "custom_sampler_name" } }
 
 [[usage.notes]]
 id = "most_choices_fail"
@@ -46,7 +48,3 @@ text = "None of the working choices receives its eta, noise scale, solver type, 
 [[usage.notes]]
 id = "traits_follow_choice"
 text = "Its noise, cost per step and other traits are those of the chosen sampler; the record gives Euler Comfy's, the default."
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."

@@ -13,7 +13,6 @@ sources = ["edm_paper", "kdiff_sampling", "comfyui_k_sampling", "a1111_samplers_
 research_status = "verified"
 tier = "standard"
 family = "heun"
-category = "single_step"
 convergent = true
 model_calls_per_step = 2
 
@@ -22,15 +21,17 @@ source = "edm_paper"
 year = 2022
 
 [names]
-webui = ["Heun", "k_heun"]
+a1111 = ["Heun", "k_heun"]
 forge = ["Heun", "k_heun"]
+reforge = ["Heun", "k_heun"]
+forge_neo = ["Heun", "k_heun"]
 comfyui = ["heun"]
 
 [[usage.settings]]
 id = "s_churn"
 label = "Sigma Churn"
 summary = "Adds noise back at each step; 0 keeps the sampler deterministic."
-names = { webui = "s_churn", forge = "s_churn" }
 type = "float"
 default = 0.0
 range = [0.0, 100.0]
+backends = { webui = { name = "s_churn", shared = true } }

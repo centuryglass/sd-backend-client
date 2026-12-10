@@ -20,9 +20,7 @@ open_questions = [
 tier = "standard"
 base_models = ["sd2", "sdxl"]
 family = "euler"
-variant_of = "euler_ancestral"
-variant_kinds = ["distilled"]
-category = "distilled"
+variant_traits = ["ancestral", "turbo_schedule"]
 convergent = false
 model_calls_per_step = 1
 
@@ -31,32 +29,34 @@ source = "forge_commit_euler_a_turbo"
 year = 2024
 
 [names]
-forge = ["Euler A Turbo", "euler_ancestral_turbo"]
+reforge = ["Euler A Turbo", "euler_ancestral_turbo"]
 
 [usage]
 ignores = ["scheduler"]
+made_for = "distilled"
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 turns it into Euler on the Turbo schedule."
-names = { forge = "euler_ancestral_og_eta" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "euler_ancestral_og_eta" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step."
-names = { forge = "euler_ancestral_og_s_noise" }
 type = "float"
 default = 1.0
+backends = { reforge = { name = "euler_ancestral_og_s_noise" } }
 
-[[usage.notes]]
-id = "turbo_models"
-text = "With SDXL-Turbo or SD-Turbo, use 1 to 4 steps and CFG 1; their model cards recommend a single step with guidance off."
+[[overrides]]
+model_kinds = ["distilled"]
+steps = { min = 1, max = 4 }
+cfg = { min = 1.0, max = 1.0 }
 
-[[usage.notes]]
-id = "same_as_turbo_scheduler"
-text = "Euler a with reForge's Turbo scheduler steps through the same noise levels."
-backends = ["forge"]
+[[equivalents]]
+sampler = "euler_ancestral"
+scheduler = "turbo"
+backends = ["reforge"]

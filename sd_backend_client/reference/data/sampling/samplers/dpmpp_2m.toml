@@ -20,7 +20,6 @@ tier_sources = ["sda_samplers_guide", "mccormick_choosing_sampler"]
 tags = ["low_step_counts"]
 base_models = ["sd15"]
 family = "dpmpp_2m"
-category = "multistep"
 convergent = true
 model_calls_per_step = 1
 
@@ -29,23 +28,15 @@ source = "dpm_solver_pp_paper"
 year = 2022
 
 [names]
-webui = ["DPM++ 2M", "k_dpmpp_2m"]
+a1111 = ["DPM++ 2M", "k_dpmpp_2m"]
 forge = ["DPM++ 2M", "k_dpmpp_2m"]
+reforge = ["DPM++ 2M", "k_dpmpp_2m"]
+forge_neo = ["DPM++ 2M", "k_dpmpp_2m"]
 comfyui = ["dpmpp_2m"]
 
-[[usage.notes]]
-id = "automatic_karras"
-text = "With the scheduler on Automatic, the WebUI uses the Karras schedule for DPM++ 2M."
-backends = ["webui", "forge"]
+[usage]
+automatic_scheduler = "karras"
 
 [[usage.notes]]
 id = "step_range"
 text = "Community guides suggest 20 to 30 steps with the Karras schedule."
-
-[[usage.suggested_schedulers]]
-id = "karras"
-note = "The WebUI's default for DPM++ 2M, and community guides' general-purpose pick."
-
-[[usage.suggested_schedulers]]
-id = "align_your_steps"
-note = "Align Your Steps' authors compare schedules with DPM++ 2M at 10 steps."

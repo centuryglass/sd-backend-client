@@ -20,9 +20,7 @@ open_questions = [
 ]
 tier = "standard"
 family = "euler"
-variant_of = "euler_ancestral_comfy_rf"
-variant_kinds = ["other"]
-category = "stochastic"
+variant_traits = ["ancestral", "rectified_flow", "noise_extrapolation"]
 convergent = false
 model_calls_per_step = 1
 
@@ -31,44 +29,35 @@ source = "reforge_pr_euler_a2"
 year = 2025
 
 [names]
-forge = ["Euler A2", "euler_a2"]
+reforge = ["Euler A2", "euler_a2"]
 
 [usage]
 requires = "flow"
+automatic_scheduler = "normal"
 
 [[usage.settings]]
 id = "eta"
 label = "Eta"
 summary = "How much fresh noise each step adds; 0 keeps the sampler deterministic."
-names = { forge = "euler_a2_eta" }
 type = "float"
 default = 1.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "euler_a2_eta" } }
 
 [[usage.settings]]
 id = "s_noise"
 label = "Noise Scale"
 summary = "Scales the noise added each step; 0 adds none."
-names = { forge = "euler_a2_s_noise" }
 type = "float"
 default = 1.0
 range = [-1.0, 2.0]
+backends = { reforge = { name = "euler_a2_s_noise" } }
 
 [[usage.settings]]
 id = "extrapolation"
 label = "Extrapolation"
 summary = "How far past the average of its two noise samples it moves; 0 uses the average, which adds weaker noise."
-names = { forge = "euler_a2_extrapolation" }
 type = "float"
 default = 0.425
 range = [0.0, 1.5]
-
-[[usage.notes]]
-id = "own_eta"
-text = "It uses its own eta setting, not reForge's shared ancestral eta."
-backends = ["forge"]
-
-[[usage.notes]]
-id = "automatic_normal"
-text = "With the scheduler on Automatic, reForge uses the Normal schedule for this sampler."
-backends = ["forge"]
+backends = { reforge = { name = "euler_a2_extrapolation" } }

@@ -8,22 +8,28 @@ Exponential with that one adjustment."""
 how_it_works = """Polyexponential raises an evenly spaced ramp from 1 down to 0 to the power rho, uses it to blend \
 between the logarithms of the highest and lowest noise levels, converts back, and appends zero. A rho above 1 makes the \
 log noise level fall faster early on, which leaves more steps for the low-noise end."""
-sources = ["kdiff_sampling", "a1111_schedulers", "a1111_shared_options", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "comfyui_custom_sampler_nodes", "recorded_fixtures"]
+sources = ["kdiff_sampling", "a1111_schedulers", "a1111_shared_options", "forge_schedulers", "reforge_schedulers", "neo_schedulers", "comfyui_custom_sampler_nodes", "reforge_shared_options", "recorded_fixtures"]
 research_status = "verified"
 tier = "standard"
 similar_to = ["exponential"]
 category = "noise_shaped"
 
 [names]
-webui = ["polyexponential", "Polyexponential"]
+a1111 = ["polyexponential", "Polyexponential"]
 forge = ["polyexponential", "Polyexponential"]
+reforge = ["polyexponential", "Polyexponential"]
+forge_neo = ["polyexponential", "Polyexponential"]
+comfyui_nodes = ["PolyexponentialScheduler"]
+
+[[usage.settings]]
+id = "rho"
+label = "Rho"
+summary = "The power of the curve; 1 matches the Exponential schedule."
+type = "float"
+default = 1.0
+backends = { webui = { name = "rho", shared = true }, reforge = { name = "polyexponential_rho", range = [0.1, 5.0] }, comfyui = { name = "rho", node = "PolyexponentialScheduler" } }
 
 [[usage.notes]]
-id = "rho_setting"
-text = "The WebUI's rho setting replaces the default rho of 1."
-backends = ["webui", "forge"]
-
-[[usage.notes]]
-id = "comfyui_node"
-text = "ComfyUI has it as the PolyexponentialScheduler node, not as a KSampler choice."
-backends = ["comfyui"]
+id = "rho_option_zero"
+text = "The WebUI's rho option replaces the default rho of 1 when it isn't 0."
+backends = ["a1111", "forge", "forge_neo"]

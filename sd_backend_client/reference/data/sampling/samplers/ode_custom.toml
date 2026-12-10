@@ -15,13 +15,11 @@ sources = ["comfyui_ode_readme", "comfyui_ode_nodes", "torchdiffeq_readme", "tor
 research_status = "drafted"
 open_questions = [
     "It denoises a batch one image at a time but passes the whole batch's prompt conditioning; check that a batch size above 1 works in reForge.",
-    "Its traits follow the chosen solver; the record describes the default, Dopri5 (noted for #205).",
 ]
 tier = "experimental"
 tier_sources = ["comfyui_ode_readme", "reforge_commit_ode_samplers"]
 base_models = ["sd3"]
 family = "ode_custom"
-category = "adaptive"
 convergent = true
 model_calls_per_step = 6
 
@@ -30,54 +28,51 @@ source = "comfyui_ode_readme"
 year = 2024
 
 [names]
-forge = ["ODE Custom", "ode_custom"]
+reforge = ["ODE Custom", "ode_custom"]
 
 [usage]
 ignores = ["steps", "scheduler"]
+shared_notes = ["ode_no_previews", "ode_batch_one_at_a_time"]
 
 [[usage.settings]]
 id = "solver"
 label = "Solver"
 summary = "The torchdiffeq solver to run."
-names = { forge = "ode_custom_solver" }
 type = "enum"
 default = "dopri5"
 choices = ["adaptive_heun", "bosh3", "dopri5", "dopri8", "euler", "explicit_adams", "fehlberg2", "heun3", "implicit_adams", "midpoint", "rk4"]
+backends = { reforge = { name = "ode_custom_solver", unsupported_choices = ["explicit_adams", "implicit_adams"] } }
 
 [[usage.settings]]
 id = "log_rtol"
 label = "Log Relative Tolerance"
 summary = "For adaptive solvers, the relative error each step may have, as a power of 10; lower is slower and more accurate."
-names = { forge = "ode_custom_rtol" }
 type = "float"
 default = -3.0
 range = [-7.0, 0.0]
+backends = { reforge = { name = "ode_custom_rtol" } }
 
 [[usage.settings]]
 id = "log_atol"
 label = "Log Absolute Tolerance"
 summary = "For adaptive solvers, the absolute error each step may have, as a power of 10; lower is slower and more accurate."
-names = { forge = "ode_custom_atol" }
 type = "float"
 default = -4.0
 range = [-7.0, 0.0]
+backends = { reforge = { name = "ode_custom_atol" } }
 
 [[usage.settings]]
 id = "max_steps"
 label = "Max Steps"
 summary = "A limit on the steps an adaptive solver may take; generation fails with an error past it."
-names = { forge = "ode_custom_max_steps" }
 type = "int"
 default = 250
 range = [1.0, 500.0]
+backends = { reforge = { name = "ode_custom_max_steps" } }
 
 [[usage.notes]]
 id = "fixed_step_solvers"
 text = "With Euler, Midpoint, RK4 or Heun3 it follows the step count and scheduler, and the tolerances have no effect."
-
-[[usage.notes]]
-id = "adams_fail"
-text = "The explicit_adams and implicit_adams solvers fail with an error: reForge passes fixed-step solvers no tolerance values, and these two require them."
 
 [[usage.notes]]
 id = "noise_range"
@@ -86,11 +81,3 @@ text = "With an adaptive solver, the step count and scheduler only set the start
 [[usage.notes]]
 id = "max_steps_error"
 text = "If an adaptive solver needs more steps than Max Steps allows, generation stops with an error; loosen the tolerances or raise the limit."
-
-[[usage.notes]]
-id = "no_previews"
-text = "Live previews don't work with the ODE samplers in reForge; only the final image appears."
-
-[[usage.notes]]
-id = "batch_one_at_a_time"
-text = "Each image in a batch is solved separately, so a batch takes as long as its images would one by one."
