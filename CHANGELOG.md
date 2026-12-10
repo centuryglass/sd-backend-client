@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.2](https://github.com/centuryglass/sd-backend-client/compare/v0.9.1...v0.9.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* stop a failed request from keeping its callers alive until a garbage collection ([#235](https://github.com/centuryglass/sd-backend-client/issues/235)) ([ef08dfb](https://github.com/centuryglass/sd-backend-client/commit/ef08dfb33d6284aa7c0b737b92aed962aa0a0948))
+
 ## [0.9.1](https://github.com/centuryglass/sd-backend-client/compare/v0.9.0...v0.9.1) (2026-12-10)
 
 
