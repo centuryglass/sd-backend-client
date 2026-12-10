@@ -223,6 +223,23 @@ def test_sampler_and_scheduler_names_come_from_ksampler_info_fetched_once():
     assert len(session.of('GET', '/object_info/KSampler')) == 1
 
 
+CPU_SYSTEM_STATS = {
+    'system': {'os': 'posix', 'python_version': '3.12.0', 'embedded_python': False, 'comfyui_version': '0.47.3',
+               'pytorch_version': '2.15.0+cpu', 'argv': ['main.py', '--cpu'], 'ram_total': 33545957376,
+               'ram_free': 20000000000},
+    'devices': [{'name': 'cpu', 'type': 'cpu', 'index': None, 'vram_total': 33545957376, 'vram_free': 20000000000,
+                 'torch_vram_total': 33545957376, 'torch_vram_free': 20000000000}],
+}
+
+
+def test_system_stats_accept_a_cpu_device_without_an_index():
+    """A ComfyUI started with --cpu reports its device with a null index, which validates."""
+    service, _ = _service({('GET', '/system_stats'): CPU_SYSTEM_STATS})
+    stats = service.get_system_stats()
+    assert stats.devices[0].index is None
+    assert stats.system.argv == ['main.py', '--cpu']
+
+
 def test_is_node_available_checks_for_node_key():
     """is_node_available is true only when /object_info/<name> returns that node."""
     service, _ = _service({('GET', '/object_info/KSampler'): KSAMPLER_INFO})
