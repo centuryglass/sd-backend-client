@@ -5,12 +5,33 @@ Provides basic session management, auth access, and functions for making GET and
 """
 from typing import Optional, Any
 import secrets
+import traceback
 from urllib.parse import urlsplit, urlunsplit
 import requests
 
 from sd_backend_client.errors import AuthError, BackendConnectionError, BackendTimeoutError, ServerError
 
 JSON_DATA_TYPE = 'application/json'
+
+
+def _clear_exception_frames(error: BaseException) -> None:
+    """Clears the local variables of every finished frame in the tracebacks of `error` and its causes and contexts.
+
+    urllib3 leaves a failed connection's exceptions in reference cycles with their frames, and each frame reaches its
+    caller's through `f_back`. Uncleared, every caller up the stack, such as a GUI toolkit's task object, waits for a
+    garbage collection, which can run at any time on any thread. Printed tracebacks keep their files and lines. Frames
+    still running, such as the one handling `error`, are skipped.
+    """
+    seen: set[int] = set()
+    pending: list[BaseException] = [error]
+    while pending:
+        current = pending.pop()
+        if id(current) in seen:
+            continue
+        seen.add(id(current))
+        if current.__traceback__ is not None:
+            traceback.clear_frames(current.__traceback__)
+        pending.extend(linked for linked in (current.__cause__, current.__context__) if linked is not None)
 MULTIPART_FORM_DATA_TYPE = 'multipart/form-data'
 DEFAULT_REQUEST_TIMEOUT = 30.0
 
@@ -196,8 +217,10 @@ class WebService:
             else:
                 raise ValueError(f'HTTP method {method} not supported')
         except requests.exceptions.Timeout as err:
+            _clear_exception_frames(err)
             raise BackendTimeoutError(f'{method} {endpoint} timed out after {request_timeout}s: {err}') from err
         except requests.exceptions.RequestException as err:
+            _clear_exception_frames(err)
             raise BackendConnectionError(f'Error connecting to {address}: {err}') from err
         if res.status_code == 401:
             if fail_on_auth_error and throw_on_failure:

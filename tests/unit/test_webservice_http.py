@@ -1,5 +1,8 @@
 """Offline tests for WebService's request building and error mapping, with `requests.Session` mocked out."""
 # pylint: disable=protected-access,missing-function-docstring
+import gc
+import socket
+import weakref
 from unittest.mock import MagicMock
 
 import pytest
@@ -150,6 +153,43 @@ def test_connection_error_is_wrapped_with_endpoint():
     assert isinstance(error.value.__cause__, requests.exceptions.ConnectionError)
     assert isinstance(error.value, ConnectionError)
     assert isinstance(error.value, SDBackendError)
+
+
+def _refused_port() -> int:
+    """Returns a loopback port nothing listens on, so connecting to it is refused at once."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.bind(('127.0.0.1', 0))
+        return probe.getsockname()[1]
+
+
+class _Sentinel:
+    """An object a caller's frame holds, which a reference cycle reaching that frame would keep alive."""
+
+
+def _call_and_ignore_failure(service: WebService, sentinel: _Sentinel) -> None:
+    """Makes a request that fails, holding `sentinel` in this frame, as a caller such as a Qt task's would."""
+    assert sentinel is not None
+    try:
+        service.get('/system_stats')
+    except BackendConnectionError:
+        pass
+
+
+def test_refused_connection_leaves_no_reference_cycle_holding_the_caller():
+    """urllib3 leaves exceptions in cycles with their frames, which reach the caller's frame through `f_back`, so the
+    caller's locals would wait for a garbage collection. Checked with the collector off."""
+    service = WebService(f'http://127.0.0.1:{_refused_port()}', request_timeout=5)
+    sentinel = _Sentinel()
+    sentinel_ref = weakref.ref(sentinel)
+    gc.collect()
+    gc.disable()
+    try:
+        _call_and_ignore_failure(service, sentinel)
+        del sentinel
+        assert sentinel_ref() is None
+    finally:
+        gc.enable()
+        service.disconnect()
 
 
 def test_timeout_is_wrapped_with_endpoint():
