@@ -32,8 +32,10 @@ NOT_PREPROCESSORS = {
     'MaskOptFlow', 'Unimatch_OptFlowPreprocessor',
 }
 
-# Model files in the recordings that no record claims yet, each tracked by an open question in the named record.
-UNIDENTIFIED_MODEL_FILES = {
+# Model files in the recordings that the records leave out, each mapped to the record it repackages.
+UNCLAIMED_MODEL_FILES = {
+    # Civitai's ControlNetXL name for destitech's release. The recording can't show which precision it is, and Civitai
+    # no longer serves a file under this name.
     'controlnetxlCNXL_destitechInpaint-inpainting': 'destitech_inpaint_dreamer_sdxl',
 }
 
@@ -142,7 +144,7 @@ def test_recorded_models_have_records(data):
             by_stem.setdefault(WEIGHT_EXTENSION.sub('', name), []).append(model_file)
     problems = []
     for stem, webui_hash in _recorded_model_names():
-        if stem in UNIDENTIFIED_MODEL_FILES:
+        if stem in UNCLAIMED_MODEL_FILES:
             continue
         matches = by_stem.get(stem, [])
         if not matches:
@@ -152,10 +154,12 @@ def test_recorded_models_have_records(data):
     assert not problems, '\n'.join(problems)
 
 
-def test_unidentified_model_files_are_tracked(data):
-    """Each UNIDENTIFIED_MODEL_FILES entry names a record that still has an open question about it."""
-    for stem, record_id in UNIDENTIFIED_MODEL_FILES.items():
-        assert any(stem in question for question in data.models[record_id].open_questions), stem
+def test_unclaimed_model_files_stay_unclaimed(data):
+    """Each UNCLAIMED_MODEL_FILES entry names a record that exists and doesn't list the file."""
+    for stem, record_id in UNCLAIMED_MODEL_FILES.items():
+        names = {WEIGHT_EXTENSION.sub('', name) for model_file in data.models[record_id].files
+                 for name in (model_file.filename, *model_file.also_seen_as)}
+        assert stem not in names, stem
 
 
 def test_schema_rejects_unknown_keys():

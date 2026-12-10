@@ -168,6 +168,6 @@ Each model forbids unknown keys, so a misspelled field fails to load.
 |---|---|---|---|---|
 | Control types | 23 | 0 | 0 | 23 |
 | Preprocessors | 81 | 0 | 8 | 73 |
-| Models | 128 | 0 | 13 | 115 |
+| Models | 128 | 0 | 11 | 117 |
 
 `python scripts/controlnet_data.py` prints the current counts. Update this table when a session changes them.

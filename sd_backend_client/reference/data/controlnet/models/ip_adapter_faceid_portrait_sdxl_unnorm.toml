@@ -5,9 +5,10 @@ description = """\
 FaceID Portrait SDXL Unnorm is an SDXL portrait adapter that ComfyUI_IPAdapter_plus describes as very strong \
 style transfer, SDXL only. h94 uploaded it in April 2024 without notes. Unlike the other Portrait models, whose \
 projection is a small two-layer network, its projection is a resampler.\n\n\
-ComfyUI_IPAdapter_plus has a preset for it, selected by unnorm in the file name. sd-webui-controlnet's preset \
-list doesn't include it, so IP-Adapter Auto can't pick a preprocessor for it, and neither WebUI extension's \
-loader has a code path for a FaceID model built this way."""
+ComfyUI_IPAdapter_plus has a preset for it, selected by unnorm in the file name. The WebUI extensions can't \
+load it. sd-webui-controlnet builds a FaceID Plus projection for it, and Forge and reForge build a plain Plus \
+projection fed CLIP image features. The weights fit neither, so the unit is skipped and the image generates \
+without it."""
 how_it_works = """\
 It reads InsightFace's 512-number identity embedding, like the other Portrait models. A resampler, a small \
 transformer with learned query tokens, turns the embedding into image prompt tokens for SDXL's added \
@@ -24,7 +25,7 @@ strengths = [
     "Strong style transfer, per ComfyUI_IPAdapter_plus",
 ]
 weaknesses = [
-    "Not in sd-webui-controlnet's presets",
+    "Fails to load in sd-webui-controlnet, Forge and reForge, which skip the unit and generate without it",
     "Research use only: h94 releases the FaceID models for non-commercial use, as InsightFace's models are",
 ]
 good_for = [
@@ -38,14 +39,11 @@ sources = [
     "sdwebui_cn_faceid_discussion",
     "comfyui_ipadapter_plus_readme",
     "reforge_ipadapter_lib",
-    "comfyui_ipadapter_plus_readme",
-    "hf_h94_ip_adapter_faceid",
     "forge_ipadapter",
+    "forge_ipadapter_lib",
 ]
-research_status = "drafted"
-open_questions = [
-    "The file's projection is a resampler (latents, layers), which sd-webui-controlnet would load as a FaceID Plus projection and Forge as a plain Plus model. Confirm on a live backend whether either WebUI extension loads it at all.",
-]
+research_status = "verified"
+open_questions = []
 
 [[files]]
 filename = "ip-adapter-faceid-portrait_sdxl_unnorm.bin"
