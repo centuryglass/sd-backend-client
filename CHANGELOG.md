@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.1](https://github.com/centuryglass/sd-backend-client/compare/v0.9.0...v0.9.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **comfyui:** accept a null device index in /system_stats ([#233](https://github.com/centuryglass/sd-backend-client/issues/233)) ([d739e65](https://github.com/centuryglass/sd-backend-client/commit/d739e6559bae9930e1591279e5e1695bd0dbce42)), closes [#232](https://github.com/centuryglass/sd-backend-client/issues/232)
+
+
+### Documentation
+
+* **controlnet:** record that the WebUI extensions can't load FaceID Portrait SDXL Unnorm ([#230](https://github.com/centuryglass/sd-backend-client/issues/230)) ([c9a5fe6](https://github.com/centuryglass/sd-backend-client/commit/c9a5fe6732472c46ff2734fe86c31560f232e503))
+
 ## [0.9.0](https://github.com/centuryglass/sd-backend-client/compare/v0.8.0...v0.9.0) (2026-12-09)
 
 
