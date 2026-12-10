@@ -135,7 +135,8 @@ class DeviceObject(BaseModel):
     """Torch device object used in SYSTEM_STATS responses."""
     name: str
     type: str
-    index: int
+    index: Optional[int]
+    """The torch device index, `None` for a device without one, such as the CPU."""
     vram_total: int
     vram_free: int
     torch_vram_total: int
