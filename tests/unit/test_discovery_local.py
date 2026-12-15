@@ -340,6 +340,17 @@ class BackendDetectorTest(unittest.TestCase):
         self.assertIsNone(install.launch_command)
         self.assertEqual(self._detect(roots=[], own_install=self.root / 'missing').installs, [])
 
+    def test_own_install_outside_environment(self) -> None:
+        """`own_environments` finds the caller's interpreter in an environment beside the install."""
+        managed = _make_comfyui(self.root / 'managed' / 'ComfyUI')
+        _make_environment(self.root / 'managed' / 'venv', 'posix', python='3.12')
+        unknown = self._only_install(self._detect(roots=[], own_install=managed))
+        self.assertIn(FindingCode.INTERPRETER_UNKNOWN, {finding.code for finding in unknown.findings})
+        install = self._only_install(self._detect(roots=[], own_install=managed,
+                                                  own_environments=[self.root / 'managed' / 'venv']))
+        self.assertEqual(install.interpreter, self.root / 'managed' / 'venv' / 'bin' / 'python3')
+        self.assertEqual(install.findings, [])
+
     # Findings:
 
     def _comfyui_codes(self, **environment_args) -> set[FindingCode]:
