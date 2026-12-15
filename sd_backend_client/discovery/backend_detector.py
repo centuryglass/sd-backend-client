@@ -180,6 +180,7 @@ def detect(locations: Optional[SearchLocations] = None,
            extra_roots: Sequence[Path] = (),
            extra_urls: Sequence[str] = (),
            own_install: Optional[Path] = None,
+           own_environments: Sequence[Path] = (),
            connect: ConnectFunction = _default_connect,
            platform: str = sys.platform) -> DetectionResult:
     """Find every backend install under `locations` and `extra_roots`, and every server answering at a probed URL.
@@ -203,6 +204,9 @@ def detect(locations: Optional[SearchLocations] = None,
     own_install: Path, optional
         The install the calling app manages, if any. It is reported with owner `InstallOwner.CALLER`, as ComfyUI with
         `ENTRY_POINT_MISSING` if its files match no backend, and left out if the path doesn't exist.
+    own_environments: Sequence[Path], optional
+        Python environment folders checked for `own_install`'s interpreter after the ones inside it, for an app that
+        keeps the environment outside the install folder.
     connect: callable, optional
         Takes a URL and returns a `Backend`, raising as `connect_to_backend` does. Defaults to `connect_to_backend`
         with the probe timeout. Pass a fake to test without a network.
@@ -220,7 +224,7 @@ def detect(locations: Optional[SearchLocations] = None,
 
     installs: list[DetectedInstall] = []
     if own_install is not None:
-        caller_install = inspect_own_install(own_install, platform)
+        caller_install = inspect_own_install(own_install, platform, own_environments)
         if caller_install is not None:
             installs.append(caller_install)
     libraries = [library for app_data in locations.stability_matrix_app_data
@@ -325,17 +329,18 @@ def scan_candidate_roots(roots: Iterable[Path], platform: str) -> tuple[list[Det
     return installs, libraries
 
 
-def inspect_own_install(path: Path, platform: str) -> Optional[DetectedInstall]:
+def inspect_own_install(path: Path, platform: str, environments: Sequence[Path] = ()) -> Optional[DetectedInstall]:
     """Return the install the caller manages at `path`, as ComfyUI with `ENTRY_POINT_MISSING` if it isn't one.
 
-    Returns `None` when `path` doesn't exist.
+    `environments` are checked for an interpreter after the install's own, as `detect`'s `own_environments`. Returns
+    `None` when `path` doesn't exist.
     """
     if not path.exists():
         return None
     recognized = _recognize(path)
     if recognized is None:
         return _missing_entry_point(BackendKind.COMFYUI, InstallOwner.CALLER, path)
-    return _inspect(recognized, InstallOwner.CALLER, platform)
+    return _inspect(recognized, InstallOwner.CALLER, platform, owner_environments=environments)
 
 
 def _missing_entry_point(kind: BackendKind, owner: InstallOwner, path: Path) -> DetectedInstall:
