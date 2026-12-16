@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/centuryglass/sd-backend-client/compare/v0.9.2...v0.10.0) (2026-12-15)
+
+
+### Features
+
+* **discovery:** find a caller's install environment outside its folder ([#238](https://github.com/centuryglass/sd-backend-client/issues/238)) ([4823031](https://github.com/centuryglass/sd-backend-client/commit/4823031f9d9763614760211a081262b826589df6))
+
 ## [0.9.2](https://github.com/centuryglass/sd-backend-client/compare/v0.9.1...v0.9.2) (2026-12-10)
 
 
