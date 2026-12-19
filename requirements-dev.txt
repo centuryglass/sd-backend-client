@@ -12,9 +12,9 @@ pytest-cov==7.1.0
 coverage==7.18.0
 
 # `python scripts/pylint_check.py` is the CI lint gate; `scripts/pylint.sh` shows the full report.
-pylint==4.1.5
+pylint==4.2.0
 
 # `mypy` is the CI type-check gate; its settings are in pyproject.toml's [tool.mypy]. types-requests supplies the
 # stubs requests doesn't ship.
-mypy==2.4.1
+mypy==2.5.0
 types-requests==2.33.0.20261030
