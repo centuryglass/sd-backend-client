@@ -10,10 +10,9 @@ import sys
 from itertools import combinations
 from typing import Iterable, Mapping
 
-from sd_backend_client.reference.record_base import ReferenceDataError, forbidden_character_errors, \
+from sd_backend_client.reference.record_base import SERVERS, ReferenceDataError, Scope, forbidden_character_errors, \
     verified_status_errors
-from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SAMPLING_BACKENDS, SamplerRecord, \
-    SamplingRecord, Scope
+from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SamplerRecord, SamplingRecord
 from sd_backend_client.reference.sampling_reference import SamplingReference, load_records
 
 # SamplingReference fields holding records, in report order, with the tag target each kind is.
@@ -194,7 +193,7 @@ def name_collision_errors(data: SamplingReference) -> list[str]:
     """Every backend name that several records of one kind claim."""
     errors: list[str] = []
     for kind in _RECORD_KINDS:
-        for backend in SAMPLING_BACKENDS:
+        for backend in SERVERS:
             claims: dict[str, list[str]] = {}
             for record_id, record in getattr(data, kind).items():
                 for name in record.names.on(backend):

@@ -1,0 +1,9 @@
+id = "tile_padding"
+label = "Tile Padding"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.tile_padding"]
+comfyui = ["UltimateSDUpscale.tile_padding"]

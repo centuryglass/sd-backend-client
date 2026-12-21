@@ -1,0 +1,10 @@
+id = "upscale_steps"
+label = "Upscale Steps"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.step_count"]
+webui = ["steps"]
+comfyui = ["UltimateSDUpscale.steps", "KSampler.steps"]

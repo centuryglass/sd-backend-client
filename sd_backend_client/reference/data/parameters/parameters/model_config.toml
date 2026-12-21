@@ -1,0 +1,9 @@
+id = "model_config"
+label = "Model Config"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["comfyui"]
+
+[names]
+library = ["ComfyUIDiffusionParams.sd_model_config"]
+comfyui = ["CheckpointLoader.config_name"]

@@ -1,0 +1,21 @@
+id = "redraw_mode"
+label = "Redraw Mode"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.redraw_mode"]
+comfyui = ["UltimateSDUpscale.mode_type"]
+
+[[values]]
+value = "Linear"
+label = "Linear"
+
+[[values]]
+value = "Chess"
+label = "Chess"
+
+[[values]]
+value = "None"
+label = "None"

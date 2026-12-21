@@ -1,0 +1,9 @@
+id = "hr_resize"
+label = "Hires Resize To"
+research_status = "stub"
+applies_to = ["txt2img"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.hr_resize_x", "DiffusionRequestBody.hr_resize_y"]
+webui = ["hr_resize_x", "hr_resize_y"]

@@ -1,0 +1,9 @@
+id = "mask_round"
+label = "Round Mask"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.mask_round"]
+webui = ["mask_round"]

@@ -1,0 +1,9 @@
+id = "firstphase_size"
+label = "First Pass Size"
+research_status = "stub"
+applies_to = ["txt2img"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.firstphase_width", "DiffusionRequestBody.firstphase_height"]
+webui = ["firstphase_width", "firstphase_height"]

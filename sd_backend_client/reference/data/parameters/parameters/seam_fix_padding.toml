@@ -1,0 +1,9 @@
+id = "seam_fix_padding"
+label = "Seam Fix Padding"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.seam_fix_padding"]
+comfyui = ["UltimateSDUpscale.seam_fix_padding"]

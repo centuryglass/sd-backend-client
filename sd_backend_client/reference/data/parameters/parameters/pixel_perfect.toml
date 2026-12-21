@@ -1,0 +1,9 @@
+id = "pixel_perfect"
+label = "Pixel Perfect"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui"]
+
+[names]
+library = ["ControlNetUnit.pixel_perfect"]
+webui = ["pixel_perfect"]

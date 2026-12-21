@@ -1,0 +1,9 @@
+id = "force_uniform_tiles"
+label = "Force Uniform Tiles"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.force_uniform_tiles"]
+comfyui = ["UltimateSDUpscale.force_uniform_tiles"]

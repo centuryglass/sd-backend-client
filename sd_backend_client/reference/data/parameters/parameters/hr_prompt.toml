@@ -1,0 +1,9 @@
+id = "hr_prompt"
+label = "Hires Prompt"
+research_status = "stub"
+applies_to = ["txt2img"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.hr_prompt", "DiffusionRequestBody.hr_negative_prompt"]
+webui = ["hr_prompt", "hr_negative_prompt"]

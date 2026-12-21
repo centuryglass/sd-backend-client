@@ -1,0 +1,9 @@
+id = "hr_scale"
+label = "Hires Upscale By"
+research_status = "stub"
+applies_to = ["txt2img"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.hr_scale"]
+webui = ["hr_scale"]

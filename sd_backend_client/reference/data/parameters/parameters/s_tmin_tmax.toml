@@ -1,0 +1,9 @@
+id = "s_tmin_tmax"
+label = "Sigma Churn Range"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.s_tmin", "DiffusionRequestBody.s_tmax"]
+webui = ["s_tmin", "s_tmax"]

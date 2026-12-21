@@ -1,0 +1,10 @@
+id = "denoising_strength"
+label = "Denoising Strength"
+research_status = "stub"
+applies_to = ["img2img", "inpaint"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.denoising_strength"]
+webui = ["denoising_strength"]
+comfyui = ["KSampler.denoise"]

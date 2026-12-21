@@ -1,0 +1,9 @@
+id = "hr_second_pass_steps"
+label = "Hires Steps"
+research_status = "stub"
+applies_to = ["txt2img"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.hr_second_pass_steps"]
+webui = ["hr_second_pass_steps"]

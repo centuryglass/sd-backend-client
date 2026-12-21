@@ -1,0 +1,9 @@
+id = "tile_mask_blur"
+label = "Tile Mask Blur"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.mask_blur"]
+comfyui = ["UltimateSDUpscale.mask_blur"]

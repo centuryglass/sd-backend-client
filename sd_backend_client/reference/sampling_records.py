@@ -10,40 +10,15 @@ from typing import Annotated, Callable, ClassVar, Literal, Optional, TypeAlias
 
 from pydantic import Field, field_validator, model_validator
 
-from sd_backend_client.reference.record_base import LABEL_MAX_CHARS, SUMMARY_MAX_CHARS, RecordId, Scalar, \
-    StrictModel, TextRecord, check_single_line
-
-# The longest `UsageNote.text` or `Pairing.note`.
-NOTE_MAX_CHARS = 240
+from sd_backend_client.reference.record_base import LABEL_MAX_CHARS, NOTE_MAX_CHARS, SERVERS, SUMMARY_MAX_CHARS, \
+    WEBUI_FORKS, ModelFamily, ModelKind, RecordId, Scalar, Scope, Server, ServerScope, StrictModel, TextRecord, \
+    UsageNote, check_single_line
 
 Tier: TypeAlias = Literal['recommended', 'standard', 'legacy', 'experimental']
-ModelFamily: TypeAlias = Literal['sd15', 'sd2', 'sdxl', 'sd3', 'flux', 'anima']
-ModelKind: TypeAlias = Literal['distilled', 'flow']
 IgnoredParameter: TypeAlias = Literal['steps', 'cfg_scale', 'scheduler']
 SamplerCategory: TypeAlias = Literal['first_order', 'single_step', 'multistep', 'adaptive', 'dispatcher']
 SchedulerCategory: TypeAlias = Literal['basic', 'noise_shaped', 'model_tuned', 'automatic']
 TagTarget: TypeAlias = Literal['sampler', 'scheduler']
-
-SamplingBackend: TypeAlias = Literal['a1111', 'forge', 'reforge', 'forge_neo', 'comfyui']
-"""One server these records tell apart. The four WebUI forks serve one API but differ in what their samplers do."""
-BackendScope: TypeAlias = SamplingBackend | Literal['webui']
-"""A backend in a scope or a setting binding. `webui` stands for every fork in `WEBUI_FORKS`."""
-
-SAMPLING_BACKENDS: tuple[SamplingBackend, ...] = ('a1111', 'forge', 'reforge', 'forge_neo', 'comfyui')
-WEBUI_FORKS: tuple[SamplingBackend, ...] = ('a1111', 'forge', 'reforge', 'forge_neo')
-
-
-def expand_backends(backends: tuple[BackendScope, ...]) -> frozenset[SamplingBackend]:
-    """The backends a scope's `backends` covers, with `webui` expanded to every fork. Empty means all."""
-    if not backends:
-        return frozenset(SAMPLING_BACKENDS)
-    expanded: set[SamplingBackend] = set()
-    for backend in backends:
-        if backend == 'webui':
-            expanded.update(WEBUI_FORKS)
-        else:
-            expanded.add(backend)
-    return frozenset(expanded)
 
 
 class SamplingNames(StrictModel):
@@ -65,51 +40,14 @@ class SamplingNames(StrictModel):
     comfyui_nodes: tuple[str, ...] = ()
     """ComfyUI node classes that run the record outside the KSampler, such as `SamplerSASolver`. Not lookup names."""
 
-    def on(self, backend: SamplingBackend) -> tuple[str, ...]:
+    def on(self, backend: Server) -> tuple[str, ...]:
         """The names `backend` lists."""
         names: tuple[str, ...] = getattr(self, backend)
         return names
 
-    def backends(self) -> tuple[SamplingBackend, ...]:
-        """The backends that list the record, in `SAMPLING_BACKENDS` order."""
-        return tuple(backend for backend in SAMPLING_BACKENDS if self.on(backend))
-
-
-class Scope(StrictModel):
-    """The cases a scoped entry holds for.
-
-    Each field narrows the scope, and an empty field means every case. Fields combine with AND, and the values within
-    one field with OR.
-    """
-    backends: tuple[BackendScope, ...] = ()
-    """Backends it holds on."""
-    base_models: tuple[ModelFamily, ...] = ()
-    """Model families it holds for."""
-    model_kinds: tuple[ModelKind, ...] = ()
-    """Kinds of loaded model it holds for, such as `distilled` for a Turbo checkpoint or an LCM LoRA."""
-
-    def overlaps(self, other: 'Scope') -> bool:
-        """Whether some case falls in both scopes."""
-        if not expand_backends(self.backends) & expand_backends(other.backends):
-            return False
-        for name in ('base_models', 'model_kinds'):
-            mine, theirs = getattr(self, name), getattr(other, name)
-            if mine and theirs and not set(mine) & set(theirs):
-                return False
-        return True
-
-
-class UsageNote(Scope):
-    """One piece of usage guidance no structured field expresses, with the cases it holds for."""
-    id: RecordId
-    """The note's id within its record, or within `notes.toml` for a shared note. Translations key on it."""
-    text: str = Field(min_length=1, max_length=NOTE_MAX_CHARS)
-    """One or two plain sentences."""
-
-    @field_validator('text')
-    @classmethod
-    def _single_line(cls, value: str) -> str:
-        return check_single_line(value)
+    def backends(self) -> tuple[Server, ...]:
+        """The backends that list the record, in `SERVERS` order."""
+        return tuple(backend for backend in SERVERS if self.on(backend))
 
 
 class SharedNote(Scope):
@@ -204,7 +142,7 @@ class SamplingSetting(StrictModel):
     """Inclusive (minimum, maximum) for a numeric setting, or None."""
     choices: Optional[tuple[Scalar, ...]] = None
     """Allowed values for an `enum` setting, or None."""
-    backends: dict[BackendScope, SettingBinding] = {}
+    backends: dict[ServerScope, SettingBinding] = {}
     """How each backend exposes it. A fork's own key takes precedence over `webui`."""
 
     @field_validator('label', 'summary')
@@ -212,7 +150,7 @@ class SamplingSetting(StrictModel):
     def _single_line(cls, value: str) -> str:
         return check_single_line(value)
 
-    def binding(self, backend: SamplingBackend) -> Optional[SettingBinding]:
+    def binding(self, backend: Server) -> Optional[SettingBinding]:
         """The binding for `backend`, or None when it can't change the setting."""
         if backend in self.backends:
             return self.backends[backend]

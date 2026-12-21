@@ -1,0 +1,10 @@
+id = "cfg_scale"
+label = "CFG Scale"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.cfg_scale"]
+webui = ["cfg_scale"]
+comfyui = ["KSampler.cfg", "UltimateSDUpscale.cfg"]

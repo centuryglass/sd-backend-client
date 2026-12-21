@@ -11,10 +11,9 @@ import pytest
 from pydantic import ValidationError
 
 from sd_backend_client.api.shared_data.sampler_names import SAMPLER_WEBUI_NAMES, SCHEDULER_WEBUI_NAMES
-from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SAMPLING_BACKENDS, Equivalent, \
-    Override, Pairing, SamplerRecord, SamplingSetting, SchedulerRecord, Scope, SettingBinding, TagRecord, UsageNote, \
-    derived_tags, expand_backends
-from sd_backend_client.reference.record_base import ReferenceDataError
+from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, Equivalent, Override, Pairing, \
+    SamplerRecord, SamplingSetting, SchedulerRecord, SettingBinding, TagRecord, derived_tags
+from sd_backend_client.reference.record_base import SERVERS, ReferenceDataError, Scope, UsageNote, expand_backends
 from sd_backend_client.reference.sampling_reference import SamplingReference, load_records
 
 from .recorded_replay import RECORDED_DIR
@@ -75,7 +74,7 @@ def test_cross_record_checks_pass(data, check):
 def test_recorded_names_have_records(data, kind):
     """Every sampler and scheduler name in the recorded fixtures belongs to a record, under the fork that lists it."""
     known = {(backend, name) for record in getattr(data, kind).values()
-             for backend in SAMPLING_BACKENDS for name in record.names.on(backend)}
+             for backend in SERVERS for name in record.names.on(backend)}
     assert sorted(set(_recorded_names(kind)) - known) == []
 
 
@@ -150,7 +149,7 @@ def test_scope_overlap(first, second, overlaps):
 def test_webui_scope_expands_to_every_fork():
     """`webui` stands for the four WebUI forks, and an empty scope for every backend."""
     assert expand_backends(('webui',)) == {'a1111', 'forge', 'reforge', 'forge_neo'}
-    assert expand_backends(()) == set(SAMPLING_BACKENDS)
+    assert expand_backends(()) == set(SERVERS)
 
 
 def test_setting_binding_prefers_the_fork():

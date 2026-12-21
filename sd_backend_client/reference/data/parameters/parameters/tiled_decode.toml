@@ -1,0 +1,9 @@
+id = "tiled_decode"
+label = "Tiled Decode"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.tiled_decode"]
+comfyui = ["UltimateSDUpscale.tiled_decode"]

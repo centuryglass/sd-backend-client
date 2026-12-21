@@ -1,0 +1,9 @@
+id = "variation_strength"
+label = "Variation Strength"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.subseed_strength"]
+webui = ["subseed_strength"]

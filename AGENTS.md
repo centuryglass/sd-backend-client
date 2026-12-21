@@ -158,8 +158,8 @@ URL. Its tests (`tests/unit/test_discovery_local.py`) build install layouts in a
 ### Reference data: `reference/`
 
 `reference/data/` holds sourced TOML datasets shipped in the wheel through `pyproject.toml`'s package-data, each with
-a README covering its layout and writing rules. `reference/record_base.py` holds the text tiers, sources and loader
-they share.
+a README covering its layout and writing rules. `reference/record_base.py` holds the text tiers, sources, scoped usage
+notes and loader they share.
 
 - `data/controlnet/`: control types, preprocessors and models. `controlnet_records.py` is the schema, and
   `controlnet_reference.py` loads them on first use and matches backend names to records (`find_*`). Cross-record
@@ -167,6 +167,8 @@ they share.
 - `data/sampling/`: samplers and schedulers. `sampling_records.py` is the schema and `sampling_reference.py` the
   loader, both internal until [#204](https://github.com/centuryglass/sd-backend-client/issues/204) adds the
   lookups. Cross-record checks: `scripts/sampling_data.py`.
+- `data/parameters/`: generation parameters and their fixed choices. `parameter_records.py` is the schema and
+  `parameter_reference.py` the internal loader. Cross-record and field coverage checks: `scripts/parameter_data.py`.
 
 ### `util/`
 
@@ -246,6 +248,9 @@ comments and docstrings you write or touch, to this file, and to new markdown do
   `tests/unit/test_controlnet_reference.py` and `tests/unit/test_sampling_data.py`,** which need a record under
   `sd_backend_client/reference/data/` for every preprocessor, model, sampler and scheduler the recordings list. Each
   dataset's `README.md` covers adding one.
+- **A new field on a generation parameter model fails `tests/unit/test_parameter_data.py`** until a record under
+  `sd_backend_client/reference/data/parameters/` names it, at least as a `stub`, or `scripts/parameter_data.py`'s
+  `PLUMBING` lists it. The models covered are that script's `COVERED_MODELS`.
 - **Prevent flaky tests instead of quarantining them.**
   - Unit tests don't touch the network, a backend, or wall-clock time.
   - No retry markers. Beyond the conftest skips above, the only allowed markers are `skip`, with a reason and an

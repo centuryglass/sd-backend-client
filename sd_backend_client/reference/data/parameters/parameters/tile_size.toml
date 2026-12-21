@@ -1,0 +1,9 @@
+id = "tile_size"
+label = "Tile Size"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.tile_width", "DiffusionUpscalingParams.tile_height"]
+comfyui = ["UltimateSDUpscale.tile_width", "UltimateSDUpscale.tile_height"]

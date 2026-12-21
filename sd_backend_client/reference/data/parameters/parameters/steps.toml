@@ -1,0 +1,10 @@
+id = "steps"
+label = "Steps"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.steps"]
+webui = ["steps"]
+comfyui = ["KSampler.steps"]

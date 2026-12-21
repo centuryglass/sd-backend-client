@@ -1,0 +1,9 @@
+id = "inpainting_mask_invert"
+label = "Invert Mask"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.inpainting_mask_invert"]
+webui = ["inpainting_mask_invert"]

@@ -1,0 +1,8 @@
+id = "preservation_strength"
+label = "Preservation Strength"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionParams.soft_inpainting_params.preservation_strength"]

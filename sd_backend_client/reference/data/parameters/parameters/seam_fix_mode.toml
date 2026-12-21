@@ -1,0 +1,25 @@
+id = "seam_fix_mode"
+label = "Seam Fix Mode"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.seam_fix_mode"]
+comfyui = ["UltimateSDUpscale.seam_fix_mode"]
+
+[[values]]
+value = "None"
+label = "None"
+
+[[values]]
+value = "Band Pass"
+label = "Band Pass"
+
+[[values]]
+value = "Half Tile"
+label = "Half Tile"
+
+[[values]]
+value = "Half Tile + Intersections"
+label = "Half Tile + Intersections"

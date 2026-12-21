@@ -1,0 +1,9 @@
+id = "image_cfg_scale"
+label = "Image CFG Scale"
+research_status = "stub"
+applies_to = ["img2img", "inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.image_cfg_scale"]
+webui = ["image_cfg_scale"]

@@ -1,0 +1,9 @@
+id = "seam_fix_mask_blur"
+label = "Seam Fix Mask Blur"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.seam_fix_mask_blur"]
+comfyui = ["UltimateSDUpscale.seam_fix_mask_blur"]

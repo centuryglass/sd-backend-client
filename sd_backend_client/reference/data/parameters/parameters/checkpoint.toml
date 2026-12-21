@@ -1,0 +1,10 @@
+id = "checkpoint"
+label = "Checkpoint"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.sd_model_name"]
+webui = ["override_settings.sd_model_checkpoint"]
+comfyui = ["CheckpointLoaderSimple.ckpt_name", "CheckpointLoader.ckpt_name"]

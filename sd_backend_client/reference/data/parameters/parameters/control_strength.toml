@@ -1,0 +1,10 @@
+id = "control_strength"
+label = "Control Weight"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["ControlNetUnit.control_strength"]
+webui = ["weight"]
+comfyui = ["ControlNetApplyAdvanced.strength"]

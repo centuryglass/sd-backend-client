@@ -1,0 +1,9 @@
+id = "vae_tiling"
+label = "VAE Tiling"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["comfyui"]
+
+[names]
+library = ["ComfyUIDiffusionParams.vae_tiling_enabled", "ComfyUIDiffusionParams.vae_tile_size"]
+comfyui = ["VAEDecodeTiled.tile_size", "VAEEncodeTiled.tile_size"]

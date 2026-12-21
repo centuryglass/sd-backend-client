@@ -1,0 +1,8 @@
+id = "load_as_inpainting_model"
+label = "Inpainting Model Conditioning"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["comfyui"]
+
+[names]
+library = ["ComfyUIDiffusionParams.load_as_inpainting_model"]

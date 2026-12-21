@@ -1,0 +1,9 @@
+id = "initial_noise_multiplier"
+label = "Initial Noise Multiplier"
+research_status = "stub"
+applies_to = ["img2img", "inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.initial_noise_multiplier"]
+webui = ["initial_noise_multiplier"]

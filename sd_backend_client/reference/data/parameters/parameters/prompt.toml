@@ -1,0 +1,10 @@
+id = "prompt"
+label = "Prompt"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.prompt"]
+webui = ["prompt"]
+comfyui = ["CLIPTextEncode.text"]

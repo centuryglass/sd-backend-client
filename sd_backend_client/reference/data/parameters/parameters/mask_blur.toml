@@ -1,0 +1,9 @@
+id = "mask_blur"
+label = "Mask Blur"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.mask_blur", "DiffusionParams.mask_blur_x", "DiffusionParams.mask_blur_y"]
+webui = ["mask_blur", "mask_blur_x", "mask_blur_y"]

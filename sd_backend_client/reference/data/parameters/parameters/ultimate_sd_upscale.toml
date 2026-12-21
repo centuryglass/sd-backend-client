@@ -1,0 +1,8 @@
+id = "ultimate_sd_upscale"
+label = "Ultimate SD Upscale"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.use_ultimate_upscale_script"]
