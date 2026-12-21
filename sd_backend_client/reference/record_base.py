@@ -59,8 +59,13 @@ def expand_backends(backends: tuple[ServerScope, ...]) -> frozenset[Server]:
 
 
 class StrictModel(BaseModel):
-    """Base for every record model: frozen, unknown keys fail validation, and field docstrings become descriptions."""
-    model_config = ConfigDict(extra='forbid', frozen=True, use_attribute_docstrings=True)
+    """Base for every record model: frozen, unknown keys fail validation, and field docstrings become descriptions.
+
+    Fields may start with `model_` (`model_kinds`): pydantic below 2.10 warns on any such name unless the protected
+    namespaces are narrowed, and package imports must emit no warnings.
+    """
+    model_config = ConfigDict(extra='forbid', frozen=True, use_attribute_docstrings=True,
+                              protected_namespaces=('model_validate', 'model_dump'))
 
 
 def check_single_line(value: str) -> str:
