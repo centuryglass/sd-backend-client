@@ -1,0 +1,9 @@
+id = "tiling"
+label = "Tiling"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.tiling"]
+webui = ["tiling"]

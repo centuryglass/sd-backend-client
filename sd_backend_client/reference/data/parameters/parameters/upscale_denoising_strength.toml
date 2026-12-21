@@ -1,0 +1,10 @@
+id = "upscale_denoising_strength"
+label = "Upscale Denoising Strength"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.denoising_strength"]
+webui = ["denoising_strength"]
+comfyui = ["UltimateSDUpscale.denoise", "KSampler.denoise"]

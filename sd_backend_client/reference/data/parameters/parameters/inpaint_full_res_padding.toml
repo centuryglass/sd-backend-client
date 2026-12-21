@@ -1,0 +1,9 @@
+id = "inpaint_full_res_padding"
+label = "Masked Area Padding"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.inpaint_full_res_padding"]
+webui = ["inpaint_full_res_padding"]

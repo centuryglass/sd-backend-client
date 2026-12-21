@@ -1,0 +1,9 @@
+id = "soft_inpainting"
+label = "Soft Inpainting"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.soft_inpainting"]
+comfyui = ["DifferentialDiffusion.strength"]

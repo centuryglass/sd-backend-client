@@ -1,0 +1,8 @@
+id = "mask_influence"
+label = "Mask Influence"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionParams.soft_inpainting_params.mask_influence"]

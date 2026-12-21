@@ -1,0 +1,10 @@
+id = "image_size"
+label = "Image Size"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.width", "DiffusionParams.height"]
+webui = ["width", "height"]
+comfyui = ["EmptyLatentImage.width", "EmptyLatentImage.height"]

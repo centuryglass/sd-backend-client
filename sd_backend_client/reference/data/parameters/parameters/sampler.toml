@@ -1,0 +1,10 @@
+id = "sampler"
+label = "Sampler"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.sampler"]
+webui = ["sampler_name"]
+comfyui = ["KSampler.sampler_name", "UltimateSDUpscale.sampler_name"]

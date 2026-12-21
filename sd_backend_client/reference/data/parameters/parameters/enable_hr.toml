@@ -1,0 +1,9 @@
+id = "enable_hr"
+label = "Hires Fix"
+research_status = "stub"
+applies_to = ["txt2img"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.enable_hr"]
+webui = ["enable_hr"]

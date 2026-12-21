@@ -1,0 +1,8 @@
+id = "sd_upscaling"
+label = "Stable Diffusion Upscaling"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.use_stable_diffusion_upscaling"]

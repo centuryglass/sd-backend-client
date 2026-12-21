@@ -1,0 +1,8 @@
+id = "difference_contrast"
+label = "Difference Contrast"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionParams.soft_inpainting_params.difference_contrast"]

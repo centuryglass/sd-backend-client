@@ -1,9 +1,9 @@
 """Schema parts and loading helpers that every bundled reference dataset shares.
 
-A dataset (`data/controlnet/`, `data/sampling/`) is a folder of TOML records, one file per record, plus a
-`sources.toml` of cited sources. This module holds the text tiers every record carries, the source model, and the
-loader that validates one folder of records; each dataset's own module adds its record kinds. The text limits are
-the writing rules in `data/controlnet/README.md`, "Text tiers".
+A dataset (`data/controlnet/`, `data/sampling/`, `data/parameters/`) is a folder of TOML records, one file per
+record, plus a `sources.toml` of cited sources. This module holds the text tiers every record carries, the source
+model, the scoped usage notes, and the loader that validates one folder of records; each dataset's own module adds
+its record kinds. The text limits are the writing rules in `data/controlnet/README.md`, "Text tiers".
 """
 import re
 import tomllib
@@ -31,10 +31,41 @@ BACKENDS: tuple[ReferenceBackend, ...] = ('webui', 'forge', 'comfyui')
 
 _ModelT = TypeVar('_ModelT', bound=BaseModel)
 
+# The longest `UsageNote.text`, or a dataset's other note text.
+NOTE_MAX_CHARS = 240
+
+ModelFamily: TypeAlias = Literal['sd15', 'sd2', 'sdxl', 'sd3', 'flux', 'anima']
+ModelKind: TypeAlias = Literal['distilled', 'flow']
+Server: TypeAlias = Literal['a1111', 'forge', 'reforge', 'forge_neo', 'comfyui']
+"""One server the records tell apart. The four WebUI forks serve one API but differ in what some settings do."""
+ServerScope: TypeAlias = Server | Literal['webui']
+"""A backend in a scope or a setting binding. `webui` stands for every fork in `WEBUI_FORKS`."""
+
+SERVERS: tuple[Server, ...] = ('a1111', 'forge', 'reforge', 'forge_neo', 'comfyui')
+WEBUI_FORKS: tuple[Server, ...] = ('a1111', 'forge', 'reforge', 'forge_neo')
+
+
+def expand_backends(backends: tuple[ServerScope, ...]) -> frozenset[Server]:
+    """The backends a scope's `backends` covers, with `webui` expanded to every fork. Empty means all."""
+    if not backends:
+        return frozenset(SERVERS)
+    expanded: set[Server] = set()
+    for backend in backends:
+        if backend == 'webui':
+            expanded.update(WEBUI_FORKS)
+        else:
+            expanded.add(backend)
+    return frozenset(expanded)
+
 
 class StrictModel(BaseModel):
-    """Base for every record model: frozen, unknown keys fail validation, and field docstrings become descriptions."""
-    model_config = ConfigDict(extra='forbid', frozen=True, use_attribute_docstrings=True)
+    """Base for every record model: frozen, unknown keys fail validation, and field docstrings become descriptions.
+
+    Fields may start with `model_` (`model_kinds`): pydantic below 2.10 warns on any such name unless the protected
+    namespaces are narrowed, and package imports must emit no warnings.
+    """
+    model_config = ConfigDict(extra='forbid', frozen=True, use_attribute_docstrings=True,
+                              protected_namespaces=('model_validate', 'model_dump'))
 
 
 def check_single_line(value: str) -> str:
@@ -94,6 +125,46 @@ class TextRecord(StrictModel):
             if missing:
                 raise ValueError(f'a {self.research_status} record needs {", ".join(missing)}')
         return self
+
+
+class Scope(StrictModel):
+    """The cases a scoped entry holds for.
+
+    Each field narrows the scope, and an empty field means every case. Fields combine with AND, and the values within
+    one field with OR.
+    """
+    backends: tuple[ServerScope, ...] = ()
+    """Backends it holds on."""
+    base_models: tuple[ModelFamily, ...] = ()
+    """Model families it holds for."""
+    model_kinds: tuple[ModelKind, ...] = ()
+    """Kinds of loaded model it holds for, such as `distilled` for a Turbo checkpoint or an LCM LoRA."""
+
+    def overlaps(self, other: 'Scope') -> bool:
+        """Whether some case falls in both scopes."""
+        if not expand_backends(self.backends) & expand_backends(other.backends):
+            return False
+        for name in ('base_models', 'model_kinds'):
+            mine, theirs = getattr(self, name), getattr(other, name)
+            if mine and theirs and not set(mine) & set(theirs):
+                return False
+        return True
+
+
+class UsageNote(Scope):
+    """One piece of usage guidance no structured field expresses, with the cases it holds for."""
+    id: RecordId
+    """The note's id within its record, or within its dataset's `notes.toml` for a shared note.
+
+    Translations key on it.
+    """
+    text: str = Field(min_length=1, max_length=NOTE_MAX_CHARS)
+    """One or two plain sentences."""
+
+    @field_validator('text')
+    @classmethod
+    def _single_line(cls, value: str) -> str:
+        return check_single_line(value)
 
 
 class Setting(StrictModel):

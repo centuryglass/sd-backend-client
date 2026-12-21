@@ -1,0 +1,10 @@
+id = "control_start"
+label = "Starting Control Step"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["ControlNetUnit.control_start"]
+webui = ["guidance_start"]
+comfyui = ["ControlNetApplyAdvanced.start_percent"]

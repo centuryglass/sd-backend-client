@@ -1,0 +1,9 @@
+id = "seed_resize"
+label = "Resize Seed From"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.seed_resize_from_w", "DiffusionRequestBody.seed_resize_from_h"]
+webui = ["seed_resize_from_w", "seed_resize_from_h"]

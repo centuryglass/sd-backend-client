@@ -1,0 +1,10 @@
+id = "negative_prompt"
+label = "Negative Prompt"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.negative_prompt"]
+webui = ["negative_prompt"]
+comfyui = ["CLIPTextEncode.text"]

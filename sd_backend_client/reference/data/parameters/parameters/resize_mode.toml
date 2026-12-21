@@ -1,0 +1,25 @@
+id = "resize_mode"
+label = "Resize Mode"
+research_status = "stub"
+applies_to = ["img2img", "inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.resize_mode"]
+webui = ["resize_mode"]
+
+[[values]]
+value = "JUST_RESIZE"
+label = "Just Resize"
+
+[[values]]
+value = "CROP_AND_RESIZE"
+label = "Crop and Resize"
+
+[[values]]
+value = "RESIZE_AND_FILL"
+label = "Resize and Fill"
+
+[[values]]
+value = "RESIZE_LATENT_UPSCALE"
+label = "Just Resize (Latent Upscale)"

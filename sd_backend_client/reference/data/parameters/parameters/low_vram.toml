@@ -1,0 +1,9 @@
+id = "low_vram"
+label = "Low VRAM"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui"]
+
+[names]
+library = ["ControlNetUnit.low_vram"]
+webui = ["low_vram"]

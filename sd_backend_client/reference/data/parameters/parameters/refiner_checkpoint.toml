@@ -1,0 +1,9 @@
+id = "refiner_checkpoint"
+label = "Refiner"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.refiner_checkpoint"]
+webui = ["refiner_checkpoint"]

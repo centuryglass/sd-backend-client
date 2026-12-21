@@ -1,0 +1,10 @@
+id = "upscaler"
+label = "Upscaler"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.upscaling_mode"]
+webui = ["upscaler_1"]
+comfyui = ["UpscaleModelLoader.model_name"]

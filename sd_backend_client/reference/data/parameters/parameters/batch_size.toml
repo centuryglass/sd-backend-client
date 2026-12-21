@@ -1,0 +1,10 @@
+id = "batch_size"
+label = "Batch Size"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.batch_size"]
+webui = ["batch_size"]
+comfyui = ["EmptyLatentImage.batch_size", "RepeatLatentBatch.amount"]

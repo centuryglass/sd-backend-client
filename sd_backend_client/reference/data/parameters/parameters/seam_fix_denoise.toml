@@ -1,0 +1,9 @@
+id = "seam_fix_denoise"
+label = "Seam Fix Denoise"
+research_status = "stub"
+applies_to = ["upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionUpscalingParams.seam_fix_denoise"]
+comfyui = ["UltimateSDUpscale.seam_fix_denoise"]

@@ -1,0 +1,9 @@
+id = "clip_skip"
+label = "CLIP Skip"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["comfyui"]
+
+[names]
+library = ["ComfyUIDiffusionParams.clip_skip"]
+comfyui = ["CLIPSetLastLayer.stop_at_clip_layer"]

@@ -1,0 +1,9 @@
+id = "inpaint_full_res"
+label = "Inpaint Masked Area Only"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.inpaint_full_res"]
+webui = ["inpaint_full_res"]

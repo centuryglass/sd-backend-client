@@ -1,0 +1,10 @@
+id = "seed"
+label = "Seed"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
+backends = ["webui", "comfyui"]
+
+[names]
+library = ["DiffusionParams.seed"]
+webui = ["seed"]
+comfyui = ["KSampler.seed", "UltimateSDUpscale.seed"]

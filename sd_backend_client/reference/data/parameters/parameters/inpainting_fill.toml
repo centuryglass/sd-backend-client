@@ -1,0 +1,25 @@
+id = "inpainting_fill"
+label = "Masked Content"
+research_status = "stub"
+applies_to = ["inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.inpainting_fill"]
+webui = ["inpainting_fill"]
+
+[[values]]
+value = "FILL"
+label = "Fill"
+
+[[values]]
+value = "ORIGINAL"
+label = "Original"
+
+[[values]]
+value = "LATENT_NOISE"
+label = "Latent Noise"
+
+[[values]]
+value = "LATENT_NOTHING"
+label = "Latent Nothing"

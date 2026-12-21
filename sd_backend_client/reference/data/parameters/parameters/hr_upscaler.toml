@@ -1,0 +1,33 @@
+id = "hr_upscaler"
+label = "Hires Upscaler"
+research_status = "stub"
+applies_to = ["txt2img"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.hr_upscaler"]
+webui = ["hr_upscaler"]
+
+[[values]]
+value = "Latent"
+label = "Latent"
+
+[[values]]
+value = "Latent (antialiased)"
+label = "Latent (Antialiased)"
+
+[[values]]
+value = "Latent (bicubic)"
+label = "Latent (Bicubic)"
+
+[[values]]
+value = "Latent (bicubic antialiased)"
+label = "Latent (Bicubic Antialiased)"
+
+[[values]]
+value = "Latent (nearest)"
+label = "Latent (Nearest)"
+
+[[values]]
+value = "Latent (nearest-exact)"
+label = "Latent (Nearest-Exact)"

@@ -1,0 +1,9 @@
+id = "refiner_switch_at"
+label = "Refiner Switch At"
+research_status = "stub"
+applies_to = ["txt2img", "img2img", "inpaint"]
+backends = ["webui"]
+
+[names]
+library = ["DiffusionRequestBody.refiner_switch_at"]
+webui = ["refiner_switch_at"]
