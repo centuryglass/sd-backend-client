@@ -1,10 +1,32 @@
 id = "cfg_scale"
 label = "CFG Scale"
-research_status = "stub"
+summary = "How strongly the image follows the prompt; too high gives harsh colors and artifacts."
+description = """Raise it when the image ignores parts of the prompt, and lower it when colors look burnt, contrast is harsh or the \
+picture feels forced. For ordinary checkpoints, 5 to 8 is a good place to start: about 7 for SD 1.5 and slightly \
+lower for SDXL. Higher values also make images from different seeds more alike. Model pages often recommend a \
+range, which is worth following, since distilled models need far lower values."""
+how_it_works = """CFG stands for classifier-free guidance. At each step the model predicts the image twice, once with the prompt and \
+once with the negative prompt or no text. The difference between the two shows what the prompt contributes, and the \
+CFG scale multiplies it. At 1 the prompt's own prediction is used as it is, and higher values exaggerate it. This \
+trades variety for a closer match to the prompt. Large values push the result beyond the range the model was \
+trained on, which shows up as overexposed, oversaturated images."""
+sources = ["cfg_paper", "noise_schedule_flaws_paper", "runware_cfg_guide", "diffusers_text_to_image", "hf_animagine_xl_31", "hf_lcm_lora_sdxl", "hf_sdxl_turbo", "comfyui_samplers", "a1111_cfg_denoiser", "forge_sampling_function", "neo_sampling_function", "reforge_samplers"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["negative_prompt", "prompt", "sampler"]
 
 [names]
 library = ["DiffusionParams.cfg_scale"]
 webui = ["cfg_scale"]
 comfyui = ["KSampler.cfg", "UltimateSDUpscale.cfg"]
+
+[[usage.notes]]
+id = "low_when_distilled"
+text = "Distilled models need a low scale: 1 for SDXL Turbo and between 1 and 2 for LCM. Ordinary values give burnt images."
+model_kinds = ["distilled"]
+
+[[usage.notes]]
+id = "faster_at_1"
+text = "At 1 the negative prompt is skipped, so each step takes about half the work."
+backends = ["comfyui", "forge", "reforge", "forge_neo"]

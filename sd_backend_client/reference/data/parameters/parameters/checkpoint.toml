@@ -1,10 +1,28 @@
 id = "checkpoint"
 label = "Checkpoint"
-research_status = "stub"
+summary = "The model that draws the image; it decides which styles and subjects come out well."
+description = """This choice affects the result more than any other setting. Pick a checkpoint made for the look you want, such as \
+photographs, anime or illustration, and read its model page for the image size, CFG scale, steps and prompt style \
+it expects. Settings that suit one checkpoint can spoil another. The model family matters as well: add-ons such as \
+LoRAs are made for one family, such as SD 1.5 or SDXL."""
+how_it_works = """A checkpoint file usually bundles three networks. A text encoder turns the prompt into numbers, a denoising network \
+removes noise step by step, and a VAE converts between pixels and the compressed latent image the denoiser works \
+on. Fine-tuned checkpoints start from a base model such as SD 1.5 or SDXL and are trained further on chosen images, \
+which shifts what they draw by default and the words they respond to. The backend reads the file to recognize its \
+family and loads it into memory, so the first image after a switch takes longer."""
+sources = ["ldm_paper", "sdxl_paper", "hf_sd15", "hf_animagine_xl_31", "hf_lcm_lora_sdxl", "comfyui_examples_faq", "comfyui_nodes", "comfyui_sd"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["clip_skip", "model_config"]
 
 [names]
 library = ["DiffusionParams.sd_model_name"]
 webui = ["override_settings.sd_model_checkpoint"]
 comfyui = ["CheckpointLoaderSimple.ckpt_name", "CheckpointLoader.ckpt_name"]
+
+[[usage.notes]]
+id = "missing_text_encoder"
+text = "A few checkpoints come without a text encoder and give incoherent images in ComfyUI's ordinary loader."
+backends = ["comfyui"]
+base_models = ["sd15"]

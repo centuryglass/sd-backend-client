@@ -3,6 +3,7 @@ label = "Hires Fix"
 research_status = "stub"
 applies_to = ["txt2img"]
 backends = ["webui"]
+related = ["image_size"]
 
 [names]
 library = ["DiffusionRequestBody.enable_hr"]

@@ -1,8 +1,19 @@
 id = "batch_count"
 label = "Batch Count"
-research_status = "stub"
+summary = "How many batches to run one after another; more take longer but need no extra memory."
+description = """Raise it to collect many variations without using more graphics memory. The total number of images is the batch \
+count multiplied by the batch size, so 4 batches of 2 make 8 images. It is the safer way to get more images when \
+memory is tight, at large sizes or with a heavy checkpoint. A run with many batches is a good way to explore a \
+prompt before choosing one seed to refine."""
+how_it_works = """WebUI plans every image in the job up front and gives each one its own prompt and seed, counting up from the first. \
+It then works through the list a batch at a time, running the full set of steps for each batch before starting the \
+next. Only the current batch is being denoised, so the memory needed depends on the batch size and not on the \
+count."""
+sources = ["a1111_processing"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["batch_size", "seed"]
 
 [names]
 library = ["DiffusionRequestBody.n_iter"]

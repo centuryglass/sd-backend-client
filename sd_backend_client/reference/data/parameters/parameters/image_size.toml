@@ -1,10 +1,38 @@
 id = "image_size"
 label = "Image Size"
-research_status = "stub"
+summary = "The width and height of the generated image, which also shape its composition."
+description = """Stay close to the size the checkpoint was trained on, about 512x512 for SD 1.5 and 1024x1024 for SDXL. For other \
+shapes, make one side longer and the other shorter so the total area stays similar. Going far above the trained \
+size tends to repeat subjects or distort bodies, so for a large picture generate at a normal size and upscale it. \
+Shape matters too: a tall frame suits a standing figure and a wide one a landscape. Use multiples of 8."""
+how_it_works = """Stable Diffusion doesn't paint pixels directly. It works on a compressed version of the image, called a latent, \
+that is one eighth as wide and tall, and a decoder expands it at the end. That is why sizes come in multiples of 8. \
+The model learned how objects fill a frame at its training size. On a much larger canvas its view of the picture \
+covers too little of the whole, so it draws the same subject more than once. SDXL was also trained on many aspect \
+ratios of about the same area, so it handles wide and tall shapes well."""
+sources = ["ldm_paper", "sdxl_paper", "scalecrafter_paper", "hf_sd15", "hf_animagine_xl_31", "hf_sdxl_turbo", "diffusers_text_to_image", "comfyui_nodes", "a1111_processing"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui", "comfyui"]
+related = ["batch_size", "enable_hr", "seed", "vae_tiling"]
 
 [names]
 library = ["DiffusionParams.width", "DiffusionParams.height"]
 webui = ["width", "height"]
 comfyui = ["EmptyLatentImage.width", "EmptyLatentImage.height"]
+
+[[usage.notes]]
+id = "sdxl_shapes"
+text = "Sizes that suit SDXL include 1024x1024, 1152x896, 1216x832, 1344x768 and 1536x640, or the same turned upright."
+base_models = ["sdxl"]
+
+[[usage.notes]]
+id = "turbo_size"
+text = "SDXL Turbo works best at 512x512, unlike SDXL itself."
+base_models = ["sdxl"]
+model_kinds = ["distilled"]
+
+[[usage.notes]]
+id = "match_source_shape"
+text = "Match the source image's proportions, or it is stretched or cropped to fit."
+contexts = ["img2img", "inpaint"]

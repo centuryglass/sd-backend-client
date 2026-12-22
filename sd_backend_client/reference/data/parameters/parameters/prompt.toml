@@ -1,10 +1,43 @@
 id = "prompt"
 label = "Prompt"
-research_status = "stub"
+summary = "Describes what the image should show, in words or tags the checkpoint understands."
+description = """Name the subject first, then the setting, style, lighting and framing you want. How to phrase it depends on the \
+checkpoint: base models learned from English captions, while many anime models learned from comma-separated tags \
+and respond best to those. The checkpoint's model page usually says which. Change one thing at a time with a fixed \
+seed to see what each word does. Put a phrase in parentheses with a number, such as (red hat:1.2), to strengthen \
+it, or use a number below 1 to weaken it."""
+how_it_works = """The prompt is cut into tokens, which are words or pieces of words, and a text encoder turns them into numbers that \
+carry their meaning. Stable Diffusion 1.x uses CLIP, a network trained to match pictures with captions, and SDXL \
+uses two such encoders. At every step the image model looks at those numbers through its cross-attention layers, \
+which let each part of the picture respond to the words. CLIP reads 75 prompt tokens at a time, so both backends \
+split a longer prompt into chunks, encode each one separately and join the results."""
+sources = ["ldm_paper", "clip_paper", "sdxl_paper", "hf_sd15", "hf_animagine_xl_31", "a1111_wiki_features", "a1111_emphasis", "comfyui_examples_faq", "comfyui_nodes", "comfyui_sd1_clip"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["cfg_scale", "clip_skip", "negative_prompt", "styles"]
 
 [names]
 library = ["DiffusionParams.prompt"]
 webui = ["prompt"]
 comfyui = ["CLIPTextEncode.text"]
+
+[[usage.notes]]
+id = "weights_not_averaged"
+text = "Weights act more strongly than in WebUI, which by default evens them out across the prompt. Use smaller adjustments when moving a prompt over."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "extra_syntax"
+text = "Square brackets weaken a phrase, [from:to:when] swaps text partway through, BREAK starts a new chunk and AND combines separate prompts."
+backends = ["webui"]
+
+[[usage.notes]]
+id = "no_webui_syntax"
+text = "The built-in text encoder node reads only parentheses and their weights. WebUI's square brackets, BREAK and AND are treated as ordinary text."
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "describe_whole_result"
+text = "Describe the picture you want to end up with, including parts of the source that should stay, since the whole image is redrawn to match the prompt."
+contexts = ["img2img"]

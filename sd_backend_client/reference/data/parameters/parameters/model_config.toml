@@ -1,8 +1,19 @@
 id = "model_config"
 label = "Model Config"
-research_status = "stub"
+summary = "A file that tells ComfyUI how to load an older checkpoint; normally left unset."
+description = """Leave this unset. ComfyUI recognizes a checkpoint's type by itself, and its developers have marked loading with a \
+config as outdated. It is worth trying only for an older SD 1.x or 2.x checkpoint that comes with its own config \
+file, or one that gives noisy or broken images because its type was recognized wrongly. Pick a config made for that \
+checkpoint's family, since a mismatched one can ruin the image."""
+how_it_works = """Early Stable Diffusion releases came with a text file describing the model: its layers, its text encoder and how it \
+was trained to predict noise. ComfyUI now works out nearly all of that from the checkpoint itself, even when a \
+config is given. It reads only two things from the config: whether the model uses v-prediction, a different way of \
+expressing its estimate, and which layer of the text encoder to use, which is the same choice CLIP skip makes."""
+sources = ["comfyui_nodes", "comfyui_sd"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["comfyui"]
+related = ["checkpoint", "clip_skip"]
 
 [names]
 library = ["ComfyUIDiffusionParams.sd_model_config"]
