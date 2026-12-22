@@ -52,6 +52,8 @@ def test_to_dict_sends_the_documented_inpaint_area_defaults_only_with_a_mask():
     mask = Image.new('L', (2, 2), 255)
     data = DiffusionRequestBody(mask=mask).to_dict()
     assert data['inpaint_full_res'] is False
+    assert 'inpaint_full_res_padding' not in data
+    data = DiffusionRequestBody(mask=mask, inpaint_full_res=True).to_dict()
     assert data['inpaint_full_res_padding'] == INPAINT_FULL_RES_PADDING_DEFAULT
     data = DiffusionRequestBody(mask=mask, inpaint_full_res=True, inpaint_full_res_padding=0).to_dict()
     assert data['inpaint_full_res'] is True

@@ -248,7 +248,8 @@ class DiffusionRequestBody(DiffusionParams):
         if self.mask is not None:
             # The server's API defaults differ from the documented ones: it crops to the mask, with no padding.
             data.setdefault('inpaint_full_res', False)
-            data.setdefault('inpaint_full_res_padding', INPAINT_FULL_RES_PADDING_DEFAULT)
+            if data['inpaint_full_res']:
+                data.setdefault('inpaint_full_res_padding', INPAINT_FULL_RES_PADDING_DEFAULT)
         # The WebUI request schema has no sd_model_name field; the checkpoint is selected through override_settings.
         data.pop('inpaint_crop_points', None)  # client-side only; WebUI has no such field
         data.pop('return_uncomposited', None)  # client-side only; the WebUI always composites
