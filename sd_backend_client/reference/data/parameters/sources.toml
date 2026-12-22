@@ -50,6 +50,24 @@ url = "https://arxiv.org/abs/2310.07702"
 kind = "paper"
 accessed = "2026-12-22"
 
+[sdedit_paper]
+title = "SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations (Meng et al., 2021)"
+url = "https://arxiv.org/abs/2108.01073"
+kind = "paper"
+accessed = "2026-12-22"
+
+[instructpix2pix_paper]
+title = "InstructPix2Pix: Learning to Follow Image Editing Instructions (Brooks et al., 2022)"
+url = "https://arxiv.org/abs/2211.09800"
+kind = "paper"
+accessed = "2026-12-22"
+
+[differential_diffusion_paper]
+title = "Differential Diffusion: Giving Each Pixel Its Strength (Levin and Fried, 2023)"
+url = "https://arxiv.org/abs/2306.00950"
+kind = "paper"
+accessed = "2026-12-22"
+
 # Model cards
 
 [hf_sd15]
@@ -85,6 +103,18 @@ accessed = "2026-12-22"
 [hf_nai_anime_v2]
 title = "NovelAI/nai-anime-v2 model card"
 url = "https://huggingface.co/NovelAI/nai-anime-v2"
+kind = "model_card"
+accessed = "2026-12-22"
+
+[hf_sd15_inpainting]
+title = "stable-diffusion-v1-5/stable-diffusion-inpainting model card"
+url = "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting"
+kind = "model_card"
+accessed = "2026-12-22"
+
+[hf_sdxl_inpainting]
+title = "diffusers/stable-diffusion-xl-1.0-inpainting-0.1 model card"
+url = "https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1"
 kind = "model_card"
 accessed = "2026-12-22"
 
@@ -126,6 +156,18 @@ url = "https://github.com/huggingface/diffusers/blob/v0.30.0/docs/source/en/usin
 kind = "official_docs"
 accessed = "2026-12-22"
 
+[diffusers_img2img]
+title = "Diffusers documentation: Image-to-image"
+url = "https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/img2img.md"
+kind = "official_docs"
+accessed = "2026-12-22"
+
+[diffusers_inpaint]
+title = "Diffusers documentation: Inpainting"
+url = "https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/inpaint.md"
+kind = "official_docs"
+accessed = "2026-12-22"
+
 # Tutorials
 
 [runware_steps_guide]
@@ -137,6 +179,12 @@ accessed = "2026-12-22"
 [runware_cfg_guide]
 title = "CFG Scale: Balancing creativity and prompt adherence (Runware)"
 url = "https://runware.ai/docs/learn/cfg-scale"
+kind = "tutorial"
+accessed = "2026-12-22"
+
+[rundiffusion_img2img]
+title = "Img2img guide (RunDiffusion)"
+url = "https://www.rundiffusion.com/img2img-docs"
 kind = "tutorial"
 accessed = "2026-12-22"
 
@@ -312,3 +360,120 @@ accessed = "2026-12-22"
 project = "stable-diffusion-webui-reForge"
 commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
 path = "comfy/samplers.py"
+
+[comfyui_differential_diffusion]
+title = "ComfyUI Differential Diffusion node"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy_extras/nodes_differential_diffusion.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy_extras/nodes_differential_diffusion.py"
+
+[comfyui_model_base]
+title = "ComfyUI inpainting model inputs"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/model_base.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/model_base.py"
+
+[a1111_masking]
+title = "stable-diffusion-webui mask cropping and fill"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/masking.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/masking.py"
+
+[a1111_images]
+title = "stable-diffusion-webui image resizing"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/images.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/images.py"
+
+[a1111_samplers_kdiffusion]
+title = "stable-diffusion-webui img2img starting noise"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_kdiffusion.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_kdiffusion.py"
+
+[a1111_soft_inpainting]
+title = "stable-diffusion-webui Soft Inpainting script and its built-in help"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/extensions-builtin/soft-inpainting/scripts/soft_inpainting.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "extensions-builtin/soft-inpainting/scripts/soft_inpainting.py"
+
+[forge_soft_inpainting]
+title = "Stable Diffusion WebUI Forge Soft Inpainting script"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/extensions-builtin/soft-inpainting/scripts/soft_inpainting.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "extensions-builtin/soft-inpainting/scripts/soft_inpainting.py"
+
+[forge_processing]
+title = "Stable Diffusion WebUI Forge generation loop"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/processing.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/processing.py"
+
+[neo_soft_inpainting]
+title = "Forge Neo Soft Inpainting script"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/extensions-builtin/soft-inpainting/scripts/soft_inpainting.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "extensions-builtin/soft-inpainting/scripts/soft_inpainting.py"
+
+[neo_processing]
+title = "Forge Neo generation loop"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/modules/processing.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "modules/processing.py"
+
+[neo_images]
+title = "Forge Neo image resizing"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/modules/images.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "modules/images.py"
+
+[reforge_soft_inpainting]
+title = "reForge Soft Inpainting script"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/extensions-builtin/soft-inpainting/scripts/soft_inpainting.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "extensions-builtin/soft-inpainting/scripts/soft_inpainting.py"
+
+[reforge_cfg_denoiser]
+title = "reForge guidance loop"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/modules/sd_samplers_cfg_denoiser.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "modules/sd_samplers_cfg_denoiser.py"

@@ -14,7 +14,7 @@ sources = ["ldm_paper", "sdxl_paper", "hf_sd15", "hf_animagine_xl_31", "hf_lcm_l
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
-related = ["clip_skip", "model_config"]
+related = ["clip_skip", "load_as_inpainting_model", "model_config"]
 
 [names]
 library = ["DiffusionParams.sd_model_name"]

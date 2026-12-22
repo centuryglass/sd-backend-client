@@ -1,8 +1,17 @@
 id = "difference_contrast"
 label = "Difference Contrast"
-research_status = "stub"
+summary = "How sharply the final overlay switches between original and new pixels."
+description = """Raise it when faint ghosts of the original show through the new content. Lower it when the switch from one to the \
+other is abrupt. Set the difference threshold first, since that decides where the switch happens."""
+how_it_works = """When generation ends, soft inpainting lays original pixels back over spots that changed little. Around the difference \
+threshold the two images are mixed, and this setting controls how wide that mixing zone is. Low values spread it over \
+a large range of differences, so both images can be visible at once. High values narrow it until each spot is nearly \
+all original or all new."""
+sources = ["a1111_soft_inpainting", "forge_soft_inpainting", "reforge_soft_inpainting", "neo_soft_inpainting"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui"]
+related = ["difference_threshold", "soft_inpainting"]
 
 [names]
 library = ["DiffusionParams.soft_inpainting_params.difference_contrast"]

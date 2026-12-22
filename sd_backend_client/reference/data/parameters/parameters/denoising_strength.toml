@@ -1,11 +1,33 @@
 id = "denoising_strength"
 label = "Denoising Strength"
-research_status = "stub"
-applies_to = ["img2img", "inpaint"]
+summary = "How much the source image changes: 0 keeps it, and 1 replaces nearly everything."
+description = """Start around 0.5 and adjust. Low values, roughly 0.2 to 0.35, keep the composition and make small refinements. Middle \
+values rework details and style while the main shapes stay. From about 0.7 up, expect new content that only loosely \
+follows the source. Raise it when the result looks too much like the original, and lower it when the subject, pose or \
+layout gets lost."""
+how_it_works = """The source image is partly covered with noise, and the model then removes that noise while following the prompt. The \
+strength sets how much noise goes in, which is the same as choosing how far into generation to begin. A little noise \
+hides only fine detail, so the large shapes survive and guide the result. A lot of noise hides the shapes too, and \
+the model has to invent them. More noise tends to give a more natural-looking image that is less faithful to the \
+source."""
+sources = ["sdedit_paper", "diffusers_img2img", "diffusers_inpaint", "rundiffusion_img2img", "comfyui_samplers", "a1111_processing", "a1111_samplers_common", "a1111_samplers_kdiffusion"]
+research_status = "verified"
+applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui", "comfyui"]
-related = ["steps"]
+related = ["image_cfg_scale", "initial_noise_multiplier", "inpainting_fill", "resize_mode", "steps"]
 
 [names]
 library = ["DiffusionParams.denoising_strength"]
 webui = ["denoising_strength"]
 comfyui = ["KSampler.denoise"]
+
+[[usage.notes]]
+id = "hires_second_pass"
+text = "With hires fix on, it sets how much the second pass changes the enlarged first image. Otherwise text-to-image ignores it."
+contexts = ["txt2img"]
+backends = ["webui"]
+
+[[usage.notes]]
+id = "only_the_mask_changes"
+text = "Only the masked area changes, so a high value is safe for the rest of the picture. Lower it if the new content no longer fits its surroundings."
+contexts = ["inpaint"]

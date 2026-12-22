@@ -1,8 +1,17 @@
 id = "inpaint_full_res_padding"
 label = "Masked Area Padding"
-research_status = "stub"
+summary = "How much of the surrounding picture is included when only the masked area is inpainted."
+description = """Raise it when the new content does not match its surroundings, so the model can see more of them. Lower it to spend \
+more of the output size on the masked area itself, which leaves room for finer detail. It has no effect when \
+inpainting the whole picture."""
+how_it_works = """When only the masked area is inpainted, the model works on a crop and knows nothing about the rest of the picture. \
+The padding widens that crop by a number of source pixels on each side, stopping at the image border. Everything in \
+the crop shares the same output size, so a wider crop shows more context and enlarges the masked part less."""
+sources = ["a1111_wiki_features", "a1111_masking", "a1111_processing", "diffusers_inpaint"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui", "comfyui"]
+related = ["inpaint_full_res"]
 
 [names]
 library = ["DiffusionParams.inpaint_full_res_padding"]

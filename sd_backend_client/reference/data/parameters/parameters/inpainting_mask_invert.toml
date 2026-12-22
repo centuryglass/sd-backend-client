@@ -1,8 +1,15 @@
 id = "inpainting_mask_invert"
 label = "Invert Mask"
-research_status = "stub"
+summary = "Swaps the mask, so everything outside it is regenerated and the masked area is kept."
+description = """Turn it on when it is easier to mark what should stay than what should change. Masking a person and inverting \
+replaces the background, for example."""
+how_it_works = """The mask's light and dark areas are exchanged before anything else uses it. Blur, cropping and the final overlay then \
+all follow the swapped mask, so the setting behaves as though the opposite area had been painted."""
+sources = ["a1111_wiki_features", "a1111_processing"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui"]
+related = []
 
 [names]
 library = ["DiffusionRequestBody.inpainting_mask_invert"]

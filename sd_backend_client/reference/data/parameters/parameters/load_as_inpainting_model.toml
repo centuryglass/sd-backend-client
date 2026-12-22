@@ -1,8 +1,23 @@
 id = "load_as_inpainting_model"
 label = "Inpainting Model Conditioning"
-research_status = "stub"
+summary = "Gives an inpainting checkpoint the masked image it was trained to expect."
+description = """Turn it on when using a checkpoint made for inpainting, such as SD 1.5 Inpainting. These checkpoints are much better \
+at fitting new content to its surroundings. Leave it off for ordinary checkpoints, which ignore the extra \
+information."""
+how_it_works = """An inpainting checkpoint has extra inputs. Besides the noisy image, it receives the mask and a copy of the source \
+with the masked area blanked out, at every step. It was trained to fill the hole so that it fits what is around it. \
+With this setting on, ComfyUI prepares that blanked copy. With it off, the checkpoint is handed the source with \
+nothing blanked out, which is not what it learned from."""
+sources = ["hf_sd15_inpainting", "hf_sdxl_inpainting", "a1111_wiki_features", "comfyui_nodes", "comfyui_model_base"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["comfyui"]
+related = ["checkpoint"]
 
 [names]
 library = ["ComfyUIDiffusionParams.load_as_inpainting_model"]
+
+[[usage.notes]]
+id = "sdxl_below_full_denoise"
+text = "SD-XL Inpainting 0.1 gives less sharp images at a denoising strength of 1. Its authors suggest staying just below, such as 0.99."
+base_models = ["sdxl"]

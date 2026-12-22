@@ -1,8 +1,17 @@
 id = "resize_mode"
 label = "Resize Mode"
-research_status = "stub"
+summary = "How the source image is fitted to the output size when the two differ."
+description = """It matters only when the source and the output differ in size. If they have the same proportions, the first three \
+choices give the same result. Otherwise pick what to give up: true proportions, the edges of the picture, or an exact \
+match at the borders. Setting an output size with the source's proportions avoids the choice."""
+how_it_works = """Generation works at one fixed size, so the source has to be brought to that size first. The first three modes resize \
+the picture itself before the VAE encodes it into latents, the compact form the model works on. The latent upscale \
+mode encodes the picture at its original size and stretches the latents."""
+sources = ["a1111_images", "a1111_processing", "neo_images", "neo_processing", "rundiffusion_img2img"]
+research_status = "verified"
 applies_to = ["img2img", "inpaint"]
 backends = ["webui"]
+related = ["denoising_strength", "image_size", "inpaint_full_res"]
 
 [names]
 library = ["DiffusionRequestBody.resize_mode"]
@@ -11,15 +20,36 @@ webui = ["resize_mode"]
 [[values]]
 value = "JUST_RESIZE"
 label = "Just Resize"
+summary = "Stretches the source to the output size, distorting it if the proportions differ."
+description = """Use it when the proportions already match, or are close enough that the stretch will not show."""
 
 [[values]]
 value = "CROP_AND_RESIZE"
 label = "Crop and Resize"
+summary = "Fills the output with the source and trims whatever sticks out, keeping proportions."
+description = """Use it when the edges of the picture can go. The crop is centered."""
 
 [[values]]
 value = "RESIZE_AND_FILL"
 label = "Resize and Fill"
+summary = "Fits the whole source inside the output and smears its edge colors into the empty bands."
+description = """Use it to keep the whole picture. The bands are streaks of edge color, so a high denoising strength is needed to turn \
+them into believable content."""
 
 [[values]]
 value = "RESIZE_LATENT_UPSCALE"
 label = "Just Resize (Latent Upscale)"
+summary = "Stretches the encoded source instead of its pixels, leaving more for the model to redraw."
+description = """Use it when enlarging a picture you want the model to reinterpret. Stretching adds no detail, so it relies on \
+denoising to redraw it. Like Just Resize, it ignores proportions."""
+
+[[usage.notes]]
+id = "ignored_when_masked_only"
+text = "It has no effect when inpainting the masked area only, where the crop is always fitted the same way."
+contexts = ["inpaint"]
+
+[[usage.notes]]
+id = "no_latent_upscale_inpaint"
+text = "Just Resize (Latent Upscale) fails when inpainting the whole picture. Choose another mode."
+contexts = ["inpaint"]
+backends = ["forge_neo"]

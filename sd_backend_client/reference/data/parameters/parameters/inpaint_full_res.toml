@@ -1,8 +1,18 @@
 id = "inpaint_full_res"
 label = "Inpaint Masked Area Only"
-research_status = "stub"
+summary = "Zooms in on the masked area, regenerates it at the full output size and pastes it back."
+description = """Turn it on to fix small things in a large picture, such as a face or a hand. The masked area gets the whole output \
+size to itself, so it can hold far more detail than it would as a corner of the full image. The model then sees only \
+the area around the mask. If the new content ignores the lighting or scale of the rest of the picture, add padding or \
+turn this off."""
+how_it_works = """A box is drawn around the mask, widened by the padding, and grown to the proportions of the output. That crop is \
+resized to the output size and inpainted as if it were the whole picture. The result is scaled back down and laid \
+over the original through the mask, so nothing outside the masked area changes."""
+sources = ["a1111_wiki_features", "a1111_processing", "a1111_masking", "diffusers_inpaint"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui", "comfyui"]
+related = ["image_size", "inpaint_full_res_padding", "mask_blur", "resize_mode"]
 
 [names]
 library = ["DiffusionParams.inpaint_full_res"]

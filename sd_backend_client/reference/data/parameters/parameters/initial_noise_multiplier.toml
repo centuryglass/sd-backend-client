@@ -1,8 +1,17 @@
 id = "initial_noise_multiplier"
 label = "Initial Noise Multiplier"
-research_status = "stub"
+summary = "Scales the noise added to the source image before it is redrawn."
+description = """Leave it at 1 for normal results. Raising it slightly can bring extra detail into an image-to-image result. It is \
+very sensitive: the useful range is about 1 to 1.1."""
+how_it_works = """Image-to-image covers the source with noise and has the model remove it. The model expects a set amount of noise at \
+each point in that process. This setting multiplies the starting noise without telling the model, so above 1 a little \
+more is left in the picture than the model accounts for, and part of it gets turned into detail. It scales the noise \
+everywhere, not only under a mask."""
+sources = ["a1111_wiki_features", "a1111_processing", "a1111_samplers_kdiffusion", "a1111_shared_options"]
+research_status = "verified"
 applies_to = ["img2img", "inpaint"]
 backends = ["webui"]
+related = ["denoising_strength"]
 
 [names]
 library = ["DiffusionRequestBody.initial_noise_multiplier"]
