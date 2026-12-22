@@ -1,9 +1,25 @@
 id = "image_cfg_scale"
 label = "Image CFG Scale"
-research_status = "stub"
+summary = "How closely an InstructPix2Pix edit sticks to the source image."
+description = """It works only with InstructPix2Pix checkpoints, which edit a picture from an instruction such as 'make it winter'. \
+Raise it when the edit destroys too much of the source, and lower it when the edit is too timid. Values from 1 to 1.5 \
+usually work best, with a CFG scale of 5 to 10. The two pull against each other, so adjust them together. Use a \
+denoising strength of 1, since the model receives the source image separately."""
+how_it_works = """An InstructPix2Pix model is given both the source image and the instruction at every step. It predicts the result \
+three times: with neither, with the image alone, and with both. The difference the image makes is multiplied by this \
+scale, and the further difference the instruction makes is multiplied by the CFG scale. Raising one strengthens its \
+pull on the result."""
+sources = ["instructpix2pix_paper", "a1111_wiki_features", "a1111_cfg_denoiser", "a1111_processing", "forge_processing", "neo_processing", "reforge_cfg_denoiser"]
+research_status = "verified"
 applies_to = ["img2img", "inpaint"]
-backends = ["webui"]
+backends = ["a1111"]
+related = ["cfg_scale", "denoising_strength"]
 
 [names]
 library = ["DiffusionRequestBody.image_cfg_scale"]
 webui = ["image_cfg_scale"]
+
+[[usage.notes]]
+id = "no_effect_at_1"
+text = "At exactly 1 the server uses ordinary guidance, which gives the same result with less work."
+backends = ["a1111"]

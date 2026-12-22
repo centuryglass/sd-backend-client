@@ -1,8 +1,16 @@
 id = "transition_contrast_boost"
 label = "Transition Contrast Boost"
-research_status = "stub"
+summary = "Keeps the blended edge from turning flat and washed out; too high oversaturates it."
+description = """Raise it when the transition between new and original content looks faded or lacks detail. Lower it when colors there \
+become too strong."""
+how_it_works = """Averaging two different images tends to weaken both, since details that disagree cancel out. After mixing the \
+original with the new content, this setting restores the lost strength. It rescales the mix so that its intensity \
+falls between those of the two sources, and higher values push it toward the stronger one."""
+sources = ["a1111_soft_inpainting", "forge_soft_inpainting", "reforge_soft_inpainting", "neo_soft_inpainting"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui"]
+related = ["preservation_strength", "soft_inpainting"]
 
 [names]
 library = ["DiffusionParams.soft_inpainting_params.transition_contrast_boost"]

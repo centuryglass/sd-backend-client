@@ -1,9 +1,28 @@
 id = "soft_inpainting"
 label = "Soft Inpainting"
-research_status = "stub"
+summary = "Lets the change fade out gradually across a blurred mask edge, for smoother blends."
+description = """Turn it on when ordinary inpainting leaves a seam, or when a change should melt into its surroundings, as with fog, \
+skin or lighting. It needs a wide soft edge to work with, so raise mask blur well above its usual value. With a \
+hard-edged mask it has little to do."""
+how_it_works = """Ordinary inpainting treats each spot as either changing or fixed, and blends the two only at the end. Soft inpainting \
+lets the gray parts of the mask change by an in-between amount while the image is being generated, like giving each \
+spot its own denoising strength. The model sees the half-changed edge as it works, so it can draw content that joins \
+up across it."""
+sources = ["differential_diffusion_paper", "a1111_wiki_features", "a1111_soft_inpainting", "comfyui_differential_diffusion", "comfyui_samplers"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui", "comfyui"]
+related = ["difference_contrast", "difference_threshold", "differential_diffusion_strength", "mask_blur", "mask_influence", "mask_round", "preservation_strength", "schedule_bias", "transition_contrast_boost"]
 
 [names]
 library = ["DiffusionParams.soft_inpainting"]
-comfyui = ["DifferentialDiffusion.strength"]
+
+[[usage.notes]]
+id = "keeps_unchanged_spots"
+text = "The final overlay follows how much each spot changed rather than the mask alone. Spots that barely changed return to the original pixels."
+backends = ["webui"]
+
+[[usage.notes]]
+id = "later_start_for_gray"
+text = "Lighter gray areas start changing earlier than darker ones, and every spot changes fully once it has started."
+backends = ["comfyui"]

@@ -1,8 +1,17 @@
 id = "preservation_strength"
 label = "Preservation Strength"
-research_status = "stub"
+summary = "How strongly partly masked areas hold on to the original image."
+description = """Raise it when too much of the soft edge gets replaced, and lower it when the new content fades out before it reaches \
+the edge. The right value shifts with schedule bias, CFG scale, denoising strength and the prompt, so revisit it \
+after changing those. Avoid 0, which removes the protection altogether."""
+how_it_works = """At every step, partly masked areas are a mix of the new content and the original. This setting multiplies the weight \
+given to the original in that mix, as though the original had been blended in several times over. At 0 the original \
+is not blended in at all, so even areas outside the mask are free to change until the final overlay."""
+sources = ["a1111_soft_inpainting", "forge_soft_inpainting", "reforge_soft_inpainting", "neo_soft_inpainting"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui"]
+related = ["mask_influence", "schedule_bias", "soft_inpainting", "transition_contrast_boost"]
 
 [names]
 library = ["DiffusionParams.soft_inpainting_params.preservation_strength"]

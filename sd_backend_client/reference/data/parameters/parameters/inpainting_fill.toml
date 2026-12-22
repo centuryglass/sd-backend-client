@@ -1,8 +1,17 @@
 id = "inpainting_fill"
 label = "Masked Content"
-research_status = "stub"
+summary = "What the masked area holds before inpainting starts."
+description = """Original suits most work: the new content grows out of what was there, and denoising strength decides how far it \
+moves. The other choices discard the old content, which helps when something should disappear or be replaced by \
+something unrelated. They need a high denoising strength, or their starting colors and noise show through."""
+how_it_works = """Inpainting adds noise to the masked area and then removes it, so whatever sat there first still influences the result \
+unless the noise hides it completely. This setting swaps that starting content. Fill repaints the picture itself, and \
+the two latent choices change its encoded form. The model then treats the replacement as if it were the source image."""
+sources = ["a1111_wiki_features", "a1111_masking", "a1111_processing", "sdedit_paper"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui"]
+related = ["denoising_strength"]
 
 [names]
 library = ["DiffusionRequestBody.inpainting_fill"]
@@ -11,15 +20,24 @@ webui = ["inpainting_fill"]
 [[values]]
 value = "FILL"
 label = "Fill"
+summary = "Replaces the masked area with a heavy blur of the colors around it."
+description = """Use it to remove something and let the background close over the gap."""
 
 [[values]]
 value = "ORIGINAL"
 label = "Original"
+summary = "Starts from what is already under the mask."
+description = """Use it to rework or repair existing content."""
 
 [[values]]
 value = "LATENT_NOISE"
 label = "Latent Noise"
+summary = "Replaces the masked area with random noise."
+description = """Use it to put something new in place of the old content, with denoising strength near 1."""
 
 [[values]]
 value = "LATENT_NOTHING"
 label = "Latent Nothing"
+summary = "Empties the masked area to a flat, neutral starting point."
+description = """Use it like Latent Noise when the replacement should start from a plain area. It also needs denoising strength near \
+1."""

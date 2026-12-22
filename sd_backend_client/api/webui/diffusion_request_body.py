@@ -67,7 +67,7 @@ class DiffusionRequestBody(DiffusionParams):
     """Whether mask values are rounded to hard edges instead of being treated as a gradient."""
 
     initial_noise_multiplier: Optional[float] = None
-    """Scaling factor applied to the extra noise added to masked areas before inpainting."""
+    """Scaling factor applied to the noise added to the whole source image before img2img or inpainting."""
 
 
     ### Prompt:

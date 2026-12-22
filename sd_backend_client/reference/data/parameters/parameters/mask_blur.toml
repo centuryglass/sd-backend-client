@@ -1,9 +1,25 @@
 id = "mask_blur"
 label = "Mask Blur"
-research_status = "stub"
+summary = "Softens the edge of the mask so new content fades into the original instead of stopping at a line."
+description = """Raise it when a visible seam surrounds the inpainted area, and lower it when the change spills onto things that \
+should stay. At 0 the edge is sharp. The blur is measured in pixels of the source image, so the same value looks \
+smaller on a larger picture. Because it reaches both ways from the edge, a small mask with a large blur may barely \
+change at its center."""
+how_it_works = """The mask is blurred before use, which turns its hard edge into a band of grays. When the finished image is laid over \
+the original, those grays act as transparency: the new content is solid well inside the mask and thins out across the \
+band. By default the model itself still works from a mask with a hard edge, and the blur shapes only the final \
+overlay."""
+sources = ["a1111_processing", "a1111_masking", "neo_processing", "diffusers_inpaint"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui", "comfyui"]
+related = ["inpaint_full_res", "mask_round", "soft_inpainting"]
 
 [names]
 library = ["DiffusionParams.mask_blur", "DiffusionParams.mask_blur_x", "DiffusionParams.mask_blur_y"]
 webui = ["mask_blur", "mask_blur_x", "mask_blur_y"]
+
+[[usage.notes]]
+id = "one_blur_for_both_axes"
+text = "The horizontal and vertical blur cannot be set apart. Use the single value for both directions."
+backends = ["forge_neo"]

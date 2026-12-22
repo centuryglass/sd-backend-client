@@ -159,4 +159,4 @@ class Img2ImgRequestBody(Txt2ImgRequestBody):
     inpaint_full_res_padding: NotRequired[int]
     inpainting_mask_invert: NotRequired[int]  # 0=don't invert, 1=invert
     mask_round: NotRequired[bool]
-    initial_noise_multiplier: NotRequired[float]  # Adjust extra noise added to masked areas
+    initial_noise_multiplier: NotRequired[float]  # Scales the noise added to the source image

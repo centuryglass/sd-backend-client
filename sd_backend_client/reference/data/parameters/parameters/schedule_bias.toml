@@ -1,8 +1,21 @@
 id = "schedule_bias"
 label = "Schedule Bias"
-research_status = "stub"
+summary = "Shifts when the original is protected most: above 1 early in generation, below 1 near the end."
+description = """Leave it at 1 for a balanced blend. Go above 1 to hold on to the original's layout in partly masked areas while \
+leaving details free to change. Go below 1 to let the layout change and hold on to the original's fine detail. Adjust \
+preservation strength afterwards, since this also changes how strongly it acts."""
+how_it_works = """At each step, partly masked areas are mixed from new content and the original. The original's share follows the \
+amount of noise left, so it is large early on and shrinks as the image clears. The bias raises that noise level to a \
+power. Above 1 the early steps weigh more heavily and the last ones less, and below 1 the difference between early \
+and late steps evens out. Early steps settle the composition and late ones the detail."""
+sources = ["a1111_soft_inpainting", "forge_soft_inpainting", "reforge_soft_inpainting", "neo_soft_inpainting"]
+research_status = "drafted"
+open_questions = [
+    "How the choice shows up in finished images (layout kept above 1, detail kept below 1) is inferred from the order in which diffusion settles an image, and needs a comparison run.",
+]
 applies_to = ["inpaint"]
 backends = ["webui"]
+related = ["preservation_strength", "soft_inpainting"]
 
 [names]
 library = ["DiffusionParams.soft_inpainting_params.schedule_bias"]

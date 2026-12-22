@@ -1,8 +1,20 @@
 id = "differential_diffusion_strength"
 label = "Soft Inpainting Strength"
-research_status = "stub"
+summary = "How strictly each spot waits its turn to change; lower values let gray areas mix throughout."
+description = """Leave it at 1 for the standard soft inpainting effect. Lower values move toward plain blending, where partly masked \
+areas mix new and original content at every step."""
+how_it_works = """ComfyUI's soft inpainting gives each spot in the mask its own starting time. White areas change from the first step, \
+and darker grays join later. Until its turn comes, a spot is held to the original. Below 1, this on-or-off mask is \
+averaged with the gray mask itself, so spots that are waiting change a little and spots that have started still hold \
+on to some of the original."""
+sources = ["comfyui_differential_diffusion", "comfyui_samplers", "differential_diffusion_paper"]
+research_status = "drafted"
+open_questions = [
+    "When a value below 1 gives a better-looking result than 1 needs a comparison run or a source.",
+]
 applies_to = ["inpaint"]
 backends = ["comfyui"]
+related = ["soft_inpainting"]
 
 [names]
 library = ["DiffusionParams.soft_inpainting_params.strength"]

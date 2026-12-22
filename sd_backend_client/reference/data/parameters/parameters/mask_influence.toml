@@ -1,8 +1,18 @@
 id = "mask_influence"
 label = "Mask Influence"
-research_status = "stub"
+summary = "How much the mask, and not just the amount of change, decides which original pixels return."
+description = """At 0 the final overlay looks only at how much each spot changed. Raise it when original pixels show through where the \
+mask is strong, or new content survives where the mask is faint. At 1 the overlay follows the mask closely whatever \
+happened to the content."""
+how_it_works = """When generation ends, soft inpainting compares the result with the original and builds a new overlay mask from the \
+differences. Each spot has a limit, set by the difference threshold, on how much it can change and still get its \
+original pixels back. This setting adjusts that limit by the mask: strongly masked spots get a lower limit, and \
+faintly masked ones a higher limit."""
+sources = ["a1111_soft_inpainting", "forge_soft_inpainting", "reforge_soft_inpainting", "neo_soft_inpainting"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui"]
+related = ["difference_threshold", "preservation_strength", "soft_inpainting"]
 
 [names]
 library = ["DiffusionParams.soft_inpainting_params.mask_influence"]

@@ -1,8 +1,17 @@
 id = "mask_round"
 label = "Round Mask"
-research_status = "stub"
+summary = "Treats every spot in the mask as fully in or fully out while the image is generated."
+description = """Leave it on for ordinary inpainting. The edge of the finished change is still softened by mask blur. Turning it off \
+lets partly masked areas blend during generation, which tends to be useful only with soft inpainting, and soft \
+inpainting turns it off by itself."""
+how_it_works = """The mask is shrunk to the size of the latents, the compact form the model works on, where one cell covers 8 by 8 \
+pixels. With rounding on, each cell becomes either fully masked or fully protected. With it off, a partly masked cell \
+keeps its gray value, and at every step it is an average of the new content and the original."""
+sources = ["a1111_processing", "a1111_cfg_denoiser", "a1111_soft_inpainting", "ldm_paper"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui"]
+related = ["mask_blur", "soft_inpainting"]
 
 [names]
 library = ["DiffusionRequestBody.mask_round"]

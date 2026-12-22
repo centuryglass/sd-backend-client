@@ -1,8 +1,16 @@
 id = "difference_threshold"
 label = "Difference Threshold"
-research_status = "stub"
+summary = "How much a spot can change before its original pixels stop being restored."
+description = """Raise it to bring back more of the original image, which helps when areas that hardly changed look slightly altered. \
+Lower it when original pixels cover up new content you want to keep."""
+how_it_works = """When generation ends, soft inpainting measures how far each spot has moved from the original and uses that to lay the \
+original pixels back over the result. Spots that hardly changed are restored, and spots that changed a lot are left \
+as generated. The threshold is the amount of change at which the two are mixed evenly."""
+sources = ["a1111_soft_inpainting", "forge_soft_inpainting", "reforge_soft_inpainting", "neo_soft_inpainting"]
+research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui"]
+related = ["difference_contrast", "mask_influence", "soft_inpainting"]
 
 [names]
 library = ["DiffusionParams.soft_inpainting_params.difference_threshold"]
