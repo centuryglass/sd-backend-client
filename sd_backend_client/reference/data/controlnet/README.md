@@ -20,6 +20,7 @@ sd_backend_client/reference/data/controlnet/
   control_types/<id>.toml
   preprocessors/<id>.toml
   models/<id>.toml
+  locales/<locale>/...     # translations, see "Translations"
 ```
 
 - **One TOML file per record.** A file's name is its record's `id`.
@@ -101,8 +102,41 @@ Each model forbids unknown keys, so a misspelled field fails to load.
 - Mark uncertainty in `open_questions`, not in hedged prose.
 - Sizes, hashes and defaults are recorded as found. Prose avoids unsourced quality rankings ("best", "most
   accurate") and says what a tool is better at instead.
-- ASCII hyphens, not em or en dashes; the schema rejects both. English only (#149 covers translation).
+- ASCII hyphens, not em or en dashes; the schema rejects both. English only; translations go in overlay files (see "Translations").
 - A `verified` record has at least one non-`tutorial` source and no `open_questions`.
+
+## Translations
+
+Translated text lives in overlay files under `locales/<locale>/`, which mirror the English files and hold only
+translations. [`locale_overlay.py`](../../locale_overlay.py) reads them for every dataset. No locale ships yet;
+[#149](https://github.com/centuryglass/sd-backend-client/issues/149) tracks the work.
+
+```toml
+# locales/zh_CN/preprocessors/canny.toml
+[summary]
+text = "..."
+source_hash = "0123456789ab"
+
+[parameters.low_threshold.label]
+text = "..."
+source_hash = "0123456789ab"
+```
+
+- **A table's name is the path to the text:** field names, and an entry's key inside a list. The key is the `id` of a
+  setting or note, the `filename` of a `files` entry (quoted, since it has dots), and the `value` of a parameter's
+  fixed choice.
+- **A file of many small records has one overlay file,** such as the sampling data's `locales/zh_CN/tags.toml`, with
+  the record's id first in each path (`[<id>.label]`).
+- **`source_hash` is the hash of the English text translated,** from `locale_overlay.source_hash`. Once the English
+  changes, the entry is stale and the English is used. Only trailing whitespace can change without that.
+- **Each text falls back on its own:** the exact locale, then its language alone (`zh`), then English.
+- **A locale folder is a language code with an optional region,** as `zh_CN` or `de`.
+- **An entry for a record, field or list entry that doesn't exist fails the load,** so renaming a record or a setting
+  means renaming its overlay entries too. A stale entry never fails.
+- **Only fields typed `TranslatableText` in the schema can be translated.** A model's `strengths`, `weaknesses` and
+  `good_for` and a control type's `uses` stay English until
+  [#222](https://github.com/centuryglass/sd-backend-client/issues/222) gives their entries keys. So do list entries
+  that share a key.
 
 ## Sources
 

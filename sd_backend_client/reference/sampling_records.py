@@ -12,7 +12,7 @@ from pydantic import Field, field_validator, model_validator
 
 from sd_backend_client.reference.record_base import LABEL_MAX_CHARS, NOTE_MAX_CHARS, SERVERS, SUMMARY_MAX_CHARS, \
     WEBUI_FORKS, ModelFamily, ModelKind, RecordId, Scalar, Scope, Server, ServerScope, StrictModel, TextRecord, \
-    UsageNote, check_single_line
+    TranslatableText, UsageNote, check_single_line
 
 Tier: TypeAlias = Literal['recommended', 'standard', 'legacy', 'experimental']
 IgnoredParameter: TypeAlias = Literal['steps', 'cfg_scale', 'scheduler']
@@ -52,7 +52,7 @@ class SamplingNames(StrictModel):
 
 class SharedNote(Scope):
     """A note several records repeat word for word, kept once in `notes.toml` and keyed there by its id."""
-    text: str = Field(min_length=1, max_length=NOTE_MAX_CHARS)
+    text: TranslatableText = Field(min_length=1, max_length=NOTE_MAX_CHARS)
     """One or two plain sentences."""
 
     @field_validator('text')
@@ -128,11 +128,13 @@ class SettingBinding(StrictModel):
 
 class SamplingSetting(StrictModel):
     """One sampler or scheduler parameter, such as eta or Beta's alpha, with how each backend exposes it."""
+    TRANSLATION_KEY: ClassVar[Optional[str]] = 'id'
+
     id: RecordId
     """The setting's id within its record. Translations and `Equivalent.settings` key on it."""
-    label: str = Field(min_length=1, max_length=LABEL_MAX_CHARS)
+    label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name for UI use."""
-    summary: str = Field('', max_length=SUMMARY_MAX_CHARS)
+    summary: TranslatableText = Field('', max_length=SUMMARY_MAX_CHARS)
     """One plain sentence, suited to a tooltip."""
     type: Literal['int', 'float', 'bool', 'enum']
     """The setting's value type."""
@@ -347,7 +349,7 @@ class SchedulerRecord(_SamplingRecord):
 
 class FamilyRecord(StrictModel):
     """One sampler family from `families.toml`, keyed there by id: the group its records share on a list."""
-    label: str = Field(min_length=1, max_length=LABEL_MAX_CHARS)
+    label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name for a group header."""
     category: SamplerCategory
     """How its solver works: one model call per step, several, a multistep history, adaptive steps, or a sampler
@@ -361,9 +363,9 @@ class FamilyRecord(StrictModel):
 
 class VariantTrait(StrictModel):
     """One way a sampler differs from its family's plain form, from `variants.toml`, keyed there by id."""
-    label: str = Field(min_length=1, max_length=LABEL_MAX_CHARS)
+    label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name, suited to a toggle."""
-    summary: str = Field(min_length=1, max_length=SUMMARY_MAX_CHARS)
+    summary: TranslatableText = Field(min_length=1, max_length=SUMMARY_MAX_CHARS)
     """One plain sentence saying what the trait changes."""
 
     @field_validator('label', 'summary')
@@ -378,7 +380,7 @@ class Pairing(Scope):
     """The sampler's record id."""
     scheduler: RecordId
     """The scheduler's record id."""
-    note: str = Field('', max_length=NOTE_MAX_CHARS)
+    note: TranslatableText = Field('', max_length=NOTE_MAX_CHARS)
     """Why or when the pairing suits, or ''. Translations key on the pairing's id."""
     sources: tuple[str, ...] = Field(min_length=1)
     """Ids of the sources recommending it."""
@@ -391,9 +393,9 @@ class Pairing(Scope):
 
 class TagRecord(StrictModel):
     """One tag from the fixed vocabulary in `tags.toml`, keyed there by its id."""
-    label: str = Field(min_length=1, max_length=LABEL_MAX_CHARS)
+    label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name for UI use."""
-    summary: str = Field(min_length=1, max_length=SUMMARY_MAX_CHARS)
+    summary: TranslatableText = Field(min_length=1, max_length=SUMMARY_MAX_CHARS)
     """One plain sentence saying what the tag means, suited to a tooltip."""
     applies_to: tuple[TagTarget, ...] = Field(min_length=1)
     """The record kinds that can carry it."""

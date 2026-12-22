@@ -8,6 +8,7 @@ Nothing in the public API reads these records yet.
 
 This dataset follows the [ControlNet records' README](../controlnet/README.md) wherever this file is silent: its
 [Text tiers](../controlnet/README.md#text-tiers), [Writing rules](../controlnet/README.md#writing-rules),
+[Translations](../controlnet/README.md#translations),
 [Sources](../controlnet/README.md#sources) and [Research method](../controlnet/README.md#research-method).
 
 ## Layout
@@ -17,6 +18,7 @@ sd_backend_client/reference/data/parameters/
   README.md                # this file
   sources.toml             # every cited source, by id
   parameters/<id>.toml     # one record per parameter concept
+  locales/<locale>/...     # translations of the files above
 ```
 
 - **One TOML file per record,** named by its `id`.
@@ -61,8 +63,7 @@ their own. A new field lands with a record, at least a `stub`, or a plumbing ent
 - **Records describe what a parameter does for an artist, not API mechanics.** Wire names, `None` handling and which
   client class honors a field belong in the field's docstring.
 - **Tutorials back `description` and `usage.notes` only,** never `how_it_works`.
-- **Text has no markup.** Translations ([#149](https://github.com/centuryglass/sd-backend-client/issues/149)) overlay
-  each text field by record id and field name, or by note id or value.
+- **Text has no markup,** so a translation has none to preserve.
 
 ## Values
 
