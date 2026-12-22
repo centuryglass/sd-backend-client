@@ -7,6 +7,7 @@ its record kinds. The text limits are the writing rules in `data/controlnet/READ
 """
 import re
 import tomllib
+from dataclasses import dataclass
 from importlib.resources.abc import Traversable
 from typing import Annotated, ClassVar, Literal, Mapping, Optional, TypeAlias, TypeVar
 
@@ -30,6 +31,15 @@ FORBIDDEN_CHARACTERS = ('—', '–')
 BACKENDS: tuple[ReferenceBackend, ...] = ('webui', 'forge', 'comfyui')
 
 _ModelT = TypeVar('_ModelT', bound=BaseModel)
+
+
+@dataclass(frozen=True)
+class Translatable:
+    """Annotation marker: the field holds prose that a locale overlay may replace (`locale_overlay`)."""
+
+
+TranslatableText: TypeAlias = Annotated[str, Translatable()]
+"""Text shown to a user, which locale overlays can translate. Ids, names, file names and URLs stay plain `str`."""
 
 # The longest `UsageNote.text`, or a dataset's other note text.
 NOTE_MAX_CHARS = 240
@@ -67,6 +77,9 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True, use_attribute_docstrings=True,
                               protected_namespaces=('model_validate', 'model_dump'))
 
+    TRANSLATION_KEY: ClassVar[Optional[str]] = None
+    """For a model held in a list, the field that names an entry in a locale overlay. None when it has no key."""
+
 
 def check_single_line(value: str) -> str:
     """Return `value`, raising ValueError if it spans lines or has surrounding whitespace."""
@@ -84,13 +97,13 @@ class TextRecord(StrictModel):
 
     id: RecordId
     """Stable, backend-neutral snake_case id. Records reference each other by id."""
-    label: str = Field(min_length=1, max_length=LABEL_MAX_CHARS)
+    label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name for UI use, with no trailing period."""
-    summary: str = Field('', max_length=SUMMARY_MAX_CHARS)
+    summary: TranslatableText = Field('', max_length=SUMMARY_MAX_CHARS)
     """One plain sentence, suited to a tooltip. Empty on a `stub` record."""
-    description: str = ''
+    description: TranslatableText = ''
     """One or two paragraphs for artists: what it does and when to use it. Empty on a `stub` record."""
-    how_it_works: str = ''
+    how_it_works: TranslatableText = ''
     """One high-level paragraph on the mechanism, for curious readers. Empty on a `stub` record."""
     sources: tuple[str, ...] = ()
     """Ids of the dataset's `sources.toml` entries that back this record's claims."""
@@ -153,12 +166,14 @@ class Scope(StrictModel):
 
 class UsageNote(Scope):
     """One piece of usage guidance no structured field expresses, with the cases it holds for."""
+    TRANSLATION_KEY: ClassVar[Optional[str]] = 'id'
+
     id: RecordId
     """The note's id within its record, or within its dataset's `notes.toml` for a shared note.
 
     Translations key on it.
     """
-    text: str = Field(min_length=1, max_length=NOTE_MAX_CHARS)
+    text: TranslatableText = Field(min_length=1, max_length=NOTE_MAX_CHARS)
     """One or two plain sentences."""
 
     @field_validator('text')
@@ -169,11 +184,13 @@ class UsageNote(Scope):
 
 class Setting(StrictModel):
     """One tool-specific parameter, with its name on each backend that has it."""
+    TRANSLATION_KEY: ClassVar[Optional[str]] = 'id'
+
     id: RecordId
     """The setting's id within its record."""
-    label: str = Field(min_length=1, max_length=LABEL_MAX_CHARS)
+    label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name for UI use."""
-    summary: str = Field('', max_length=SUMMARY_MAX_CHARS)
+    summary: TranslatableText = Field('', max_length=SUMMARY_MAX_CHARS)
     """One plain sentence, suited to a tooltip."""
     names: dict[ReferenceBackend, str] = {}
     """The setting's parameter name on each backend that has it."""

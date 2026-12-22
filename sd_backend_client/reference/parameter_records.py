@@ -5,12 +5,12 @@ the library fields and backend inputs that carry it. Records hold no types, defa
 `Field(...)` is their single source. The checks that span records live in `scripts/parameter_data.py`, and the
 dataset's writing rules in its README.
 """
-from typing import Annotated, Literal, TypeAlias
+from typing import Annotated, ClassVar, Literal, Optional, TypeAlias
 
 from pydantic import Field, StringConstraints, field_validator, model_validator
 
 from sd_backend_client.reference.record_base import LABEL_MAX_CHARS, SUMMARY_MAX_CHARS, PROSE_MAX_WORDS, RecordId, \
-    Scalar, ServerScope, StrictModel, TextRecord, UsageNote, check_single_line
+    Scalar, ServerScope, StrictModel, TextRecord, TranslatableText, UsageNote, check_single_line
 
 Context: TypeAlias = Literal['txt2img', 'img2img', 'inpaint', 'upscale']
 """A kind of generation a parameter applies to, or a note holds for."""
@@ -42,13 +42,15 @@ class ParameterNote(UsageNote):
 
 class ParameterValue(StrictModel):
     """One value of a small fixed choice, keyed by the value the library sends."""
+    TRANSLATION_KEY: ClassVar[Optional[str]] = 'value'
+
     value: Scalar
     """The value as the library field holds it: an enum member's name, or the literal string."""
-    label: str = Field(min_length=1, max_length=LABEL_MAX_CHARS)
+    label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name for UI use, with no trailing period."""
-    summary: str = Field('', max_length=SUMMARY_MAX_CHARS)
+    summary: TranslatableText = Field('', max_length=SUMMARY_MAX_CHARS)
     """One plain sentence, suited to a tooltip. Empty on a `stub` record."""
-    description: str = ''
+    description: TranslatableText = ''
     """Optional: when to pick this value, in a paragraph."""
 
     @field_validator('label', 'summary')

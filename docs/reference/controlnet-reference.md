@@ -33,7 +33,7 @@ models_for_canny = [reference.models[model_id] for model_id in canny.choosing.mo
 ```
 
 A record's `research_status` is `verified` when every claim is sourced, or `drafted` while `open_questions` remain.
-The text is English only.
+The text is English only. A field typed `RecordId` or `TranslatableText` holds a plain `str`.
 
 ## Lookups
 

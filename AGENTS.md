@@ -159,7 +159,8 @@ URL. Its tests (`tests/unit/test_discovery_local.py`) build install layouts in a
 
 `reference/data/` holds sourced TOML datasets shipped in the wheel through `pyproject.toml`'s package-data, each with
 a README covering its layout and writing rules. `reference/record_base.py` holds the text tiers, sources, scoped usage
-notes and loader they share.
+notes and loader they share. `reference/locale_overlay.py` applies translated text from a dataset's `locales/` folder;
+`data/controlnet/README.md`, "Translations" covers the format.
 
 - `data/controlnet/`: control types, preprocessors and models. `controlnet_records.py` is the schema, and
   `controlnet_reference.py` loads them on first use and matches backend names to records (`find_*`). Cross-record
