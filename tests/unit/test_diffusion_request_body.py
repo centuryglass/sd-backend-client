@@ -14,6 +14,7 @@ from sd_backend_client.api.comfyui.comfyui_diffusion_params import ComfyUIDiffus
 from sd_backend_client.api.shared_data.controlnet.controlnet_unit import ControlNetUnit
 from sd_backend_client.api.shared_data.diffusion_params import DEFAULT_DENOISING_STRENGTH, DiffusionParams
 from sd_backend_client.api.webui.diffusion_request_body import DiffusionRequestBody
+from sd_backend_client.util.api_defaults import INPAINT_FULL_RES_PADDING_DEFAULT
 from sd_backend_client.util.visual.image_utils import BASE_64_PREFIX, image_from_base64, image_to_base64
 
 
@@ -44,6 +45,20 @@ def test_to_dict_fills_default_denoising_strength_only_for_img2img():
     body = DiffusionRequestBody(init_images=[Image.new('RGB', (2, 2))])
     assert body.to_dict()['denoising_strength'] == DEFAULT_DENOISING_STRENGTH
     assert body.denoising_strength is None  # to_dict leaves the body unchanged
+
+
+def test_to_dict_sends_the_documented_inpaint_area_defaults_only_with_a_mask():
+    """An unset inpaint area is sent as whole-image, since the server's API would crop to the mask without padding."""
+    mask = Image.new('L', (2, 2), 255)
+    data = DiffusionRequestBody(mask=mask).to_dict()
+    assert data['inpaint_full_res'] is False
+    assert 'inpaint_full_res_padding' not in data
+    data = DiffusionRequestBody(mask=mask, inpaint_full_res=True).to_dict()
+    assert data['inpaint_full_res_padding'] == INPAINT_FULL_RES_PADDING_DEFAULT
+    data = DiffusionRequestBody(mask=mask, inpaint_full_res=True, inpaint_full_res_padding=0).to_dict()
+    assert data['inpaint_full_res'] is True
+    assert data['inpaint_full_res_padding'] == 0
+    assert not {'inpaint_full_res', 'inpaint_full_res_padding'} & DiffusionRequestBody().to_dict().keys()
 
 
 def _emitted_mask_pixels(mask: Image.Image) -> list[int]:

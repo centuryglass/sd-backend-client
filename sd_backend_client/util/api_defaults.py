@@ -10,5 +10,5 @@ MASK_BLUR_DEFAULT = 4
 the WebUI's server default."""
 
 INPAINT_FULL_RES_PADDING_DEFAULT = 32
-"""Padding (in pixels) around the masked region when `inpaint_full_res_padding` is unset. Matches the WebUI's server
-default."""
+"""Padding (in pixels) around the masked region when `inpaint_full_res_padding` is unset. Matches the WebUI's
+interface, whose API defaults to 0."""

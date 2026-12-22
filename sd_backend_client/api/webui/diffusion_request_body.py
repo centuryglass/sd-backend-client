@@ -10,6 +10,7 @@ from sd_backend_client.api.shared_data.sampler_names import webui_sampler_name, 
 from sd_backend_client.api.webui.controlnet_webui_constants import CONTROLNET_SCRIPT_KEY, ControlNetUnitDict
 from sd_backend_client.api.webui.script_info_types import ScriptRequestData
 from sd_backend_client.api.webui.soft_inpainting import SOFT_INPAINTING_SCRIPT_KEY, soft_inpainting_script_args
+from sd_backend_client.util.api_defaults import INPAINT_FULL_RES_PADDING_DEFAULT
 from sd_backend_client.util.visual.image_utils import image_to_base64, mask_to_grayscale
 
 logger = logging.getLogger(__name__)
@@ -244,6 +245,11 @@ class DiffusionRequestBody(DiffusionParams):
         data['scheduler'] = webui_scheduler_name(data.pop('scheduler'))
         if self.init_images and self.denoising_strength is None:
             data['denoising_strength'] = DEFAULT_DENOISING_STRENGTH
+        if self.mask is not None:
+            # The server's API defaults differ from the documented ones: it crops to the mask, with no padding.
+            data.setdefault('inpaint_full_res', False)
+            if data['inpaint_full_res']:
+                data.setdefault('inpaint_full_res_padding', INPAINT_FULL_RES_PADDING_DEFAULT)
         # The WebUI request schema has no sd_model_name field; the checkpoint is selected through override_settings.
         data.pop('inpaint_crop_points', None)  # client-side only; WebUI has no such field
         data.pop('return_uncomposited', None)  # client-side only; the WebUI always composites
