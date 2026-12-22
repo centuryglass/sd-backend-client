@@ -423,7 +423,7 @@ class DiffusionWorkflowBuilder:
                     latent = VAEEncodeNode(pixels=scaled_image, vae=vae).latent_out
                 if mask_load_node is not None:
                     latent = LatentMaskNode(samples=latent, mask=mask_load_node.mask_out).latent_out
-                latent = RepeatLatentNode(amount=self.batch_size, samples=latent).latent_out
+            latent = RepeatLatentNode(amount=self.batch_size, samples=latent).latent_out
 
         # Load ControlNet Units:
         loaded_images: dict[str, LoadImageNode] = {}
