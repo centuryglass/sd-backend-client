@@ -14,8 +14,8 @@ SOFT_INPAINTING_SCRIPT_KEY = 'soft inpainting'
 SOFT_INPAINTING_PARAMETERS: tuple[ParameterDef, ...] = (
     ParameterDef(key='schedule_bias', display_name='Schedule bias', default_value=1.0, min_val=0.0, max_val=8.0,
                  step_val=0.1,
-                 description='Shifts when preservation of original content occurs during denoising. Below 1 '
-                             'preserves earlier in denoising, above 1 later.'),
+                 description='Shifts when preservation of original content occurs during denoising. Above 1 '
+                             'preserves more in the early steps, below 1 more near the end.'),
     ParameterDef(key='preservation_strength', display_name='Preservation strength', default_value=0.5, min_val=0.0,
                  max_val=8.0, step_val=0.05,
                  description='How strongly partially masked content is preserved. Low values favor generated '
