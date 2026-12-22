@@ -285,6 +285,23 @@ def test_tag_without_model_lists_raises():
         builder.load_diffusion_parameters(ComfyUIDiffusionParams(prompt='a cat <lora:foo:0.8>', sd_model_name='m'))
 
 
+@pytest.mark.parametrize('load_as_inpainting_model', [False, True])
+def test_inpainting_repeats_the_masked_latent_for_the_batch(load_as_inpainting_model: bool):
+    """The sampler gets `batch_size` copies of the source latent, however the source and mask are encoded."""
+    builder = DiffusionWorkflowBuilder()
+    builder.load_diffusion_parameters(ComfyUIDiffusionParams(sd_model_name='m.safetensors', seed=1, batch_size=3,
+                                                             load_as_inpainting_model=load_as_inpainting_model))
+    builder.source_image = 'src.png [input]'
+    builder.mask = 'mask.png [input]'
+    workflow = builder.build_workflow().get_workflow_dict()
+    sampled_latent = single_node(workflow, 'KSampler')['inputs']['latent_image']
+    assert _source_class(workflow, sampled_latent) == 'RepeatLatentBatch'
+    repeat = single_node(workflow, 'RepeatLatentBatch')
+    assert repeat['inputs']['amount'] == 3
+    expected_source = 'InpaintModelConditioning' if load_as_inpainting_model else 'SetLatentNoiseMask'
+    assert _source_class(workflow, repeat['inputs']['samples']) == expected_source
+
+
 def _soft_inpainting_builder(mask: bool = True, **soft_inpainting_params: float) -> DiffusionWorkflowBuilder:
     builder = DiffusionWorkflowBuilder()
     builder.load_diffusion_parameters(
