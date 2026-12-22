@@ -79,5 +79,6 @@ plugins:
             separate_signature: true
             members_order: source
             merge_init_into_class: true
-            filters: ['!^_']
+            # TRANSLATION_KEY is internal: the locale overlays' list key on the record models.
+            filters: ['!^_', '!^TRANSLATION_KEY$']
             heading_level: 2

@@ -15,6 +15,7 @@ from typing import Mapping, Optional
 
 from sd_backend_client.reference.controlnet_records import BACKENDS, ControlNetModelRecord, ControlTypeRecord, \
     PreprocessorRecord, ReferenceBackend, Scalar, SourceRecord
+from sd_backend_client.reference.locale_overlay import localize, normalize_locale
 from sd_backend_client.reference.record_base import ReferenceDataError, load_keyed_file, load_record_dir
 
 # WebUI ControlNet extensions append ` [<webui_hash>]` to model names. Forge Neo and ComfyUI list file names only.
@@ -75,6 +76,19 @@ def controlnet_reference() -> ControlNetReference:
         The same instance on every call. Its mappings and records are read-only.
     """
     return load_records()
+
+
+def localized_reference(locale: str) -> ControlNetReference:
+    """The records with `locale`'s current translations in place of their English text, cached per locale.
+
+    Internal until #241 adds the public `locale` parameter. `locale_overlay.localize` covers the fallbacks.
+    """
+    return _localized_reference(normalize_locale(locale))
+
+
+@functools.cache
+def _localized_reference(locale: str) -> ControlNetReference:
+    return localize(controlnet_reference(), data_dir(), locale)
 
 
 def _model_name_key(name: str) -> str:

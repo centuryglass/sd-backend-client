@@ -5,14 +5,14 @@ forbids unknown keys, so a misspelled field in a TOML file fails to load instead
 sources every dataset shares are in `record_base`; the checks that span records live in
 `scripts/controlnet_data.py`.
 """
-from typing import Annotated, Literal, Optional, TypeAlias
+from typing import Annotated, ClassVar, Literal, Optional, TypeAlias
 
 from pydantic import Field, StringConstraints
 
 # Re-exported: callers and tests import these from here.
 from sd_backend_client.reference.record_base import BACKENDS, LABEL_MAX_CHARS, PROSE_MAX_WORDS, \
     SUMMARY_MAX_CHARS, RecordId, ReferenceBackend, ResearchStatus, Scalar, Setting, SourceRecord, StrictModel, \
-    TextRecord
+    TextRecord, TranslatableText
 
 BaseModelId: TypeAlias = Literal['sd15', 'sdxl']
 Sha256: TypeAlias = Annotated[str, StringConstraints(pattern=r'^([0-9a-f]{64})?$')]
@@ -41,15 +41,15 @@ class ControlTypeUse(StrictModel):
     """One thing an artist does with a control type."""
     kind: Literal['standard', 'creative']
     """`standard` for the use the type was made for, `creative` for other uses artists have found."""
-    title: str
+    title: TranslatableText
     """Short name of the use."""
-    description: str
+    description: TranslatableText
     """How to do it."""
 
 
 class ControlTypeChoosing(StrictModel):
     """How to pick a preprocessor and model within a control type, with each list in recommended order."""
-    guide: str = ''
+    guide: TranslatableText = ''
     """Why the lists run in their order, and what to pick for which job."""
     preprocessors: tuple[RecordId, ...] = ()
     """Preprocessor record ids, those the type's main models were trained on first."""
@@ -61,7 +61,7 @@ class ControlTypeRecord(TextRecord):
     """One kind of control, such as Depth or OpenPose: what it keeps from the control image and how to use it."""
     base_models: tuple[BaseModelId, ...] = ()
     """Base model families with at least one model of this type."""
-    control_image: str = ''
+    control_image: TranslatableText = ''
     """What this type's models expect as their control image."""
     names: BackendNames = BackendNames()
     """The type's name on each backend."""
@@ -73,6 +73,8 @@ class ControlTypeRecord(TextRecord):
 
 class AnnotatorFile(StrictModel):
     """A weights file a preprocessor downloads on first use."""
+    TRANSLATION_KEY: ClassVar[Optional[str]] = 'filename'
+
     filename: str
     """The file's name."""
     size_bytes: Optional[int] = None
@@ -81,7 +83,7 @@ class AnnotatorFile(StrictModel):
     """Lowercase hex sha256 of the whole file, or '' when unrecorded."""
     source_url: str = ''
     """Where the preprocessor downloads it from."""
-    variant: str = ''
+    variant: TranslatableText = ''
     """What sets this file apart when a preprocessor has several, or ''."""
 
 
@@ -89,9 +91,9 @@ class PreprocessorHardware(StrictModel):
     """What a preprocessor needs to run. `vram` and `speed` are qualitative notes, sourced or left empty."""
     device: Optional[Literal['cpu', 'gpu', 'gpu_preferred', 'none']] = None
     """Where it runs. `none` means no neural network, so it runs on the CPU. None when unrecorded."""
-    vram: str = ''
+    vram: TranslatableText = ''
     """Note on its video memory use, or ''."""
-    speed: str = ''
+    speed: TranslatableText = ''
     """Note on its speed, or ''."""
     files: tuple[AnnotatorFile, ...] = ()
     """Weights files it downloads on first use."""
@@ -99,9 +101,9 @@ class PreprocessorHardware(StrictModel):
 
 class PreprocessorSetting(Setting):
     """One preprocessor setting, with its name on each backend."""
-    effect: str = ''
+    effect: TranslatableText = ''
     """What changing it does to the control image."""
-    when_to_adjust: str = ''
+    when_to_adjust: TranslatableText = ''
     """When an artist would change it from the default."""
 
 
@@ -109,13 +111,13 @@ class PreprocessorRecord(TextRecord):
     """One preprocessor: what it extracts from an image, and its name and settings on each backend."""
     control_types: tuple[RecordId, ...] = ()
     """Ids of the control types it serves."""
-    effect: str = ''
+    effect: TranslatableText = ''
     """What it extracts from the input image."""
-    output: str = ''
+    output: TranslatableText = ''
     """What its control image looks like."""
-    best_input: str = ''
+    best_input: TranslatableText = ''
     """Input images it handles well."""
-    weak_input: str = ''
+    weak_input: TranslatableText = ''
     """Input images it handles poorly."""
     models: tuple[RecordId, ...] = ()
     """Ids of the models that read its output."""
@@ -141,6 +143,8 @@ class ModelFile(StrictModel):
     first 8 hex digits of the sha256 of the 64 KiB starting 1 MiB into the file (`modules.sd_models.model_hash`).
     It never matches a prefix of `sha256`, the hash of the whole file.
     """
+    TRANSLATION_KEY: ClassVar[Optional[str]] = 'filename'
+
     filename: str
     """The file's name as published."""
     also_seen_as: tuple[str, ...] = ()
@@ -157,7 +161,7 @@ class ModelFile(StrictModel):
     """The 8-digit short hash WebUI model names end with, or '' when unrecorded."""
     source_url: str = ''
     """Where to download it."""
-    variant: str = ''
+    variant: TranslatableText = ''
     """What sets this copy apart (pruned, fp16, LoRA-extracted, ...), or ''."""
 
 
@@ -178,11 +182,11 @@ class ControlNetModelRecord(TextRecord):
     """The Hugging Face model card's `license` metadata, or '' without one."""
     homepage: str = ''
     """The model's home page."""
-    strengths: tuple[str, ...] = ()
+    strengths: tuple[TranslatableText, ...] = ()
     """What it does better than other models of its type."""
-    weaknesses: tuple[str, ...] = ()
+    weaknesses: tuple[TranslatableText, ...] = ()
     """Where it falls short."""
-    good_for: tuple[str, ...] = ()
+    good_for: tuple[TranslatableText, ...] = ()
     """Jobs it suits."""
     files: tuple[ModelFile, ...] = ()
     """Every known copy of its weights."""

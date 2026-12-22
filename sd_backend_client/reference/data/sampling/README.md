@@ -9,6 +9,7 @@ Nothing in the public API reads these records yet;
 
 This dataset follows the [ControlNet records' README](../controlnet/README.md) wherever this file is silent: its
 [Text tiers](../controlnet/README.md#text-tiers), [Writing rules](../controlnet/README.md#writing-rules),
+[Translations](../controlnet/README.md#translations),
 [Sources](../controlnet/README.md#sources) and [Research method](../controlnet/README.md#research-method).
 
 ## Layout
@@ -24,6 +25,7 @@ sd_backend_client/reference/data/sampling/
   notes.toml             # notes several records share word for word, by id
   samplers/<id>.toml
   schedulers/<id>.toml
+  locales/<locale>/...     # translations of the files above
 ```
 
 - **One TOML file per record,** named by its `id`.

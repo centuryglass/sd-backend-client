@@ -4,12 +4,14 @@ Internal until #204 adds the public lookups: nothing outside `scripts/sampling_d
 yet. The records are TOML files in `data/sampling/`, read through `importlib.resources` so they load from a wheel,
 an editable install or a zip.
 """
+import functools
 from dataclasses import dataclass, field
 from importlib.resources import files
 from importlib.resources.abc import Traversable
 from types import MappingProxyType
 from typing import Mapping, Optional
 
+from sd_backend_client.reference.locale_overlay import localize, normalize_locale
 from sd_backend_client.reference.record_base import ReferenceDataError, SourceRecord, load_keyed_file, \
     load_record_dir
 from sd_backend_client.reference.sampling_records import FamilyRecord, Pairing, SamplerRecord, SchedulerRecord, \
@@ -65,3 +67,22 @@ def load_records(directory: Optional[Traversable] = None) -> SamplingReference:
     return SamplingReference(MappingProxyType(samplers), MappingProxyType(schedulers), MappingProxyType(tags),
                              MappingProxyType(sources), MappingProxyType(families), MappingProxyType(variants),
                              MappingProxyType(pairings), MappingProxyType(notes))
+
+
+@functools.cache
+def sampling_reference() -> SamplingReference:
+    """Every bundled sampling record, loaded on the first call. The same read-only instance on every call."""
+    return load_records()
+
+
+def localized_reference(locale: str) -> SamplingReference:
+    """The records with `locale`'s current translations in place of their English text, cached per locale.
+
+    Internal until #241 adds the public `locale` parameter. `locale_overlay.localize` covers the fallbacks.
+    """
+    return _localized_reference(normalize_locale(locale))
+
+
+@functools.cache
+def _localized_reference(locale: str) -> SamplingReference:
+    return localize(sampling_reference(), data_dir(), locale)

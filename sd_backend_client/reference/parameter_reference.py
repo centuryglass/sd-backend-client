@@ -11,6 +11,7 @@ from importlib.resources.abc import Traversable
 from types import MappingProxyType
 from typing import Mapping, Optional
 
+from sd_backend_client.reference.locale_overlay import localize, normalize_locale
 from sd_backend_client.reference.parameter_records import ParameterRecord
 from sd_backend_client.reference.record_base import ReferenceDataError, SourceRecord, load_keyed_file, \
     load_record_dir
@@ -52,3 +53,16 @@ def load_records(directory: Optional[Traversable] = None) -> ParameterReference:
 def parameter_reference() -> ParameterReference:
     """Every bundled parameter record, loaded on the first call. The same read-only instance on every call."""
     return load_records()
+
+
+def localized_reference(locale: str) -> ParameterReference:
+    """The records with `locale`'s current translations in place of their English text, cached per locale.
+
+    Internal until #241 adds the public `locale` parameter. `locale_overlay.localize` covers the fallbacks.
+    """
+    return _localized_reference(normalize_locale(locale))
+
+
+@functools.cache
+def _localized_reference(locale: str) -> ParameterReference:
+    return localize(parameter_reference(), data_dir(), locale)
