@@ -1,1 +1,314 @@
 # Every source the parameter records cite, by id. The ControlNet README, "Sources", lists the fields.
+
+# Papers
+
+[cfg_paper]
+title = "Classifier-Free Diffusion Guidance (Ho and Salimans, 2022)"
+url = "https://arxiv.org/abs/2207.12598"
+kind = "paper"
+accessed = "2026-12-22"
+
+[ldm_paper]
+title = "High-Resolution Image Synthesis with Latent Diffusion Models (Rombach et al., 2022)"
+url = "https://arxiv.org/abs/2112.10752"
+kind = "paper"
+accessed = "2026-12-22"
+
+[sdxl_paper]
+title = "SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis (Podell et al., 2023)"
+url = "https://arxiv.org/abs/2307.01952"
+kind = "paper"
+accessed = "2026-12-22"
+
+[edm_paper]
+title = "Elucidating the Design Space of Diffusion-Based Generative Models (Karras et al., 2022)"
+url = "https://arxiv.org/abs/2206.00364"
+kind = "paper"
+accessed = "2026-12-22"
+
+[clip_paper]
+title = "Learning Transferable Visual Models From Natural Language Supervision (Radford et al., 2021)"
+url = "https://arxiv.org/abs/2103.00020"
+kind = "paper"
+accessed = "2026-12-22"
+
+[noise_schedule_flaws_paper]
+title = "Common Diffusion Noise Schedules and Sample Steps are Flawed (Lin et al., 2023)"
+url = "https://arxiv.org/abs/2305.08891"
+kind = "paper"
+accessed = "2026-12-22"
+
+[negative_prompt_paper]
+title = "Understanding the Impact of Negative Prompts: When and How Do They Take Effect? (Ban et al., 2024)"
+url = "https://arxiv.org/abs/2406.02965"
+kind = "paper"
+accessed = "2026-12-22"
+
+[scalecrafter_paper]
+title = "ScaleCrafter: Tuning-free Higher-Resolution Visual Generation with Diffusion Models (He et al., 2023)"
+url = "https://arxiv.org/abs/2310.07702"
+kind = "paper"
+accessed = "2026-12-22"
+
+# Model cards
+
+[hf_sd15]
+title = "stable-diffusion-v1-5/stable-diffusion-v1-5 model card"
+url = "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5"
+kind = "model_card"
+accessed = "2026-12-22"
+
+[hf_sdxl_turbo]
+title = "stabilityai/sdxl-turbo model card"
+url = "https://huggingface.co/stabilityai/sdxl-turbo"
+kind = "model_card"
+accessed = "2026-12-22"
+
+[hf_sdxl_lightning]
+title = "ByteDance/SDXL-Lightning model card"
+url = "https://huggingface.co/ByteDance/SDXL-Lightning"
+kind = "model_card"
+accessed = "2026-12-22"
+
+[hf_lcm_lora_sdxl]
+title = "latent-consistency/lcm-lora-sdxl model card"
+url = "https://huggingface.co/latent-consistency/lcm-lora-sdxl"
+kind = "model_card"
+accessed = "2026-12-22"
+
+[hf_animagine_xl_31]
+title = "cagliostrolab/animagine-xl-3.1 model card"
+url = "https://huggingface.co/cagliostrolab/animagine-xl-3.1"
+kind = "model_card"
+accessed = "2026-12-22"
+
+[hf_nai_anime_v2]
+title = "NovelAI/nai-anime-v2 model card"
+url = "https://huggingface.co/NovelAI/nai-anime-v2"
+kind = "model_card"
+accessed = "2026-12-22"
+
+# Documentation
+
+[a1111_wiki_features]
+title = "stable-diffusion-webui wiki: Features"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features"
+kind = "official_docs"
+accessed = "2026-12-22"
+
+[a1111_wiki_negative_prompt]
+title = "stable-diffusion-webui wiki: Negative prompt"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Negative-prompt"
+kind = "official_docs"
+accessed = "2026-12-22"
+
+[comfyui_examples_faq]
+title = "ComfyUI examples: Frequently Asked Questions"
+url = "https://comfyanonymous.github.io/ComfyUI_examples/faq/"
+kind = "official_docs"
+accessed = "2026-12-22"
+
+[novelai_improvements]
+title = "NovelAI Improvements on Stable Diffusion (NovelAI, 2022; archived copy)"
+url = "https://gwern.net/doc/www/blog.novelai.net/9834857b30b5dac8059511f754c57f76632c51d1.html"
+kind = "official_docs"
+accessed = "2026-12-22"
+
+[diffusers_memory]
+title = "Diffusers documentation: Reduce memory usage"
+url = "https://github.com/huggingface/diffusers/blob/main/docs/source/en/optimization/memory.md"
+kind = "official_docs"
+accessed = "2026-12-22"
+
+[diffusers_text_to_image]
+title = "Diffusers documentation: Text-to-image (v0.30.0)"
+url = "https://github.com/huggingface/diffusers/blob/v0.30.0/docs/source/en/using-diffusers/conditional_image_generation.md"
+kind = "official_docs"
+accessed = "2026-12-22"
+
+# Tutorials
+
+[runware_steps_guide]
+title = "Steps: Controlling refinement in image generation (Runware)"
+url = "https://runware.ai/docs/learn/steps"
+kind = "tutorial"
+accessed = "2026-12-22"
+
+[runware_cfg_guide]
+title = "CFG Scale: Balancing creativity and prompt adherence (Runware)"
+url = "https://runware.ai/docs/learn/cfg-scale"
+kind = "tutorial"
+accessed = "2026-12-22"
+
+# Backend code
+
+[comfyui_nodes]
+title = "ComfyUI core nodes"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/nodes.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "nodes.py"
+
+[comfyui_sample]
+title = "ComfyUI starting noise"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/sample.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/sample.py"
+
+[comfyui_samplers]
+title = "ComfyUI guidance and KSampler step handling"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/samplers.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/samplers.py"
+
+[comfyui_k_sampling]
+title = "ComfyUI k-diffusion samplers and their per-step noise"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/k_diffusion/sampling.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/k_diffusion/sampling.py"
+
+[comfyui_sd1_clip]
+title = "ComfyUI prompt weighting, chunking and CLIP layer choice"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/sd1_clip.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/sd1_clip.py"
+
+[comfyui_sd2_clip]
+title = "ComfyUI SD 2.x text encoder"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/text_encoders/sd2_clip.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/text_encoders/sd2_clip.py"
+
+[comfyui_sdxl_clip]
+title = "ComfyUI SDXL text encoders"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/sdxl_clip.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/sdxl_clip.py"
+
+[comfyui_sd]
+title = "ComfyUI checkpoint loading and tiled VAE"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/sd.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/sd.py"
+
+[a1111_processing]
+title = "stable-diffusion-webui generation loop"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/processing.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/processing.py"
+
+[a1111_rng]
+title = "stable-diffusion-webui noise generation"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/rng.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/rng.py"
+
+[a1111_styles]
+title = "stable-diffusion-webui prompt styles"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/styles.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/styles.py"
+
+[a1111_shared_options]
+title = "stable-diffusion-webui settings"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/shared_options.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/shared_options.py"
+
+[a1111_samplers_common]
+title = "stable-diffusion-webui img2img step handling"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_common.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_common.py"
+
+[a1111_cfg_denoiser]
+title = "stable-diffusion-webui guidance"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_cfg_denoiser.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_cfg_denoiser.py"
+
+[a1111_emphasis]
+title = "stable-diffusion-webui prompt emphasis"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_emphasis.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_emphasis.py"
+
+[forge_sampling_function]
+title = "Stable Diffusion WebUI Forge guidance"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/backend/sampling/sampling_function.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "backend/sampling/sampling_function.py"
+
+[neo_sampling_function]
+title = "Forge Neo guidance"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/backend/sampling/sampling_function.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "backend/sampling/sampling_function.py"
+
+[neo_shared_options]
+title = "Forge Neo settings"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/modules/shared_options.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "modules/shared_options.py"
+
+[reforge_samplers]
+title = "reForge guidance"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/comfy/samplers.py"
+kind = "local_code"
+accessed = "2026-12-22"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "comfy/samplers.py"

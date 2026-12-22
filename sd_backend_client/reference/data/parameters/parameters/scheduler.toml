@@ -1,10 +1,25 @@
 id = "scheduler"
 label = "Scheduler"
-research_status = "stub"
+summary = "Sets how much noise each step removes, which affects how detail builds up."
+description = """Leave it on the scheduler your sampler or checkpoint recommends, and try others once the prompt and sampler are \
+settled. Its effect shows most at low step counts, where each step has more to do. Compare schedulers with the same \
+seed and step count. Each one has its own description, with the samplers and models it suits."""
+how_it_works = """A noisy image can be anywhere between pure noise and a clean picture. The scheduler lays out the noise levels the \
+sampler visits on the way down, one for each step. Some spread them evenly, while others take large strides through \
+heavy noise and small ones near the end, where fine detail forms. With many steps the levels are close together \
+whichever scheduler is used, so the choice matters less."""
+sources = ["edm_paper", "comfyui_samplers", "hf_sdxl_lightning"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["sampler", "steps"]
 
 [names]
 library = ["DiffusionParams.scheduler"]
 webui = ["scheduler"]
 comfyui = ["KSampler.scheduler", "UltimateSDUpscale.scheduler"]
+
+[[usage.notes]]
+id = "match_distilled_model"
+text = "Distilled models are trained for particular noise levels, so use the scheduler the model page names, such as sgm_uniform for SDXL Lightning."
+model_kinds = ["distilled"]

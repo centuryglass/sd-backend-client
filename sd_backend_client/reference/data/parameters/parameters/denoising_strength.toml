@@ -3,6 +3,7 @@ label = "Denoising Strength"
 research_status = "stub"
 applies_to = ["img2img", "inpaint"]
 backends = ["webui", "comfyui"]
+related = ["steps"]
 
 [names]
 library = ["DiffusionParams.denoising_strength"]

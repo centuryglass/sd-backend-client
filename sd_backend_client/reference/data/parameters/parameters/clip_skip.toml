@@ -1,9 +1,30 @@
 id = "clip_skip"
 label = "CLIP Skip"
-research_status = "stub"
+summary = "Stops reading the prompt a few layers early, which some anime checkpoints expect."
+description = """Leave it at 1 unless the checkpoint's model page asks for something else. Some SD 1.x checkpoints, NovelAI's anime \
+models among them, were trained with 2 and give better results with it. On a checkpoint that wasn't trained for it, \
+the image still changes but usually follows the prompt a little less closely."""
+how_it_works = """CLIP, the text encoder, passes the prompt through a stack of layers, and Stable Diffusion 1.x normally uses the \
+output of the last one. CLIP skip takes the output of an earlier layer: 2 uses the second to last. The last layer \
+is shaped by CLIP's own task of matching images to captions. NovelAI found that training on the layer before it let \
+their model make better use of prompts made of many tags."""
+sources = ["novelai_improvements", "a1111_wiki_features", "hf_nai_anime_v2", "clip_paper", "comfyui_nodes", "comfyui_sd1_clip", "comfyui_sd2_clip", "comfyui_sdxl_clip"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["comfyui"]
+related = ["checkpoint", "model_config", "prompt"]
 
 [names]
 library = ["ComfyUIDiffusionParams.clip_skip"]
 comfyui = ["CLIPSetLastLayer.stop_at_clip_layer"]
+
+[[usage.notes]]
+id = "second_to_last_by_default"
+text = "SD 2.x and SDXL already use the second to last layer, so 1 and 2 give the same image. Higher values move away from how they normally run."
+base_models = ["sd2", "sdxl"]
+backends = ["comfyui"]
+
+[[usage.notes]]
+id = "expected_by_anime_sd15"
+text = "Set it to 2 for a checkpoint trained on the second to last layer, as the NovelAI anime models are."
+base_models = ["sd15"]

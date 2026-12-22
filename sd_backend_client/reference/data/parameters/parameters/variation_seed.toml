@@ -3,6 +3,7 @@ label = "Variation Seed"
 research_status = "stub"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["seed"]
 
 [names]
 library = ["DiffusionRequestBody.subseed"]

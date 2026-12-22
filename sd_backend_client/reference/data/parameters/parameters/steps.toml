@@ -1,10 +1,40 @@
 id = "steps"
 label = "Steps"
-research_status = "stub"
+summary = "How many passes the sampler takes to turn noise into an image; more is slower, with shrinking gains."
+description = """Around 20 to 30 steps suits most samplers with an ordinary checkpoint. Too few leave the image rough or unfinished. \
+Past a certain point, extra steps cost time and change little, or with some samplers keep changing the picture \
+without improving it. Try ideas at a lower count and raise it if details look unresolved. The right number depends \
+on the sampler and the checkpoint, so check both when an image looks wrong. Samplers that choose their own step \
+count ignore this setting."""
+how_it_works = """Generation starts from noise and removes it in stages. At each step the model estimates what the clean image looks \
+like, and the sampler moves the picture part of the way there. The scheduler decides how much noise each step \
+removes. More steps mean smaller moves, which follow the model's intended path more closely, so the error left at \
+the end shrinks. Because the model runs at least once per step, generation time grows roughly in line with the \
+count."""
+sources = ["edm_paper", "runware_steps_guide", "hf_animagine_xl_31", "hf_sdxl_turbo", "hf_sdxl_lightning", "hf_lcm_lora_sdxl", "comfyui_samplers", "comfyui_k_sampling", "a1111_samplers_common", "a1111_shared_options"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui", "comfyui"]
+related = ["denoising_strength", "sampler", "scheduler"]
 
 [names]
 library = ["DiffusionParams.steps"]
 webui = ["steps"]
 comfyui = ["KSampler.steps"]
+
+[[usage.notes]]
+id = "few_steps_when_distilled"
+text = "Distilled models need very few steps: 1 for SDXL Turbo, 2 to 8 for LCM. Use a Lightning checkpoint with the step count it was made for."
+model_kinds = ["distilled"]
+
+[[usage.notes]]
+id = "scaled_by_denoising"
+text = "By default WebUI runs only a share of the steps equal to denoising strength: 30 steps at 0.5 runs about 15."
+backends = ["webui"]
+contexts = ["img2img", "inpaint"]
+
+[[usage.notes]]
+id = "full_count_img2img"
+text = "ComfyUI runs the full step count at any denoising strength, so a low strength takes as long as a high one."
+backends = ["comfyui"]
+contexts = ["img2img", "inpaint"]

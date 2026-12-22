@@ -1,10 +1,31 @@
 id = "seed"
 label = "Seed"
-research_status = "stub"
+summary = "The number that picks the starting noise; the same seed and settings recreate the same image."
+description = """Use a random seed while looking for a composition you like, then keep that image's seed while you adjust the prompt \
+or other settings. With the noise fixed, the differences you see come from what you changed. No seed is better than \
+another in general: a good result belongs to that seed together with that prompt, checkpoint and image size. \
+Changing the size changes the noise pattern, so the same seed then gives a different picture."""
+how_it_works = """Every image starts as random noise, and the seed sets the random number generator that produces it. The same seed \
+always gives the same noise at a given size, and the early steps build the composition on top of it. Samplers that \
+add fresh noise as they go draw it from the seed too, so they can also be repeated. Two programs can turn one seed \
+into different noise, because they generate their random numbers in different ways."""
+sources = ["a1111_rng", "a1111_processing", "a1111_shared_options", "neo_shared_options", "comfyui_sample", "comfyui_k_sampling", "comfyui_examples_faq"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["batch_count", "batch_size", "image_size", "variation_seed"]
 
 [names]
 library = ["DiffusionParams.seed"]
 webui = ["seed"]
 comfyui = ["KSampler.seed", "UltimateSDUpscale.seed"]
+
+[[usage.notes]]
+id = "not_shared_between_backends"
+text = "A seed from ComfyUI gives a different image in A1111, Forge or reForge, which by default make their noise on the graphics card instead of the processor."
+backends = ["a1111", "forge", "reforge", "comfyui"]
+
+[[usage.notes]]
+id = "gpu_noise_varies"
+text = "With the default random number source, the same seed can give a different image on another maker's graphics card. The CPU setting avoids this."
+backends = ["a1111", "forge", "reforge"]

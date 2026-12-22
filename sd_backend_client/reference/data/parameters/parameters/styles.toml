@@ -1,8 +1,19 @@
 id = "styles"
 label = "Styles"
-research_status = "stub"
+summary = "Adds saved prompt snippets, such as a look or a set of quality terms, to your prompts."
+description = """Use styles for wording you repeat often, such as a rendering style, a lighting setup or a standard negative prompt. \
+Each one is saved on the server under a name and can hold prompt text, negative prompt text or both. You can apply \
+several at once. Keep each style to one idea so they combine cleanly, and remember that its words count as part of \
+the prompt: two styles that ask for different looks will compete."""
+how_it_works = """Styles are plain text, merged before generation starts. WebUI keeps them in a CSV file and looks each one up by \
+name. If its text contains the placeholder {prompt}, your prompt is put in that spot; otherwise the style is added \
+to the end after a comma. The negative text is merged into the negative prompt in the same way. Several styles are \
+applied in order, each to the result of the one before. The model sees only the combined text."""
+sources = ["a1111_styles", "a1111_processing", "a1111_wiki_features"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["negative_prompt", "prompt"]
 
 [names]
 library = ["DiffusionRequestBody.styles"]

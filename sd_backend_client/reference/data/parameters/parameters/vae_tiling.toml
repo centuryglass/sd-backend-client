@@ -1,9 +1,25 @@
 id = "vae_tiling"
 label = "VAE Tiling"
-research_status = "stub"
+summary = "Converts the image to and from pixels in tiles, so large images need less graphics memory."
+description = """Turn it on when a large image fails or slows down badly at the very end, as the finished picture is decoded. It \
+saves memory in that conversion only, not while the image is being denoised. At ordinary sizes leave it off, since \
+it is slower and slightly changes the result. Smaller tiles use less memory, but give each tile less of the picture \
+to work from, so colors or tones can vary a little across the image. Use the largest tile size that fits."""
+how_it_works = """The denoiser works on a compressed latent image, and a network called the VAE converts it to pixels. That \
+conversion works on the picture at full size, so its memory use climbs quickly as images get larger. Tiling \
+converts overlapping pieces one at a time and blends the overlaps to hide the joins. ComfyUI does this three times \
+with differently shaped tiles and averages the results, so that no seam falls in the same place in all three."""
+sources = ["diffusers_memory", "comfyui_nodes", "comfyui_sd"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["comfyui"]
+related = ["image_size"]
 
 [names]
 library = ["ComfyUIDiffusionParams.vae_tiling_enabled", "ComfyUIDiffusionParams.vae_tile_size"]
 comfyui = ["VAEDecodeTiled.tile_size", "VAEEncodeTiled.tile_size"]
+
+[[usage.notes]]
+id = "automatic_fallback"
+text = "ComfyUI already retries with tiles when a normal conversion runs out of memory. Turning this on skips the failed first attempt."
+backends = ["comfyui"]

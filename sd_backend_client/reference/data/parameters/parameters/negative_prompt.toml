@@ -1,10 +1,32 @@
 id = "negative_prompt"
 label = "Negative Prompt"
-research_status = "stub"
+summary = "Describes what the image should avoid, such as unwanted objects, styles or flaws."
+description = """List things you don't want to see, named directly: write fog, not no fog. It works well for removing an object, \
+color or style that keeps appearing, and for steering away from flaws such as blur. Start empty or short and add \
+terms in response to what you see. Its strength follows CFG scale: a higher scale pushes harder away from it, and \
+at a scale of 1 it does nothing."""
+how_it_works = """With classifier-free guidance, the model makes two predictions at each step: one that follows the prompt and one \
+that doesn't. The sampler then moves toward the first and away from the second. The second prediction normally uses \
+empty text, and a negative prompt takes that text's place, so the image moves away from whatever it describes. One \
+study found that negative prompts take effect later than positive ones: they act once the prompt has begun to draw \
+the content they cancel out."""
+sources = ["a1111_wiki_negative_prompt", "cfg_paper", "negative_prompt_paper", "diffusers_text_to_image", "comfyui_samplers", "a1111_cfg_denoiser", "hf_sdxl_turbo", "hf_animagine_xl_31"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["cfg_scale", "prompt", "styles"]
 
 [names]
 library = ["DiffusionParams.negative_prompt"]
 webui = ["negative_prompt"]
 comfyui = ["CLIPTextEncode.text"]
+
+[[usage.notes]]
+id = "no_effect_at_cfg_1"
+text = "Has no effect on models run at a CFG scale of 1, as SDXL Turbo and many other distilled models are."
+model_kinds = ["distilled"]
+
+[[usage.notes]]
+id = "trained_quality_tags"
+text = "Some anime models were trained with quality tags, such as worst quality, that work well here. Use the ones on the checkpoint's model page."
+base_models = ["sdxl"]

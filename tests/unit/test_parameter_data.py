@@ -95,8 +95,9 @@ def test_enum_values_use_member_names(data):
 
 def test_related_links_must_resolve_and_be_mutual(data):
     """A `related` id that doesn't exist, or a link the other record doesn't return, is reported."""
-    steps = data.parameters['steps'].model_copy(update={'related': ('cfg_scale', 'nope')})
-    assert parameter_data.reference_errors(_with(data, steps=steps)) == [
+    unlinked = {record_id: record.model_copy(update={'related': ()}) for record_id, record in data.parameters.items()}
+    unlinked['steps'] = data.parameters['steps'].model_copy(update={'related': ('cfg_scale', 'nope')})
+    assert parameter_data.reference_errors(_with(data, **unlinked)) == [
         'parameters/steps: related names "cfg_scale", which does not name it back',
         'parameters/steps: related names unknown id "nope"']
 

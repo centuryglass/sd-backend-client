@@ -1,10 +1,26 @@
 id = "sampler"
 label = "Sampler"
-research_status = "stub"
+summary = "The method that turns noise into an image, step by step; it affects speed, detail and repeatability."
+description = """Begin with the one the checkpoint's model page recommends, and change it when you want something different. The \
+main differences are speed, how few steps they need, and whether the image settles as steps rise or keeps changing. \
+Compare them with the same seed and prompt. Some work only with certain kinds of model. Each sampler has its own \
+description, with the settings and models it suits."""
+how_it_works = """The model only estimates what the clean image looks like from a noisy one. The sampler decides how to use that \
+estimate: how far to move at each step, whether to combine it with earlier estimates or ask for another, and \
+whether to add a little fresh noise afterwards. Samplers that add noise keep changing the image as the step count \
+rises, while the others settle toward one result. The scheduler sets the noise levels the sampler steps through."""
+sources = ["edm_paper", "hf_lcm_lora_sdxl", "hf_animagine_xl_31", "comfyui_samplers", "comfyui_k_sampling"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["cfg_scale", "scheduler", "steps"]
 
 [names]
 library = ["DiffusionParams.sampler"]
 webui = ["sampler_name"]
 comfyui = ["KSampler.sampler_name", "UltimateSDUpscale.sampler_name"]
+
+[[usage.notes]]
+id = "needs_matching_sampler"
+text = "Distilled models often need a particular sampler, such as LCM for LCM models. Follow the model page."
+model_kinds = ["distilled"]

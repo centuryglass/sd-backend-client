@@ -1,10 +1,31 @@
 id = "batch_size"
 label = "Batch Size"
-research_status = "stub"
+summary = "How many images are generated at once; larger batches need more graphics memory."
+description = """Use a batch to see several takes on one prompt in a single run. All of its images are worked on together, so memory \
+use grows with the batch, and one that is too large runs out. If that happens, lower the batch size or the image \
+size. On WebUI, raising the batch count instead gives more images without needing more memory. To rework one image \
+from a batch, check first how your backend assigns seeds, since it may not come back when generated alone."""
+how_it_works = """The model can process several latents in one pass. The backend prepares different starting noise for each image, \
+stacks them together and denoises the stack step by step with the same prompt and settings. Because every image in \
+the stack has to be held in graphics memory during each step, the batch size is limited by the card. The images \
+don't influence each other: they differ only because their noise does."""
+sources = ["a1111_processing", "a1111_rng", "comfyui_nodes", "comfyui_sample", "comfyui_k_sampling"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui", "comfyui"]
+related = ["batch_count", "image_size", "seed"]
 
 [names]
 library = ["DiffusionParams.batch_size"]
 webui = ["batch_size"]
 comfyui = ["EmptyLatentImage.batch_size", "RepeatLatentBatch.amount"]
+
+[[usage.notes]]
+id = "consecutive_seeds"
+text = "Each image gets the next seed up, so image 3 of a batch started at 100 can be recreated alone with seed 102. With a variation strength set, the variation seed counts up instead."
+backends = ["webui"]
+
+[[usage.notes]]
+id = "one_seed_per_batch"
+text = "The whole batch shares one seed. To get one of its images again, run the same batch size and seed; the seed alone may give a different image."
+backends = ["comfyui"]
