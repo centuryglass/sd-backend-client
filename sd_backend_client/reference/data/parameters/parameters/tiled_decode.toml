@@ -1,8 +1,18 @@
 id = "tiled_decode"
 label = "Tiled Decode"
-research_status = "stub"
+summary = "Turns each refined tile back into pixels in smaller pieces, to save graphics memory."
+description = """Turn it on if upscaling runs out of memory or stalls as each tile finishes. If memory isn't a problem, turning it off \
+is quicker and avoids slight shifts of color within a tile. It only matters for the conversion to pixels, so if \
+memory runs out during the steps themselves, use a smaller tile size."""
+how_it_works = """The model works on a compressed image, and a network called the VAE converts it to pixels. That conversion needs a \
+lot of memory for its size. This setting splits it into overlapping 512 pixel pieces and blends them. ComfyUI falls \
+back to the same method by itself when an ordinary conversion runs out of memory, so turning it on skips the failed \
+attempt."""
+sources = ["comfyui_usdu_processing", "usdu_node_docs", "comfyui_sd", "diffusers_memory"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["comfyui"]
+related = ["vae_tiling"]
 
 [names]
 library = ["DiffusionUpscalingParams.tiled_decode"]

@@ -13,7 +13,7 @@ sources = ["edm_paper", "hf_lcm_lora_sdxl", "hf_animagine_xl_31", "comfyui_sampl
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
-related = ["cfg_scale", "scheduler", "steps"]
+related = ["cfg_scale", "hr_sampler", "scheduler", "steps"]
 
 [names]
 library = ["DiffusionParams.sampler"]

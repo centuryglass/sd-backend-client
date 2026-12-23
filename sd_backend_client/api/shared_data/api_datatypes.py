@@ -78,7 +78,7 @@ class DiffusionUpscalingParams(BaseModel):
     """Order in which tiles are redrawn ('Linear', 'Chess', or 'None' to skip the redraw pass)."""
 
     force_uniform_tiles: bool = False
-    """Force all tiles to be the same size, padding the image as needed. ComfyUI only."""
+    """Force all tiles to the same size, widening cut-off edge tiles with the picture around them. ComfyUI only."""
 
     tiled_decode: bool = True
     """Decode the latent in tiles to reduce VRAM use. ComfyUI only."""
@@ -88,13 +88,16 @@ class DiffusionUpscalingParams(BaseModel):
     """Seam-fix strategy, or 'None' to skip the seam-fix pass."""
 
     seam_fix_denoise: float = Field(default=0.35, ge=0.0, le=1.0)
-    """Denoising strength for the seam-fix pass, from 0.0 to 1.0."""
+    """Denoising strength for the seam-fix pass, from 0.0 to 1.0.
+
+    WebUI only: ComfyUI's node takes the value but redraws seams at `denoising_strength`.
+    """
 
     seam_fix_width: int = Field(default=64, ge=0)
-    """Width (pixels) of the band redrawn along seams during the seam-fix pass."""
+    """Width (pixels) of the band redrawn along seams. Used only by the 'Band Pass' seam-fix mode."""
 
     seam_fix_mask_blur: int = Field(default=8, ge=0)
-    """Blur radius (pixels) applied to seam-fix masks."""
+    """Blur radius (pixels) applied to seam-fix masks. Used only by the 'Half Tile' seam-fix modes."""
 
     seam_fix_padding: int = Field(default=16, ge=0)
     """Padding (pixels) added around seam-fix regions."""

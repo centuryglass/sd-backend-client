@@ -1,8 +1,15 @@
 id = "seam_fix_padding"
 label = "Seam Fix Padding"
-research_status = "stub"
+summary = "How many extra pixels around each seam the model can see while redrawing it."
+description = """Raise it if the redrawn joins don't match the picture on either side. More padding shows the model more of the \
+surroundings, and takes longer. When you raise it for a Half Tile mode, raise the seam fix mask blur as well."""
+how_it_works = """Each area being fixed is cut out with this margin, so the model can continue the lines, colors and textures around \
+it. The margin itself is not pasted back. The extra pass over the points where four tiles meet uses no margin."""
+sources = ["usdu_script", "usdu_wiki_faq", "comfyui_usdu_processing"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["seam_fix_mask_blur", "seam_fix_mode"]
 
 [names]
 library = ["DiffusionUpscalingParams.seam_fix_padding"]

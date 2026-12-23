@@ -1,9 +1,24 @@
 id = "force_uniform_tiles"
 label = "Force Uniform Tiles"
-research_status = "stub"
+summary = "Keeps every tile at full size, even where the edge of the picture would cut it short."
+description = """Turn it on if tiles along the right or bottom edge look worse than the rest. Those tiles can be narrow slivers, a \
+shape checkpoints aren't trained on. Leaving it off is quicker, because the model redraws only what is needed. It \
+makes no difference to tiles away from the edges beyond a slight change of scale."""
+how_it_works = """The grid rarely fits the picture exactly, so the last row and column may be cut off. With this on, a cut-off tile is \
+widened with the picture next to it until it has the full shape, then scaled to the working size. Only the part \
+inside the tile is pasted back. With it off, each tile is processed at the smallest size that holds it and its \
+padding."""
+sources = ["comfyui_usdu_processing", "comfyui_usdu_utils", "usdu_node_docs"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["comfyui"]
+related = ["tile_padding", "tile_size"]
 
 [names]
 library = ["DiffusionUpscalingParams.force_uniform_tiles"]
 comfyui = ["UltimateSDUpscale.force_uniform_tiles"]
+
+[[usage.notes]]
+id = "padding_shrinks_tile"
+text = "With this on, a padded tile is fitted into a canvas only slightly larger than the tile, so heavy tile padding lowers the working scale."
+backends = ["comfyui"]

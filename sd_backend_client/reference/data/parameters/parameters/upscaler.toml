@@ -1,10 +1,25 @@
 id = "upscaler"
 label = "Upscaler"
-research_status = "stub"
+summary = "The method or model that enlarges the image, before any Stable Diffusion refinement."
+description = """Match it to the picture: some upscaler models are made for photos and others for drawings or anime. Without Stable \
+Diffusion refinement, this choice decides the whole result, so compare a few. With refinement on, it matters less as \
+denoising strength rises, because the model redraws the fine detail anyway."""
+how_it_works = """Simple methods such as Lanczos work out new pixels from the ones around them, which adds size but no detail. Upscaler \
+models are neural networks trained on pairs of small and large pictures, so they add plausible edges and texture. \
+Most enlarge by one fixed factor, often 4. The server runs the model, then resizes the result to the size you asked \
+for."""
+sources = ["esrgan_paper", "real_esrgan_paper", "usdu_wiki_faq", "a1111_upscaler", "comfyui_upscale_model", "usdu_script", "a1111_images", "a1111_processing"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["sd_upscaling"]
 
 [names]
 library = ["DiffusionUpscalingParams.upscaling_mode"]
 webui = ["upscaler_1"]
 comfyui = ["UpscaleModelLoader.model_name"]
+
+[[usage.notes]]
+id = "ignored_without_tiles"
+text = "With Stable Diffusion refinement on and Ultimate SD Upscale off, the server's own image-to-image upscaler setting is used, not this one."
+backends = ["webui"]

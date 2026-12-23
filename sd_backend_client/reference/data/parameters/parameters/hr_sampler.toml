@@ -1,8 +1,16 @@
 id = "hr_sampler"
 label = "Hires Sampler"
-research_status = "stub"
+summary = "The sampler used for the hires fix second pass; leave it empty to keep the first one."
+description = """Leave it empty unless you have a reason to change it. A different sampler can help when the first pass uses a slow \
+one, since every step of the second pass costs more at the larger size. The choice affects the finished detail more \
+than the layout, which the first pass has already settled."""
+how_it_works = """The two passes are separate runs of the model, so each can use its own method for turning noise into an image. The \
+second one begins from the enlarged first image with some noise added, and turns that back into a clean picture."""
+sources = ["a1111_processing"]
+research_status = "verified"
 applies_to = ["txt2img"]
 backends = ["webui"]
+related = ["enable_hr", "sampler"]
 
 [names]
 library = ["DiffusionRequestBody.hr_sampler_name"]

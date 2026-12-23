@@ -1,8 +1,18 @@
 id = "hr_prompt"
 label = "Hires Prompt"
-research_status = "stub"
+summary = "A separate prompt and negative prompt for the hires fix second pass; empty reuses the first ones."
+description = """Leave both empty to refine the image with the prompts it was made from. Fill one in to steer only the detail: \
+describe textures and finish, or drop words about layout that the first pass has already handled. The text replaces \
+the original prompt and is not added to it, so repeat anything that still matters, including LoRA tags. The higher \
+the denoising strength, the more the change shows."""
+how_it_works = """The second pass runs the model again on the enlarged image, and it can be guided by different text. With a low \
+denoising strength the large shapes are already fixed, so new words mostly affect surfaces and small features. Chosen \
+styles are added to these prompts too."""
+sources = ["a1111_wiki_features", "a1111_processing", "sdedit_paper"]
+research_status = "verified"
 applies_to = ["txt2img"]
 backends = ["webui"]
+related = ["enable_hr", "negative_prompt", "prompt"]
 
 [names]
 library = ["DiffusionRequestBody.hr_prompt", "DiffusionRequestBody.hr_negative_prompt"]

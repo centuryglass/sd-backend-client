@@ -1,9 +1,23 @@
 id = "hr_resize"
 label = "Hires Resize To"
-research_status = "stub"
+summary = "An exact width and height for the hires fix result, used in place of the upscale factor."
+description = """Use it when the final picture has to be a certain size. Set only the width or only the height to have the other side \
+worked out from the first image's proportions. If you set both, give them the same proportions as the first image, so \
+that nothing is lost at the edges or stretched."""
+how_it_works = """The first image is enlarged to reach the size you give. With one side set, the other follows from the image's shape. \
+With both set to a different shape, the image is enlarged until it covers the whole target, and the parts that stick \
+out are trimmed equally from opposite sides before the second pass begins."""
+sources = ["a1111_wiki_features", "a1111_processing", "neo_processing"]
+research_status = "verified"
 applies_to = ["txt2img"]
 backends = ["webui"]
+related = ["enable_hr", "hr_scale"]
 
 [names]
 library = ["DiffusionRequestBody.hr_resize_x", "DiffusionRequestBody.hr_resize_y"]
 webui = ["hr_resize_x", "hr_resize_y"]
+
+[[usage.notes]]
+id = "stretched_not_cropped"
+text = "With both sides set to a different shape, the image is stretched to fit and nothing is cropped."
+backends = ["forge_neo"]

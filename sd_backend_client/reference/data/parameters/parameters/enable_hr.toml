@@ -1,9 +1,19 @@
 id = "enable_hr"
 label = "Hires Fix"
-research_status = "stub"
+summary = "Makes a normal-size image first, then enlarges it and refines it in a second pass."
+description = """Turn it on to get a picture larger than the checkpoint was trained for without repeated subjects or distorted bodies. \
+Set the image size to one the checkpoint handles well, then choose how much to enlarge it. Denoising strength decides \
+how much the second pass redraws. Find a composition you like with it off, then turn it on with the same seed, since \
+the second pass takes much longer and needs more memory than the first."""
+how_it_works = """Models trained on small pictures lose track of the whole when asked for a large one. Hires fix generates a small \
+image, where the composition comes out right, and enlarges it. It then adds some noise and denoises again at the \
+large size, just as image-to-image does. The small image already fixes the layout, so the second pass mostly fills in \
+detail."""
+sources = ["a1111_wiki_features", "a1111_processing", "scalecrafter_paper", "comfyui_examples_2_pass"]
+research_status = "verified"
 applies_to = ["txt2img"]
 backends = ["webui"]
-related = ["image_size"]
+related = ["denoising_strength", "hr_prompt", "hr_resize", "hr_sampler", "hr_scale", "hr_second_pass_steps", "hr_upscaler", "image_size"]
 
 [names]
 library = ["DiffusionRequestBody.enable_hr"]

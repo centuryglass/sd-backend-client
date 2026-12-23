@@ -13,7 +13,7 @@ sources = ["a1111_processing", "a1111_masking", "neo_processing", "diffusers_inp
 research_status = "verified"
 applies_to = ["inpaint"]
 backends = ["webui", "comfyui"]
-related = ["inpaint_full_res", "mask_round", "soft_inpainting"]
+related = ["inpaint_full_res", "mask_round", "soft_inpainting", "tile_mask_blur"]
 
 [names]
 library = ["DiffusionParams.mask_blur", "DiffusionParams.mask_blur_x", "DiffusionParams.mask_blur_y"]

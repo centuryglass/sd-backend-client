@@ -1,8 +1,19 @@
 id = "ultimate_sd_upscale"
 label = "Ultimate SD Upscale"
-research_status = "stub"
+summary = "Refines the enlarged image in small tiles, so very large pictures fit in memory."
+description = """Leave it on for large results. The model never handles more than one tile at a time, so memory use depends on the \
+tile size, not the size of the picture. The cost is that each tile is drawn without seeing the rest, which can leave \
+seams or put parts of the prompt where they don't belong. Low denoising and a tile ControlNet help with both. It \
+needs the Ultimate SD Upscale extension or node on the server."""
+how_it_works = """After the image is enlarged, it is divided into a grid. Each tile is cut out with a margin around it, refined by \
+image-to-image, and pasted back with soft edges. Later tiles see the finished neighbors in their margins, which helps \
+them match. An optional last stage redraws the joins. With this off, the whole enlarged picture goes through the \
+model at once."""
+sources = ["usdu_script", "usdu_wiki_faq", "comfyui_usdu_processing", "usdu_node_docs", "a1111_wiki_features"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["redraw_mode", "sd_upscaling", "seam_fix_mode", "tile_size"]
 
 [names]
 library = ["DiffusionUpscalingParams.use_ultimate_upscale_script"]

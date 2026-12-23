@@ -1,8 +1,17 @@
 id = "seam_fix_mode"
 label = "Seam Fix Mode"
-research_status = "stub"
+summary = "An extra pass that redraws the joins between tiles to hide a visible grid."
+description = """Leave it on None unless you can see a grid in the result. Each mode adds more redrawing and takes noticeably longer. \
+Before turning one on, try lowering the denoising strength, using larger tiles, or raising padding and mask blur, \
+which may remove the seams at no such cost."""
+how_it_works = """Once all the tiles are done, the areas where they meet are redrawn with image-to-image. The new content is strongest \
+along the join and fades out to each side, so it covers the seam without leaving a new edge. The modes differ in how \
+large an area they redraw."""
+sources = ["usdu_script", "usdu_wiki_faq", "comfyui_usdu_processing", "usdu_node_docs"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["redraw_mode", "seam_fix_denoise", "seam_fix_mask_blur", "seam_fix_padding", "seam_fix_width", "ultimate_sd_upscale"]
 
 [names]
 library = ["DiffusionUpscalingParams.seam_fix_mode"]
@@ -11,15 +20,23 @@ comfyui = ["UltimateSDUpscale.seam_fix_mode"]
 [[values]]
 value = "None"
 label = "None"
+summary = "Skips the seam fix."
+description = """The right choice whenever no seams show."""
 
 [[values]]
 value = "Band Pass"
 label = "Band Pass"
+summary = "Redraws a narrow strip along each join, running the full length of the picture."
+description = """The quickest of the three. Each strip is one long, thin image, which checkpoints aren't trained on."""
 
 [[values]]
 value = "Half Tile"
 label = "Half Tile"
+summary = "Redraws the joins with full tiles shifted by half a tile, fading out toward their edges."
+description = """Slower than Band Pass, but it covers more area and mostly gives a better result."""
 
 [[values]]
 value = "Half Tile + Intersections"
 label = "Half Tile + Intersections"
+summary = "Does the Half Tile pass, then also redraws the points where four tiles meet."
+description = """The slowest. Use it when marks remain at the corners after Half Tile."""

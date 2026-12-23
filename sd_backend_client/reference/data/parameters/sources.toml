@@ -68,6 +68,18 @@ url = "https://arxiv.org/abs/2306.00950"
 kind = "paper"
 accessed = "2026-12-22"
 
+[esrgan_paper]
+title = "ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks (Wang et al., 2018)"
+url = "https://arxiv.org/abs/1809.00219"
+kind = "paper"
+accessed = "2026-12-23"
+
+[real_esrgan_paper]
+title = "Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic Data (Wang et al., 2021)"
+url = "https://arxiv.org/abs/2107.10833"
+kind = "paper"
+accessed = "2026-12-23"
+
 # Model cards
 
 [hf_sd15]
@@ -168,6 +180,24 @@ url = "https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-d
 kind = "official_docs"
 accessed = "2026-12-22"
 
+[usdu_wiki_faq]
+title = "Ultimate SD Upscale wiki: F.A.Q."
+url = "https://github.com/Coyote-A/ultimate-upscale-for-automatic1111/wiki/FAQ"
+kind = "official_docs"
+accessed = "2026-12-23"
+
+[comfyui_examples_2_pass]
+title = "ComfyUI examples: 2 Pass Txt2Img (Hires fix)"
+url = "https://comfyanonymous.github.io/ComfyUI_examples/2_pass_txt2img/"
+kind = "official_docs"
+accessed = "2026-12-23"
+
+[pytorch_interpolate]
+title = "PyTorch documentation: torch.nn.functional.interpolate (v2.16)"
+url = "https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.interpolate.html"
+kind = "official_docs"
+accessed = "2026-12-23"
+
 # Tutorials
 
 [runware_steps_guide]
@@ -187,6 +217,18 @@ title = "Img2img guide (RunDiffusion)"
 url = "https://www.rundiffusion.com/img2img-docs"
 kind = "tutorial"
 accessed = "2026-12-22"
+
+[stablehoudini_upscaling]
+title = "StableHoudini wiki: How to upscale images"
+url = "https://github.com/stassius/StableHoudini/wiki/How-to-upscale-images"
+kind = "tutorial"
+accessed = "2026-12-23"
+
+[vincent_hiresfix_denoising]
+title = "StableDiffusionWebUI: High-Resolution Fix (Hires.fix) - Denoising Strength (Vincent's Blog)"
+url = "https://blog.vincentqiao.com/en/posts/sd-hiresfix-d/"
+kind = "tutorial"
+accessed = "2026-12-23"
 
 # Backend code
 
@@ -477,3 +519,66 @@ accessed = "2026-12-22"
 project = "stable-diffusion-webui-reForge"
 commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
 path = "modules/sd_samplers_cfg_denoiser.py"
+
+[a1111_shared]
+title = "stable-diffusion-webui latent upscale modes"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/shared.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/shared.py"
+
+[a1111_upscaler]
+title = "stable-diffusion-webui upscaler base class"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/upscaler.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/upscaler.py"
+
+[comfyui_upscale_model]
+title = "ComfyUI upscale model nodes"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy_extras/nodes_upscale_model.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy_extras/nodes_upscale_model.py"
+
+[usdu_script]
+title = "Ultimate SD Upscale script"
+url = "https://github.com/Coyote-A/ultimate-upscale-for-automatic1111/blob/3d94542d24aaf857147bccfba1488ebd8b88a5d3/scripts/ultimate-upscale.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "ultimate-upscale-for-automatic1111"
+commit = "3d94542d24aaf857147bccfba1488ebd8b88a5d3"
+path = "scripts/ultimate-upscale.py"
+
+[comfyui_usdu_processing]
+title = "ComfyUI Ultimate SD Upscale tile processing"
+url = "https://github.com/ssitu/ComfyUI_UltimateSDUpscale/blob/a5547db9e1d07d3318bb21e9e9c474f4c1e9c8df/modules/processing.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "ComfyUI_UltimateSDUpscale"
+commit = "a5547db9e1d07d3318bb21e9e9c474f4c1e9c8df"
+path = "modules/processing.py"
+
+[comfyui_usdu_utils]
+title = "ComfyUI Ultimate SD Upscale tile cropping"
+url = "https://github.com/ssitu/ComfyUI_UltimateSDUpscale/blob/a5547db9e1d07d3318bb21e9e9c474f4c1e9c8df/usdu_utils.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "ComfyUI_UltimateSDUpscale"
+commit = "a5547db9e1d07d3318bb21e9e9c474f4c1e9c8df"
+path = "usdu_utils.py"
+
+[usdu_node_docs]
+title = "ComfyUI Ultimate SD Upscale node documentation"
+url = "https://github.com/ssitu/ComfyUI_UltimateSDUpscale/blob/a5547db9e1d07d3318bb21e9e9c474f4c1e9c8df/js/docs/UltimateSDUpscale.md"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "ComfyUI_UltimateSDUpscale"
+commit = "a5547db9e1d07d3318bb21e9e9c474f4c1e9c8df"
+path = "js/docs/UltimateSDUpscale.md"

@@ -1,8 +1,18 @@
 id = "upscale_denoising_strength"
 label = "Upscale Denoising Strength"
-research_status = "stub"
+summary = "How much Stable Diffusion redraws while upscaling; keep it low to preserve the picture."
+description = """Use about 0.35 to enhance detail, or 0.15 to 0.2 to change very little. These are lower than for ordinary image-to- \
+image because each tile is drawn without seeing the whole picture. Too much brings visible seams, and small copies of \
+the subject appearing in tiles where they don't belong. A tile ControlNet holds each tile to its content and allows \
+higher values."""
+how_it_works = """Each tile of the enlarged image is partly covered with noise, and the model removes that noise while following the \
+prompt. A little noise hides only fine texture, so the model sharpens what is there. More noise hides shapes too, and \
+the model fills them in from the prompt, which describes the whole image and not that one tile."""
+sources = ["usdu_wiki_faq", "usdu_node_docs", "a1111_wiki_features", "sdedit_paper", "usdu_script"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["denoising_strength", "sd_upscaling", "seam_fix_denoise", "tile_size", "upscale_steps"]
 
 [names]
 library = ["DiffusionUpscalingParams.denoising_strength"]

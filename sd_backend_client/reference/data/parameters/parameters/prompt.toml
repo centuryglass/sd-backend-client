@@ -15,7 +15,7 @@ sources = ["ldm_paper", "clip_paper", "sdxl_paper", "hf_sd15", "hf_animagine_xl_
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
-related = ["cfg_scale", "clip_skip", "negative_prompt", "styles"]
+related = ["cfg_scale", "clip_skip", "hr_prompt", "negative_prompt", "styles"]
 
 [names]
 library = ["DiffusionParams.prompt"]
