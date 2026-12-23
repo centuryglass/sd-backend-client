@@ -313,6 +313,18 @@ const GROUPS = [
         },
       },
       {
+        id: 'txt2img-hires', title: 'txt2img hires fix',
+        purpose: 'Hires fix enlarges the image, and its second pass follows the negative prompt.',
+        asserted: 'Both images are 512x512, and their mean difference is >= 1/255.',
+        backends: {
+          [WEBUI]: {
+            settings: '256x256 enlarged 2x, 4 steps, 0.75 denoise', tests: [A + 'test_txt2img_hires_fix_guides_the_second_pass'],
+            images: [{ file: 'txt2img_hires_warm.png', label: 'negative: blue, cold' }, { file: 'txt2img_hires_cold.png', label: 'negative: red, warm' }],
+            checks: ['Two apple-on-table images with a similar layout but different color or detail. Identical images mean the second pass ran without guidance.'],
+          },
+        },
+      },
+      {
         id: 'img2img', title: 'img2img round trip',
         purpose: 'img2img takes a source image and a denoising strength (0.75) and returns a modified image.',
         asserted: 'Mean difference from the source >= 10/255.',

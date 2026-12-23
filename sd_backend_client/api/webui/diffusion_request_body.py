@@ -245,6 +245,11 @@ class DiffusionRequestBody(DiffusionParams):
         data['scheduler'] = webui_scheduler_name(data.pop('scheduler'))
         if self.init_images and self.denoising_strength is None:
             data['denoising_strength'] = DEFAULT_DENOISING_STRENGTH
+        if self.enable_hr:
+            # Forge and Forge Neo raise TypeError on hires fix without hr_additional_modules, and every Forge fork runs
+            # the second pass at hr_cfg, which defaults to 1 (no guidance). A1111 ignores both keys.
+            data['hr_additional_modules'] = ['Use same choices']
+            data['hr_cfg'] = data['cfg_scale']
         if self.mask is not None:
             # The server's API defaults differ from the documented ones: it crops to the mask, with no padding.
             data.setdefault('inpaint_full_res', False)

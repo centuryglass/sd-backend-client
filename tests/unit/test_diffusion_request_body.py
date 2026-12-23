@@ -40,6 +40,16 @@ def test_to_dict_keeps_explicitly_set_optionals():
     assert data['mask'].startswith(BASE_64_PREFIX)
 
 
+def test_to_dict_sends_forge_hires_fix_fields_only_with_hires_fix_on():
+    """Hires fix sends the module choice Forge requires, and the main CFG scale for the second pass."""
+    data = DiffusionRequestBody(enable_hr=True, cfg_scale=5.5).to_dict()
+    assert data['hr_additional_modules'] == ['Use same choices']
+    assert data['hr_cfg'] == 5.5
+    for enable_hr in (None, False):
+        data = DiffusionRequestBody(enable_hr=enable_hr).to_dict()
+        assert 'hr_additional_modules' not in data and 'hr_cfg' not in data
+
+
 def test_to_dict_fills_default_denoising_strength_only_for_img2img():
     """An img2img body without denoising_strength sends DEFAULT_DENOISING_STRENGTH."""
     body = DiffusionRequestBody(init_images=[Image.new('RGB', (2, 2))])

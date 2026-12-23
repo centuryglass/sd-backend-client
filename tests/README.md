@@ -120,7 +120,7 @@ endpoint a recording lacks, the replay fails and names it; re-run the capture to
   routes `/controlnet/version` and `/controlnet/settings` skip individually if a build
   (e.g. reForge) drops them.
 - **`test_a1111_generation.py`** *(opt-in)* — real round-trips: txt2img (single/batch,
-  seed echo), img2img, inpaint-with-mask, basic upscale, Ultimate SD Upscale (with an
+  seed echo), hires fix, img2img, inpaint-with-mask, basic upscale, Ultimate SD Upscale (with an
   optional tile ControlNet unit, skipped when no tile model is installed), interrogate
   (skipped where the server has no `/sdapi/v1/interrogate`), interrupt.
 - **`test_a1111_controlnet_generation.py`** *(opt-in)* — ControlNet diffusion. Includes a
