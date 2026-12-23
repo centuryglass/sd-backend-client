@@ -45,20 +45,29 @@ class ControlNetUnit(BaseModel):
     """ControlNet strength, from 0.0 to 2.0."""
 
     control_start: float = Field(default=0.0, ge=0.0, le=1.0)
-    """The point where the ControlNet is enabled, as a fraction of total diffusion step count.
+    """The point where the ControlNet is enabled, as a fraction of the diffusion process.
+
+    A1111 WebUI counts the steps that run. Forge, reForge, Forge Neo and ComfyUI count along the full noise schedule,
+    which img2img enters partway: at a denoising strength of 0.4, 0.5 has already passed.
 
     Must not exceed `control_end`. Assignment is checked against the current `control_end`, so when moving both
     bounds, assign them in an order that keeps start <= end at each step.
     """
 
     control_end: float = Field(default=1.0, ge=0.0, le=1.0)
-    """The point where the ControlNet is disabled, as a fraction of total diffusion step count.
+    """The point where the ControlNet is disabled, as a fraction of the diffusion process.
+
+    Measured as `control_start` is, so on every backend but A1111 WebUI, a low end with a low denoising strength
+    keeps the ControlNet from running at all.
 
     Must not be less than `control_start`.
     """
 
     low_vram: bool = False
-    """Whether the WebUI ControlNet extension trades speed for lower VRAM use on this unit. ComfyUI ignores it."""
+    """Whether A1111 WebUI's ControlNet extension trades speed for lower VRAM use.
+
+    Setting it on one unit applies it to every unit. Forge, reForge, Forge Neo and ComfyUI ignore it.
+    """
 
     pixel_perfect: bool = True
     """Whether the WebUI ControlNet extension picks the preprocessor resolution from the control image and output sizes.

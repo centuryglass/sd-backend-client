@@ -1,10 +1,30 @@
 id = "control_strength"
 label = "Control Weight"
-research_status = "stub"
+summary = "How strongly the ControlNet's guide image steers the result; 0 turns it off."
+description = """Start at 1 and lower it when the result looks stiff, copies the guide too literally or ignores the prompt. \
+Around 0.4 to 0.6 the guide acts as a loose suggestion, and above about 0.8 the result keeps close to it. When you use \
+several ControlNets at once, lower each one so they don't fight. If you want the layout held but the details free, \
+ending the ControlNet early is often a better fix than a low weight."""
+how_it_works = """A ControlNet runs beside the main model. It reads the guide image and produces corrections that are added to the \
+main model's own work at each step. The weight multiplies those corrections before they are added, so 0.5 adds half as \
+much and 2 adds twice as much. Several ControlNets simply add up. IP-Adapters work through the model's attention \
+to the prompt instead, and there the weight scales how much the reference image adds."""
+sources = ["controlnet_paper", "sdwebui_cn_readme", "sdwebui_cn_hook", "sdwebui_cn_ipadapter", "comfyui_controlnet", "forge_controlnet", "diffusers_controlnet", "tencent_ip_adapter", "runware_controlnet_guide", "stablehoudini_controlnet"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["control_end", "control_start"]
 
 [names]
 library = ["ControlNetUnit.control_strength"]
 webui = ["weight"]
 comfyui = ["ControlNetApplyAdvanced.strength"]
+
+[[usage.notes]]
+id = "sdxl_starts_lower"
+text = "Hugging Face's SDXL examples use 0.5 rather than 1. Try that if the result follows the guide too rigidly."
+base_models = ["sdxl"]
+
+[[usage.notes]]
+id = "ip_adapter_with_prompt"
+text = "For an IP-Adapter, use 1 when the image alone should decide the result, and about 0.5 when the prompt should have a say too."

@@ -1,8 +1,18 @@
 id = "low_vram"
 label = "Low VRAM"
-research_status = "stub"
+summary = "Moves ControlNet models out of graphics memory between steps, which saves memory but is slower."
+description = """Turn it on when generation runs out of graphics memory with a ControlNet but works without one. Otherwise leave it \
+off, since every step then waits for the models to be moved. It doesn't change the picture. Turning it on for one \
+ControlNet unit applies it to all of them. If memory still runs out, use fewer units or a smaller image."""
+how_it_works = """A ControlNet is a second network that normally stays in graphics memory beside the main model for the whole \
+generation. With this on, each ControlNet model is copied to the graphics card when a step needs it and moved back to \
+ordinary memory afterwards. SDXL ControlNets are moved one block at a time, so only a small part is on the card at \
+once."""
+sources = ["sdwebui_cn_readme", "sdwebui_cn_script", "sdwebui_cn_hook", "sdwebui_cn_cldm", "forge_controlnet_external_code", "neo_controlnet_external_code", "reforge_controlnet_external_code"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
-backends = ["webui"]
+backends = ["a1111"]
+related = ["image_size"]
 
 [names]
 library = ["ControlNetUnit.low_vram"]

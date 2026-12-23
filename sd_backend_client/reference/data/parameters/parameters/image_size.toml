@@ -14,7 +14,7 @@ sources = ["ldm_paper", "sdxl_paper", "scalecrafter_paper", "hf_sd15", "hf_anima
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui", "comfyui"]
-related = ["batch_size", "enable_hr", "inpaint_full_res", "resize_mode", "seed", "tile_size", "vae_tiling"]
+related = ["batch_size", "enable_hr", "inpaint_full_res", "low_vram", "pixel_perfect", "resize_mode", "seed", "tile_size", "vae_tiling"]
 
 [names]
 library = ["DiffusionParams.width", "DiffusionParams.height"]

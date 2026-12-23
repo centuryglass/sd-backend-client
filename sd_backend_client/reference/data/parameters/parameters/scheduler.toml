@@ -12,7 +12,7 @@ sources = ["edm_paper", "comfyui_samplers", "hf_sdxl_lightning"]
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
-related = ["sampler", "steps"]
+related = ["control_end", "control_start", "sampler", "steps"]
 
 [names]
 library = ["DiffusionParams.scheduler"]

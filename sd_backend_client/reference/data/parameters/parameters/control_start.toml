@@ -1,10 +1,32 @@
 id = "control_start"
 label = "Starting Control Step"
-research_status = "stub"
+summary = "How far into generation the ControlNet switches on; 0 guides the image from the first step."
+description = """Leave it at 0 when the guide should decide the layout, which is the usual case. Raise it to let the prompt \
+set up the picture first and have the guide shape what follows. The first steps settle the composition, so a guide that \
+joins late mostly affects the detail. It has to be no later than the ending step."""
+how_it_works = """Generation runs from pure noise to a clean picture. Until the starting point, the ControlNet is skipped and the \
+model follows the prompt alone. Heavy noise hides all but the largest shapes, so the early steps lay out the picture \
+and later ones fill in detail. A1111 measures the point in steps completed. ComfyUI and the Forge family turn it into \
+a noise level, so with some schedulers it doesn't fall at the same share of the steps."""
+sources = ["sdwebui_cn_readme", "sdwebui_cn_hook", "comfyui_controlnet", "comfyui_model_sampling", "comfyui_samplers", "forge_controlnet", "forge_k_prediction", "neo_k_prediction", "reforge_model_sampling", "sdedit_paper", "runware_controlnet_guide"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["control_end", "control_strength", "denoising_strength", "scheduler", "steps", "upscale_denoising_strength"]
 
 [names]
 library = ["ControlNetUnit.control_start"]
 webui = ["guidance_start"]
 comfyui = ["ControlNetApplyAdvanced.start_percent"]
+
+[[usage.notes]]
+id = "counts_steps_run"
+text = "It counts only the steps that are run, so 0.5 is halfway through the work at any denoising strength."
+contexts = ["img2img", "inpaint", "upscale"]
+backends = ["a1111"]
+
+[[usage.notes]]
+id = "counts_from_pure_noise"
+text = "It counts from pure noise, but a source image joins partway. At denoising strength 0.4, a start of 0.5 has already passed, so the ControlNet is on from the first step."
+contexts = ["img2img", "inpaint", "upscale"]
+backends = ["forge", "reforge", "forge_neo", "comfyui"]
