@@ -1,8 +1,15 @@
 id = "seam_fix_mask_blur"
 label = "Seam Fix Mask Blur"
-research_status = "stub"
+summary = "Further softens the edges of the areas redrawn by the Half Tile seam fix modes."
+description = """Raise it if the seam fix leaves edges of its own. The extension's authors suggest 8 to 16 with a padding of 32, and \
+more if the padding is larger. Band Pass ignores it."""
+how_it_works = """The Half Tile modes paste their work back through a mask that already fades from the join outward. Blurring that mask \
+smooths the fade further, so no line shows where the redrawn area stops. Band Pass relies on its built-in fade alone."""
+sources = ["usdu_script", "usdu_wiki_faq"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["seam_fix_mode", "seam_fix_padding"]
 
 [names]
 library = ["DiffusionUpscalingParams.seam_fix_mask_blur"]

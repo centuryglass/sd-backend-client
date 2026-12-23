@@ -153,10 +153,13 @@ class DiffusionRequestBody(DiffusionParams):
     """Alternate initial image (base64) used for the first pass of a high-res fix generation."""
 
     firstphase_width: Optional[int] = None
-    """Width of the first (pre-upscale) high-res fix pass."""
+    """Legacy override: when set, WebUI generates at this width and ignores `width`. Set `width` for the same result."""
 
     firstphase_height: Optional[int] = None
-    """Height of the first (pre-upscale) high-res fix pass."""
+    """Legacy override: when set, WebUI generates at this height and ignores `height`. Set `height` for the same result.
+
+    Set it together with `firstphase_width`: setting only one leaves the other side at 0.
+    """
 
     hr_scale: Optional[float] = None
     """Factor by which the image is upscaled during the high-res fix pass."""

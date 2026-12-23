@@ -1,8 +1,18 @@
 id = "sd_upscaling"
 label = "Stable Diffusion Upscaling"
-research_status = "stub"
+summary = "Adds new detail with Stable Diffusion after enlarging, instead of only resizing the image."
+description = """Turn it on when a plain upscale looks soft or artificial and you want fresh texture and detail. It needs a checkpoint \
+and a prompt that fits the picture, and takes far longer than an ordinary upscaler. Keep the denoising strength low, \
+since the model invents what it adds and can change faces or small objects. Leave it off to enlarge an image \
+faithfully."""
+how_it_works = """The image is first enlarged by the upscaler. Stable Diffusion then treats the result as an image-to-image source: it \
+adds a little noise and removes it again, drawing detail that suits the prompt. Ultimate SD Upscale does this one \
+tile at a time, and without it the whole picture is refined in a single pass."""
+sources = ["usdu_script", "usdu_node_docs", "sdedit_paper", "comfyui_examples_2_pass"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["ultimate_sd_upscale", "upscale_denoising_strength", "upscale_steps", "upscaler"]
 
 [names]
 library = ["DiffusionUpscalingParams.use_stable_diffusion_upscaling"]

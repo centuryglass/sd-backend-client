@@ -56,6 +56,8 @@ PLUMBING: Mapping[str, str] = MappingProxyType({
     'DiffusionRequestBody.comments': 'generation metadata',
     'DiffusionRequestBody.force_task_id': 'server task tracking',
     'DiffusionRequestBody.firstpass_image': 'an input image for applications, not a setting',
+    'DiffusionRequestBody.firstphase_width': 'a legacy override of the image width, which has its own record',
+    'DiffusionRequestBody.firstphase_height': 'a legacy override of the image height, which has its own record',
     'DiffusionRequestBody.script_name': 'script passthrough',
     'DiffusionRequestBody.script_args': 'script passthrough',
     'DiffusionRequestBody.alwayson_scripts': 'script passthrough',

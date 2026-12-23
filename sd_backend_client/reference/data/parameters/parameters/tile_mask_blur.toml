@@ -1,8 +1,17 @@
 id = "tile_mask_blur"
 label = "Tile Mask Blur"
-research_status = "stub"
+summary = "Softens the edges of each tile so it blends into the tiles around it."
+description = """Raise it if you can see the grid. The extension's authors suggest 12 to 16 for tiles of 512 to 768 pixels. Keep it \
+well below the tile padding, because the blend needs redrawn picture on both sides of the edge. Very high values let \
+more of the plain enlarged image show along the joins, which can look softer than the rest."""
+how_it_works = """A tile is pasted back through a mask. Blurring the mask turns its hard edge into a gradual fade, so the new tile \
+thins out across the join and whatever was there before shows through. Around finished neighbors that is the \
+neighbor's detail, and elsewhere it is the enlarged image before refinement."""
+sources = ["usdu_script", "usdu_wiki_faq", "comfyui_usdu_processing", "usdu_node_docs", "comfyui_usdu_utils"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["mask_blur", "tile_padding"]
 
 [names]
 library = ["DiffusionUpscalingParams.mask_blur"]

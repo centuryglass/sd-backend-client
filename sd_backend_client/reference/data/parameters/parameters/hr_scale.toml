@@ -1,9 +1,23 @@
 id = "hr_scale"
 label = "Hires Upscale By"
-research_status = "stub"
+summary = "How many times wider and taller the hires fix result is than the first image."
+description = """2 is a common choice, turning 512x512 into 1024x1024. Time and memory rise quickly, because doubling both sides makes \
+four times as many pixels. If the second pass runs out of memory or starts to repeat subjects, use a smaller factor \
+and enlarge the finished image separately. Setting an exact hires size replaces this factor."""
+how_it_works = """The width and height of the first image are each multiplied by this number to give the size of the second pass. The \
+proportions stay the same. The first image is enlarged to that size before the model refines it, so the factor \
+changes how much new detail there is room for, not the composition."""
+sources = ["a1111_wiki_features", "a1111_processing", "stablehoudini_upscaling", "neo_processing", "neo_shared_options"]
+research_status = "verified"
 applies_to = ["txt2img"]
 backends = ["webui"]
+related = ["enable_hr", "hr_resize"]
 
 [names]
 library = ["DiffusionRequestBody.hr_scale"]
 webui = ["hr_scale"]
+
+[[usage.notes]]
+id = "rounded_size"
+text = "The result is rounded to the server's resolution step, 64 pixels by default, so its proportions can shift slightly."
+backends = ["forge_neo"]

@@ -1,8 +1,17 @@
 id = "redraw_mode"
 label = "Redraw Mode"
-research_status = "stub"
+summary = "The order in which Ultimate SD Upscale redraws the tiles, or whether it redraws them at all."
+description = """Linear and Chess take the same time and do the same work in a different order. Try Chess if Linear leaves visible \
+seams. None is for special cases where you want only the enlarging step and a seam fix."""
+how_it_works = """Tiles are redrawn one after another on the same picture, so each one sees whatever its neighbors look like at that \
+moment through its padding. In Linear order a tile sees finished tiles above and to the left, and untouched ones \
+elsewhere. In Chess order, half the tiles are finished first, and each of the rest then has finished tiles on every \
+side."""
+sources = ["usdu_script", "usdu_wiki_faq", "comfyui_usdu_processing", "usdu_node_docs"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["seam_fix_mode", "ultimate_sd_upscale"]
 
 [names]
 library = ["DiffusionUpscalingParams.redraw_mode"]
@@ -11,11 +20,17 @@ comfyui = ["UltimateSDUpscale.mode_type"]
 [[values]]
 value = "Linear"
 label = "Linear"
+summary = "Redraws the tiles row by row, from the top left to the bottom right."
+description = """The default, and fine when no seams show."""
 
 [[values]]
 value = "Chess"
 label = "Chess"
+summary = "Redraws every other tile first, like one color of a chessboard, then fills in the rest."
+description = """Try it when seams are visible, since it can make them less likely."""
 
 [[values]]
 value = "None"
 label = "None"
+summary = "Skips redrawing, leaving the enlarged image as it is apart from any seam fix."
+description = """Use it with a seam fix mode to redraw only the joins of a grid."""

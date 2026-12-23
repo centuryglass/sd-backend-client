@@ -1,8 +1,18 @@
 id = "hr_second_pass_steps"
 label = "Hires Steps"
-research_status = "stub"
+summary = "How many steps the hires fix second pass takes; 0 uses the same number as the first."
+description = """The second pass refines a picture that already exists, so it can usually take fewer steps than the first. Each one \
+costs more time, since the image is larger. Lower it to save time, and raise it if the enlarged picture still looks \
+rough. Unlike ordinary image-to-image in WebUI, all of these steps run whatever the denoising strength."""
+how_it_works = """The second pass starts partway through the denoising process, at a point set by denoising strength. The server \
+spreads the steps you ask for over the part that remains. A low strength leaves a short stretch to cover, so the same \
+number of steps makes smaller moves."""
+sources = ["a1111_processing", "a1111_samplers_common", "edm_paper"]
+research_status = "drafted"
+open_questions = ["No readable source backs using fewer steps than the first pass; the advice is inferred from the shorter noise range. Needs a comparison run."]
 applies_to = ["txt2img"]
 backends = ["webui"]
+related = ["enable_hr", "steps"]
 
 [names]
 library = ["DiffusionRequestBody.hr_second_pass_steps"]

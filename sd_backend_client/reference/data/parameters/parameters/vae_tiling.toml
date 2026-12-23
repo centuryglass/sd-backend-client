@@ -13,7 +13,7 @@ sources = ["diffusers_memory", "comfyui_nodes", "comfyui_sd"]
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["comfyui"]
-related = ["image_size"]
+related = ["image_size", "tiled_decode"]
 
 [names]
 library = ["ComfyUIDiffusionParams.vae_tiling_enabled", "ComfyUIDiffusionParams.vae_tile_size"]

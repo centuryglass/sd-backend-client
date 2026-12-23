@@ -1,9 +1,23 @@
 id = "tile_padding"
 label = "Tile Padding"
-research_status = "stub"
+summary = "How many pixels around each tile the model can see, so the tile matches its neighbors."
+description = """Raise it when neighboring tiles don't agree in color, texture or shape. More padding gives each tile more of its \
+surroundings to work from, at the cost of time. 32 is a common start for 512 pixel tiles. Raise the tile mask blur \
+along with it, which gives the tiles a wider area to blend across."""
+how_it_works = """Each tile is cut out with this margin on every side, except at the edge of the picture. The model redraws the margin \
+too, but only the tile itself is pasted back, apart from its softened edge. The margin's job is to show what the tile \
+has to join up with, including neighbors that are already finished."""
+sources = ["usdu_script", "usdu_wiki_faq", "comfyui_usdu_processing", "a1111_masking", "comfyui_usdu_utils"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["force_uniform_tiles", "tile_mask_blur", "tile_size"]
 
 [names]
 library = ["DiffusionUpscalingParams.tile_padding"]
 comfyui = ["UltimateSDUpscale.tile_padding"]
+
+[[usage.notes]]
+id = "shrinks_the_tile"
+text = "The padded tile is fitted into a canvas only slightly larger than the tile, so heavy padding makes the model work at reduced scale and can soften detail."
+backends = ["webui"]

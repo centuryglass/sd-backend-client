@@ -1,8 +1,19 @@
 id = "hr_upscaler"
 label = "Hires Upscaler"
-research_status = "stub"
+summary = "How the first image is enlarged before the hires fix second pass refines it."
+description = """There are two kinds. Upscaler models such as R-ESRGAN enlarge the finished picture and keep it sharp, so a low \
+denoising strength of about 0.2 to 0.35 is enough. The Latent modes listed here enlarge the model's compressed \
+version of it, called a latent. They come out blurry unless the denoising strength is high, around 0.7, which also \
+changes the picture more. Pick an upscaler model to keep the image you have, and a Latent mode to let the model \
+invent more."""
+how_it_works = """An upscaler model works on pixels, so the first image is decoded, enlarged and encoded again. A Latent mode skips \
+that and stretches the compact form the model works on, filling the gaps by simple averaging or copying. That is \
+quicker, but stretched latents don't decode to a sharp picture, and the second pass has to redraw the detail."""
+sources = ["a1111_wiki_features", "a1111_processing", "a1111_shared", "pytorch_interpolate", "stablehoudini_upscaling", "vincent_hiresfix_denoising"]
+research_status = "verified"
 applies_to = ["txt2img"]
 backends = ["webui"]
+related = ["denoising_strength", "enable_hr"]
 
 [names]
 library = ["DiffusionRequestBody.hr_upscaler"]
@@ -11,23 +22,30 @@ webui = ["hr_upscaler"]
 [[values]]
 value = "Latent"
 label = "Latent"
+summary = "Stretches the latent with smooth blending; soft until the second pass redraws it."
+description = """The usual Latent choice. Give it a high denoising strength."""
 
 [[values]]
 value = "Latent (antialiased)"
 label = "Latent (Antialiased)"
+summary = "Gives the same result as Latent, since its extra smoothing matters only when shrinking."
 
 [[values]]
 value = "Latent (bicubic)"
 label = "Latent (Bicubic)"
+summary = "Stretches the latent by blending over more neighboring cells than Latent uses."
 
 [[values]]
 value = "Latent (bicubic antialiased)"
 label = "Latent (Bicubic Antialiased)"
+summary = "Looks the same as Latent (Bicubic) when enlarging."
 
 [[values]]
 value = "Latent (nearest)"
 label = "Latent (Nearest)"
+summary = "Copies each latent cell without blending, which gives a blocky start for the second pass."
 
 [[values]]
 value = "Latent (nearest-exact)"
 label = "Latent (Nearest-Exact)"
+summary = "Like Latent (Nearest), but picks cells more accurately; the two match when doubling the size."

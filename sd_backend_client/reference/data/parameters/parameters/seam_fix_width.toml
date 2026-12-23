@@ -1,8 +1,16 @@
 id = "seam_fix_width"
 label = "Seam Fix Width"
-research_status = "stub"
+summary = "How wide a strip the Band Pass seam fix redraws along each join."
+description = """It is measured in pixels of the finished image and centered on the join. Widen it if part of the seam survives beside \
+the redrawn strip. Narrow it to touch less of the picture. The Half Tile modes ignore it, since they always redraw \
+areas the size of a tile."""
+how_it_works = """Band Pass lays one strip of this width over each row and column where tiles meet. The strip is at full strength along \
+the middle and fades to nothing at its edges, so the area that clearly changes is narrower than the number suggests."""
+sources = ["usdu_script", "usdu_wiki_faq", "usdu_node_docs"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["seam_fix_mode"]
 
 [names]
 library = ["DiffusionUpscalingParams.seam_fix_width"]

@@ -1,10 +1,29 @@
 id = "upscale_steps"
 label = "Upscale Steps"
-research_status = "stub"
+summary = "How many steps Stable Diffusion takes to refine each tile of the enlarged image."
+description = """An ordinary step count for your sampler and checkpoint works here. The count applies to every tile, and to every tile \
+of a seam fix, so the total time grows with the number of tiles. Lower it to speed up a big upscale, and raise it if \
+the added detail looks rough."""
+how_it_works = """Each tile is a separate image-to-image run, with its own pass from slightly noisy to clean. Because upscaling uses a \
+low denoising strength, that pass covers only the last part of the denoising process, where fine detail forms. The \
+steps are spread over that part."""
+sources = ["usdu_script", "usdu_node_docs", "comfyui_samplers", "a1111_samplers_common", "edm_paper"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["sd_upscaling", "steps", "upscale_denoising_strength"]
 
 [names]
 library = ["DiffusionUpscalingParams.step_count"]
 webui = ["steps"]
 comfyui = ["UltimateSDUpscale.steps", "KSampler.steps"]
+
+[[usage.notes]]
+id = "scaled_by_denoising"
+text = "By default WebUI runs only a share of the steps equal to denoising strength: 30 steps at 0.2 runs about 6 per tile. Raise the count to make up for it."
+backends = ["webui"]
+
+[[usage.notes]]
+id = "full_count"
+text = "ComfyUI runs the full count on every tile, however low the denoising strength."
+backends = ["comfyui"]

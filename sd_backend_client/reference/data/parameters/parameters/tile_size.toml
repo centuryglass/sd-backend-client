@@ -1,8 +1,17 @@
 id = "tile_size"
 label = "Tile Size"
-research_status = "stub"
+summary = "The width and height of the pieces Ultimate SD Upscale works on, one at a time."
+description = """Use a size the checkpoint draws well: about 512 for SD 1.5 and 1024 for SDXL. Larger tiles mean fewer seams and more \
+context for each one, so go as large as the model and your graphics memory allow. If the image was generated at a \
+good size, that same size also works for the tiles."""
+how_it_works = """The enlarged image is divided into a grid of tiles this size, starting from the top left. Each one becomes a small \
+image-to-image job, a little larger than the tile itself because of its padding. The model only ever sees that piece, \
+so the tile size plays the part that image size plays in ordinary generation."""
+sources = ["usdu_script", "usdu_wiki_faq", "comfyui_usdu_processing", "usdu_node_docs", "hf_sd15", "sdxl_paper"]
+research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
+related = ["force_uniform_tiles", "image_size", "tile_padding", "ultimate_sd_upscale", "upscale_denoising_strength"]
 
 [names]
 library = ["DiffusionUpscalingParams.tile_width", "DiffusionUpscalingParams.tile_height"]

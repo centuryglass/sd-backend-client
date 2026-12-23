@@ -1,9 +1,22 @@
 id = "seam_fix_denoise"
 label = "Seam Fix Denoise"
-research_status = "stub"
+summary = "How much the seam fix redraws the joins between tiles."
+description = """Start around 0.35. Raise it if the seams still show, and lower it if the joins gain details that don't match what \
+surrounds them. It has no effect while seam fix mode is None."""
+how_it_works = """It works as denoising strength does elsewhere: some noise is added along the join, and the model removes it. More \
+noise hides more of the old seam, and gives the model more freedom to draw something different. The main tiles are \
+not affected, because they were finished with their own denoising strength."""
+sources = ["usdu_script", "usdu_wiki_faq", "comfyui_usdu_processing", "sdedit_paper"]
+research_status = "verified"
 applies_to = ["upscale"]
-backends = ["webui", "comfyui"]
+backends = ["webui"]
+related = ["seam_fix_mode", "upscale_denoising_strength"]
 
 [names]
 library = ["DiffusionUpscalingParams.seam_fix_denoise"]
 comfyui = ["UltimateSDUpscale.seam_fix_denoise"]
+
+[[usage.notes]]
+id = "ignored_by_comfyui"
+text = "ComfyUI's Ultimate SD Upscale node ignores this and redraws the seams at the main upscale denoising strength."
+backends = ["comfyui"]
