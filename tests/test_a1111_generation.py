@@ -53,6 +53,25 @@ def test_txt2img_batch_returns_multiple_images(service, output_dir):
         save_output(output_dir, f'txt2img_batch_{index}', image)
 
 
+def test_txt2img_hires_fix_guides_the_second_pass(service, output_dir):
+    """Hires fix returns the enlarged size, and its second pass follows the negative prompt.
+
+    A second pass run at CFG 1 ignores the negative prompt, so changing only that prompt would change nothing.
+    """
+    results = []
+    for name, negative_prompt in (('warm', 'blue, cold colors'), ('cold', 'red, warm colors')):
+        body = fast_request_body()
+        body.enable_hr = True
+        body.hr_scale = 2.0
+        body.denoising_strength = 0.75
+        body.hr_negative_prompt = negative_prompt
+        result = service.txt2img(body)['images'][0]
+        _assert_valid_image(result, TEST_SIZE * 2)
+        save_output(output_dir, f'txt2img_hires_{name}', result)
+        results.append(result)
+    assert images_differ(results[0], results[1]) >= 1.0, 'the hires fix second pass ignored its negative prompt'
+
+
 def test_img2img_round_trip(service, output_dir):
     body = fast_request_body('turn this into a landscape painting')
     body.denoising_strength = 0.75  # enough to visibly transform the textured source
