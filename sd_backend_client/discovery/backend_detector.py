@@ -535,9 +535,9 @@ def _inspect(recognized: _Recognized, owner: InstallOwner, platform: str,
         install.launch_args = args
         _webui_launch_arg_findings(install, args)
         model_folders = [backend_dir / WEBUI_MODEL_FOLDER]
-        ckpt_dir = _arg_value(args or [], '--ckpt-dir')
-        if ckpt_dir is not None:
-            model_folders.append(backend_dir / ckpt_dir)
+        # A1111 and Forge take `--ckpt-dir`. Forge Neo takes `--ckpt-dirs`, repeated for each folder.
+        for name in ('--ckpt-dir', '--ckpt-dirs'):
+            model_folders.extend(backend_dir / ckpt_dir for ckpt_dir in _arg_values(args or [], name))
     if model_folders is not None and not any(_has_model_file(folder, MODEL_SEARCH_DEPTH) for folder in model_folders):
         install.findings.append(Finding(FindingCode.NO_MODELS,
                                         {'searched': os.pathsep.join(str(folder) for folder in model_folders)}))
@@ -762,14 +762,20 @@ def _webui_launch_arg_findings(install: DetectedInstall, args: Optional[list[str
         install.findings.append(Finding(FindingCode.API_DISABLED, {'arguments': ' '.join(args)}))
 
 
-def _arg_value(args: Sequence[str], name: str) -> Optional[str]:
-    """Return the value of `name` in `args`, given as `name value` or `name=value`."""
+def _arg_values(args: Sequence[str], name: str) -> list[str]:
+    """Return every value of `name` in `args`, each given as `name value` or `name=value`."""
+    values = []
     for index, arg in enumerate(args):
         if arg == name and index + 1 < len(args):
-            return args[index + 1]
-        if arg.startswith(f'{name}='):
-            return arg[len(name) + 1:]
-    return None
+            values.append(args[index + 1])
+        elif arg.startswith(f'{name}='):
+            values.append(arg[len(name) + 1:])
+    return values
+
+
+def _arg_value(args: Sequence[str], name: str) -> Optional[str]:
+    """Return the first value of `name` in `args`, or None if it has none."""
+    return next(iter(_arg_values(args, name)), None)
 
 
 def redact_secret_args(args: Sequence[str]) -> list[str]:
