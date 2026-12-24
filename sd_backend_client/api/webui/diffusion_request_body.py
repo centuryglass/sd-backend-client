@@ -99,8 +99,12 @@ class DiffusionRequestBody(DiffusionParams):
     refiner_checkpoint: Optional[str] = None
     """Name of the refiner model used for the final generation steps."""
 
-    refiner_switch_at: Optional[int] = None  # step count
-    """Step count at which generation switches from the base model to the refiner model."""
+    refiner_switch_at: Optional[float] = None
+    """Point at which generation switches to the refiner model, as a fraction from 0.0 to 1.0 (0.8 is 80% through).
+
+    Forge Neo compares it with the current sigma (noise level) unless the server's `refiner_use_steps` setting is on. A
+    higher value then switches earlier, and values above 1.0 are valid.
+    """
 
 
     ### settings and misc. server behavior

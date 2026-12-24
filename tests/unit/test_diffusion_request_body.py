@@ -50,6 +50,13 @@ def test_to_dict_sends_forge_hires_fix_fields_only_with_hires_fix_on():
         assert 'hr_additional_modules' not in data and 'hr_cfg' not in data
 
 
+def test_to_dict_sends_a_fractional_refiner_switch_point():
+    """The server takes `refiner_switch_at` as a float: a fraction of the steps, or a sigma that can exceed 1."""
+    for switch_at in (0.8, 2.5):
+        body = DiffusionRequestBody(refiner_checkpoint='refiner.safetensors', refiner_switch_at=switch_at)
+        assert body.to_dict()['refiner_switch_at'] == switch_at
+
+
 def test_to_dict_fills_default_denoising_strength_only_for_img2img():
     """An img2img body without denoising_strength sends DEFAULT_DENOISING_STRENGTH."""
     body = DiffusionRequestBody(init_images=[Image.new('RGB', (2, 2))])
