@@ -80,6 +80,12 @@ url = "https://arxiv.org/abs/2107.10833"
 kind = "paper"
 accessed = "2026-12-23"
 
+[controlnet_paper]
+title = "Adding Conditional Control to Text-to-Image Diffusion Models (Zhang et al., 2023)"
+url = "https://arxiv.org/abs/2302.05543"
+kind = "paper"
+accessed = "2026-12-23"
+
 # Model cards
 
 [hf_sd15]
@@ -198,6 +204,24 @@ url = "https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.interpol
 kind = "official_docs"
 accessed = "2026-12-23"
 
+[diffusers_controlnet]
+title = "Diffusers documentation: ControlNet"
+url = "https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/controlnet.md"
+kind = "official_docs"
+accessed = "2026-12-23"
+
+[tencent_ip_adapter]
+title = "tencent-ailab/IP-Adapter README"
+url = "https://github.com/tencent-ailab/IP-Adapter/blob/62e4af9d0c1ac7d5f8dd386a0ccf2211346af1a2/README.md"
+kind = "official_docs"
+accessed = "2026-12-23"
+
+[sdwebui_cn_t2i_xl_discussion]
+title = "sd-webui-controlnet discussion #2099: About T2I-Adapters-XL"
+url = "https://github.com/Mikubill/sd-webui-controlnet/discussions/2099"
+kind = "official_docs"
+accessed = "2026-12-23"
+
 # Tutorials
 
 [runware_steps_guide]
@@ -227,6 +251,18 @@ accessed = "2026-12-23"
 [vincent_hiresfix_denoising]
 title = "StableDiffusionWebUI: High-Resolution Fix (Hires.fix) - Denoising Strength (Vincent's Blog)"
 url = "https://blog.vincentqiao.com/en/posts/sd-hiresfix-d/"
+kind = "tutorial"
+accessed = "2026-12-23"
+
+[runware_controlnet_guide]
+title = "ControlNet: Structural guidance for image generation (Runware)"
+url = "https://runware.ai/docs/learn/controlnet"
+kind = "tutorial"
+accessed = "2026-12-23"
+
+[stablehoudini_controlnet]
+title = "StableHoudini wiki: How to use ControlNet"
+url = "https://github.com/stassius/StableHoudini/wiki/How-to-use-ControlNet"
 kind = "tutorial"
 accessed = "2026-12-23"
 
@@ -582,3 +618,174 @@ accessed = "2026-12-23"
 project = "ComfyUI_UltimateSDUpscale"
 commit = "a5547db9e1d07d3318bb21e9e9c474f4c1e9c8df"
 path = "js/docs/UltimateSDUpscale.md"
+
+[sdwebui_cn_readme]
+title = "sd-webui-controlnet README"
+url = "https://github.com/Mikubill/sd-webui-controlnet/blob/56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81/README.md"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "sd-webui-controlnet"
+commit = "56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81"
+path = "README.md"
+
+[sdwebui_cn_script]
+title = "sd-webui-controlnet main script"
+url = "https://github.com/Mikubill/sd-webui-controlnet/blob/56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81/scripts/controlnet.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "sd-webui-controlnet"
+commit = "56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81"
+path = "scripts/controlnet.py"
+
+[sdwebui_cn_hook]
+title = "sd-webui-controlnet weight, step range and memory handling"
+url = "https://github.com/Mikubill/sd-webui-controlnet/blob/56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81/scripts/hook.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "sd-webui-controlnet"
+commit = "56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81"
+path = "scripts/hook.py"
+
+[sdwebui_cn_cldm]
+title = "sd-webui-controlnet SDXL low-memory loading"
+url = "https://github.com/Mikubill/sd-webui-controlnet/blob/56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81/scripts/cldm.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "sd-webui-controlnet"
+commit = "56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81"
+path = "scripts/cldm.py"
+
+[sdwebui_cn_external_code]
+title = "sd-webui-controlnet Pixel Perfect resolution"
+url = "https://github.com/Mikubill/sd-webui-controlnet/blob/56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81/internal_controlnet/external_code.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "sd-webui-controlnet"
+commit = "56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81"
+path = "internal_controlnet/external_code.py"
+
+[sdwebui_cn_ipadapter]
+title = "sd-webui-controlnet IP-Adapter weight and step range"
+url = "https://github.com/Mikubill/sd-webui-controlnet/blob/56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81/scripts/ipadapter/plugable_ipadapter.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "sd-webui-controlnet"
+commit = "56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81"
+path = "scripts/ipadapter/plugable_ipadapter.py"
+
+[comfyui_controlnet]
+title = "ComfyUI ControlNet strength and step range"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/controlnet.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/controlnet.py"
+
+[comfyui_model_sampling]
+title = "ComfyUI conversion of a percentage to a noise level"
+url = "https://github.com/comfyanonymous/ComfyUI/blob/4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff/comfy/model_sampling.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "ComfyUI"
+commit = "4543fb7c0eaf3a23800dfc3c7f574fdc64bd4bff"
+path = "comfy/model_sampling.py"
+
+[forge_controlnet]
+title = "Stable Diffusion WebUI Forge ControlNet strength and step range"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/backend/patcher/controlnet.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "backend/patcher/controlnet.py"
+
+[forge_k_prediction]
+title = "Stable Diffusion WebUI Forge conversion of a percentage to a noise level"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/backend/modules/k_prediction.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "backend/modules/k_prediction.py"
+
+[forge_controlnet_script]
+title = "Stable Diffusion WebUI Forge ControlNet script"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/extensions-builtin/sd_forge_controlnet/scripts/controlnet.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "extensions-builtin/sd_forge_controlnet/scripts/controlnet.py"
+
+[forge_controlnet_external_code]
+title = "Stable Diffusion WebUI Forge ControlNet unit fields"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/extensions-builtin/sd_forge_controlnet/lib_controlnet/external_code.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "extensions-builtin/sd_forge_controlnet/lib_controlnet/external_code.py"
+
+[forge_supported_preprocessor]
+title = "Stable Diffusion WebUI Forge preprocessor base class"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules_forge/supported_preprocessor.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules_forge/supported_preprocessor.py"
+
+[neo_k_prediction]
+title = "Forge Neo conversion of a percentage to a noise level"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/backend/modules/k_prediction.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "backend/modules/k_prediction.py"
+
+[neo_controlnet_script]
+title = "Forge Neo ControlNet script"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/extensions-builtin/sd_forge_controlnet/scripts/controlnet.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "extensions-builtin/sd_forge_controlnet/scripts/controlnet.py"
+
+[neo_controlnet_external_code]
+title = "Forge Neo ControlNet unit fields"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/extensions-builtin/sd_forge_controlnet/lib_controlnet/external_code.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "extensions-builtin/sd_forge_controlnet/lib_controlnet/external_code.py"
+
+[reforge_model_sampling]
+title = "reForge conversion of a percentage to a noise level"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/comfy/model_sampling.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "comfy/model_sampling.py"
+
+[reforge_controlnet_script]
+title = "reForge ControlNet script"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/extensions-builtin/sd_forge_controlnet/scripts/controlnet.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "extensions-builtin/sd_forge_controlnet/scripts/controlnet.py"
+
+[reforge_controlnet_external_code]
+title = "reForge ControlNet unit fields"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/extensions-builtin/sd_forge_controlnet/lib_controlnet/external_code.py"
+kind = "local_code"
+accessed = "2026-12-23"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "extensions-builtin/sd_forge_controlnet/lib_controlnet/external_code.py"

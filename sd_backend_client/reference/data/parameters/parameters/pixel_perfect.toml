@@ -1,9 +1,30 @@
 id = "pixel_perfect"
 label = "Pixel Perfect"
-research_status = "stub"
+summary = "Picks the preprocessor's resolution for you, so the control map matches the size of the image."
+description = """Leave it on for most work. It saves setting the preprocessor resolution by hand, and keeps fine lines that would \
+blur if a small map were stretched to a larger image. Turn it off to choose the resolution yourself, for example to \
+get a simpler map, or for a model trained on small maps. It does nothing without a preprocessor, or with one that has \
+no resolution setting."""
+how_it_works = """A preprocessor first resizes the source picture, then draws the control map at that size. The usual fixed size is 512 \
+pixels, and the map is then stretched to fit the image being made. Pixel Perfect works out how much the source has to \
+grow or shrink to fit that image, taking the resize mode into account, and uses the matching size. The map then \
+needs little or no stretching."""
+sources = ["sdwebui_cn_readme", "sdwebui_cn_script", "sdwebui_cn_external_code", "forge_controlnet_script", "neo_controlnet_script", "reforge_controlnet_script", "forge_supported_preprocessor", "sdwebui_cn_t2i_xl_discussion"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui"]
+related = ["image_size"]
 
 [names]
 library = ["ControlNetUnit.pixel_perfect"]
 webui = ["pixel_perfect"]
+
+[[usage.notes]]
+id = "t2i_adapter_xl"
+text = "Turn it off for SDXL T2I-Adapters, which weren't trained on full-size maps. Use a preprocessor resolution of 512, or 384 if that still fails."
+base_models = ["sdxl"]
+
+[[usage.notes]]
+id = "hires_uses_first_pass"
+text = "With hires fix on, it matches the first pass's size, and the map is enlarged for the second pass."
+contexts = ["txt2img"]

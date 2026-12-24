@@ -12,7 +12,7 @@ sources = ["usdu_wiki_faq", "usdu_node_docs", "a1111_wiki_features", "sdedit_pap
 research_status = "verified"
 applies_to = ["upscale"]
 backends = ["webui", "comfyui"]
-related = ["denoising_strength", "sd_upscaling", "seam_fix_denoise", "tile_size", "upscale_steps"]
+related = ["control_end", "control_start", "denoising_strength", "sd_upscaling", "seam_fix_denoise", "tile_size", "upscale_steps"]
 
 [names]
 library = ["DiffusionUpscalingParams.denoising_strength"]

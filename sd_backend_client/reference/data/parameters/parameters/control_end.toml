@@ -1,10 +1,32 @@
 id = "control_end"
 label = "Ending Control Step"
-research_status = "stub"
+summary = "How far into generation the ControlNet switches off; 1 guides the image to the last step."
+description = """Leave it at 1 when the result has to match the guide closely. Lower it to keep the guide's layout but let the \
+prompt and model decide the finish. A common approach is to stop after the first 30 to 50 percent, which fixes the \
+composition and leaves texture and fine detail free. It has to be no earlier than the starting step."""
+how_it_works = """Generation runs from pure noise to a clean picture. After the ending point, the ControlNet is skipped and the model \
+follows the prompt alone. By then the large shapes have emerged from the noise, so they tend to stay while the \
+remaining steps fill in detail. A1111 measures the point in steps completed. ComfyUI and the Forge family turn it \
+into a noise level, so with some schedulers it doesn't fall at the same share of the steps."""
+sources = ["sdwebui_cn_readme", "sdwebui_cn_hook", "comfyui_controlnet", "comfyui_model_sampling", "comfyui_samplers", "forge_controlnet", "forge_k_prediction", "neo_k_prediction", "reforge_model_sampling", "sdedit_paper", "runware_controlnet_guide"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
+related = ["control_start", "control_strength", "denoising_strength", "scheduler", "steps", "upscale_denoising_strength"]
 
 [names]
 library = ["ControlNetUnit.control_end"]
 webui = ["guidance_end"]
 comfyui = ["ControlNetApplyAdvanced.end_percent"]
+
+[[usage.notes]]
+id = "counts_steps_run"
+text = "It counts only the steps that are run, so 0.5 is halfway through the work at any denoising strength."
+contexts = ["img2img", "inpaint", "upscale"]
+backends = ["a1111"]
+
+[[usage.notes]]
+id = "counts_from_pure_noise"
+text = "It counts from pure noise, but a source image joins partway. At denoising strength 0.4, an end of 0.5 has already passed and the ControlNet never runs. Keep it at 1 for low strengths."
+contexts = ["img2img", "inpaint", "upscale"]
+backends = ["forge", "reforge", "forge_neo", "comfyui"]

@@ -15,7 +15,7 @@ sources = ["edm_paper", "runware_steps_guide", "hf_animagine_xl_31", "hf_sdxl_tu
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui", "comfyui"]
-related = ["denoising_strength", "hr_second_pass_steps", "sampler", "scheduler", "upscale_steps"]
+related = ["control_end", "control_start", "denoising_strength", "hr_second_pass_steps", "sampler", "scheduler", "upscale_steps"]
 
 [names]
 library = ["DiffusionParams.steps"]
