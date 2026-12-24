@@ -6,11 +6,12 @@ download the resulting image references. These helpers wrap that lifecycle and t
 cache setup the workflow builders read from.
 """
 import time
-from typing import Optional
+from typing import Iterable, Optional
 
 import pytest
 from PIL import Image
 
+from sd_backend_client import find_controlnet_model
 from sd_backend_client.api.comfyui.comfyui_diffusion_params import ComfyUIDiffusionParams
 from sd_backend_client.api.comfyui_webservice import AsyncTaskStatus, ComfyModelType, ComfyUiWebservice
 from sd_backend_client.api.shared_data.api_datatypes import DiffusionUpscalingParams
@@ -80,10 +81,30 @@ def find_canny_preprocessor(service: ComfyUiWebservice):
     return next((p for p in preprocessors if 'canny' in p.name.lower()), None)
 
 
-def find_canny_model(service: ComfyUiWebservice):
-    """Return a Canny ControlNet model filename, or None if none is installed."""
-    models = service.get_controlnet_models()
-    return next((m for m in models if 'canny' in m.lower()), None)
+def pick_sd15_controlnet_model(names: Iterable[str], name_filter: str) -> Optional[str]:
+    """The first ControlNet model in `names` that contains `name_filter` and works with an SD1.5 checkpoint, or None.
+
+    Models whose reference record lists `sd15` come first, then models with no record, whose family is unknown. A
+    model whose record leaves out `sd15` is never returned: ComfyUI fails when an SDXL ControlNet runs on SD1.5.
+    """
+    unrecorded = None
+    for name in names:
+        if name_filter not in name.lower():
+            continue
+        record = find_controlnet_model(name)
+        if record is None:
+            unrecorded = unrecorded or name
+        elif 'sd15' in record.base_models:
+            return name
+    return unrecorded
+
+
+def find_canny_model(service: ComfyUiWebservice) -> Optional[str]:
+    """Return an SD1.5-compatible Canny ControlNet model filename, or None if none is installed.
+
+    SD1.5 matches the checkpoints in `helpers.PREFERRED_CHECKPOINTS`.
+    """
+    return pick_sd15_controlnet_model(service.get_controlnet_models(), 'canny')
 
 
 def find_tile_preprocessor(service: ComfyUiWebservice):
@@ -92,10 +113,12 @@ def find_tile_preprocessor(service: ComfyUiWebservice):
     return next((p for p in preprocessors if 'tile' in p.name.lower()), None)
 
 
-def find_tile_model(service: ComfyUiWebservice):
-    """Return a tile ControlNet model filename, or None if none is installed."""
-    models = service.get_controlnet_models()
-    return next((m for m in models if 'tile' in m.lower()), None)
+def find_tile_model(service: ComfyUiWebservice) -> Optional[str]:
+    """Return an SD1.5-compatible tile ControlNet model filename, or None if none is installed.
+
+    SD1.5 matches the checkpoints in `helpers.PREFERRED_CHECKPOINTS`.
+    """
+    return pick_sd15_controlnet_model(service.get_controlnet_models(), 'tile')
 
 
 def wait_for_comfy_images(service: ComfyUiWebservice, response, timeout: float = 240.0, poll: float = 1.0):
