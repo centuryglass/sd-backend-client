@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.10.1](https://github.com/centuryglass/sd-backend-client/compare/v0.10.0...v0.10.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **comfyui:** generate the whole batch when load_as_inpainting_model is on ([#263](https://github.com/centuryglass/sd-backend-client/issues/263)) ([987ae5f](https://github.com/centuryglass/sd-backend-client/commit/987ae5f47e2beb535ad543457e7ba2fea276ec4e))
+* correct the reversed description of the soft inpainting schedule bias ([#265](https://github.com/centuryglass/sd-backend-client/issues/265)) ([234529a](https://github.com/centuryglass/sd-backend-client/commit/234529a7c01f145d9057ce30dadb8c4b2351509b))
+* **discovery:** search Forge Neo's --ckpt-dirs folders for models ([#278](https://github.com/centuryglass/sd-backend-client/issues/278)) ([28fa6f5](https://github.com/centuryglass/sd-backend-client/commit/28fa6f52a1e2256dae3a77b34210616ae2907bac))
+* **webui:** accept a fractional refiner_switch_at ([#277](https://github.com/centuryglass/sd-backend-client/issues/277)) ([a1ac351](https://github.com/centuryglass/sd-backend-client/commit/a1ac35142869edaf5b9422e10cf669b9629e9c21))
+* **webui:** inpaint the whole image unless inpaint_full_res is set ([#264](https://github.com/centuryglass/sd-backend-client/issues/264)) ([f10c0b8](https://github.com/centuryglass/sd-backend-client/commit/f10c0b8bc120eb0f33a9aed8120c758aea6a41a5))
+* **webui:** make hires fix work on Forge, Forge Neo and reForge ([#272](https://github.com/centuryglass/sd-backend-client/issues/272)) ([87e7f42](https://github.com/centuryglass/sd-backend-client/commit/87e7f426ea428241f1df1e4e2fd501aaf25c74c3))
+
+
+### Documentation
+
+* add the parameter reference dataset's schema, coverage check and stub records ([#259](https://github.com/centuryglass/sd-backend-client/issues/259)) ([0ae303e](https://github.com/centuryglass/sd-backend-client/commit/0ae303e0a5d6d98de3b4877c244a3551750ce429))
+* research the ControlNet unit parameter records ([#274](https://github.com/centuryglass/sd-backend-client/issues/274)) ([cc54a66](https://github.com/centuryglass/sd-backend-client/commit/cc54a6655dccd0cdbcec9654ea063f9ba4189e5e))
+* research the core sampling parameter records ([#261](https://github.com/centuryglass/sd-backend-client/issues/261)) ([b23b3a7](https://github.com/centuryglass/sd-backend-client/commit/b23b3a7551aa84eb66c71e5c67e5fa594951cd6b)), refs [#253](https://github.com/centuryglass/sd-backend-client/issues/253)
+* research the hires fix and upscaling parameter records ([#271](https://github.com/centuryglass/sd-backend-client/issues/271)) ([ecea950](https://github.com/centuryglass/sd-backend-client/commit/ecea95060b740f79e38510986a6f4e1a6bac2ff0))
+* research the img2img and inpainting parameter records ([#266](https://github.com/centuryglass/sd-backend-client/issues/266)) ([12ee94c](https://github.com/centuryglass/sd-backend-client/commit/12ee94cf63b0f4e3367d2e5b7c6aa4f735689d0e))
+* research the WebUI advanced sampling parameter records ([#279](https://github.com/centuryglass/sd-backend-client/issues/279)) ([f08ce2a](https://github.com/centuryglass/sd-backend-client/commit/f08ce2a48ea16b07f9628019a68a9e9041407e55))
+
 ## [0.10.0](https://github.com/centuryglass/sd-backend-client/compare/v0.9.2...v0.10.0) (2026-12-15)
 
 
