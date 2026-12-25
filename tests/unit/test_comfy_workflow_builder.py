@@ -205,6 +205,68 @@ def test_controlnet_unit_without_any_image_raises_naming_the_unit():
         builder.build_workflow()
 
 
+# Union ControlNet control types
+
+PROMAX_MODEL = 'xinsir/diffusion_pytorch_model_promax.safetensors'
+
+
+def _preprocessor(name: str) -> PreprocessorParams:
+    return PreprocessorParams(typedef=ControlNetPreprocessor(name=name, has_mask_input=False, parameters=[]))
+
+
+def _add_unit(builder: DiffusionWorkflowBuilder, model: str, preprocessor: str | None) -> None:
+    params = None if preprocessor is None else _preprocessor(preprocessor)
+    control_image = ImageFileReference(filename='control.png', subfolder='IntraPaint')
+    builder.add_controlnet_unit(model, params, control_image, 1.0, 0.0, 1.0)
+
+
+def test_union_model_is_typed_between_loader_and_apply_node():
+    """The preprocessor's control type reaches the model through a SetUnionControlNetType node."""
+    builder = make_txt2img_builder()
+    _add_unit(builder, PROMAX_MODEL, 'TilePreprocessor')
+    workflow = builder.build_workflow().get_workflow_dict()
+
+    type_node = single_node(workflow, 'SetUnionControlNetType')
+    assert type_node['inputs']['type'] == 'tile'
+    assert workflow[type_node['inputs']['control_net'][0]] is single_node(workflow, 'ControlNetLoader')
+    apply_node = single_node(workflow, 'ControlNetApplyAdvanced')
+    assert workflow[apply_node['inputs']['control_net'][0]] is type_node
+
+
+def test_union_units_of_different_types_share_a_loader_but_not_a_type_node():
+    """Building twice gives the same graph, so type nodes don't pile up on the nodes the builder keeps."""
+    builder = make_txt2img_builder()
+    _add_unit(builder, PROMAX_MODEL, 'TilePreprocessor')
+    _add_unit(builder, PROMAX_MODEL, 'DepthAnythingPreprocessor')
+    _add_unit(builder, PROMAX_MODEL, None)
+    workflow = builder.build_workflow().get_workflow_dict()
+    assert builder.build_workflow().get_workflow_dict() == workflow
+
+    loader = single_node(workflow, 'ControlNetLoader')
+    type_nodes = nodes_of_type(workflow, 'SetUnionControlNetType')
+    assert {node['inputs']['type'] for node in type_nodes} == {'tile', 'depth'}
+    assert all(workflow[node['inputs']['control_net'][0]] is loader for node in type_nodes)
+    apply_nodes = nodes_of_type(workflow, 'ControlNetApplyAdvanced')
+    sources = [workflow[node['inputs']['control_net'][0]] for node in apply_nodes]
+    assert sorted(node['inputs'].get('type', 'untyped') for node in sources) == ['depth', 'tile', 'untyped']
+
+
+@pytest.mark.parametrize('model, preprocessor', [
+    (PROMAX_MODEL, None),
+    (PROMAX_MODEL, 'SomeUnknownNode'),
+    ('control_v11p_sd15_canny.pth', 'CannyEdgePreprocessor'),
+])
+def test_units_without_a_known_union_type_get_no_type_node(model: str, preprocessor: str | None):
+    """The loader feeds the apply node directly when there is no type to set."""
+    builder = make_txt2img_builder()
+    _add_unit(builder, model, preprocessor)
+    workflow = builder.build_workflow().get_workflow_dict()
+
+    assert not nodes_of_type(workflow, 'SetUnionControlNetType')
+    apply_node = single_node(workflow, 'ControlNetApplyAdvanced')
+    assert workflow[apply_node['inputs']['control_net'][0]] is single_node(workflow, 'ControlNetLoader')
+
+
 # LoRA and hypernetwork prompt tags
 
 LORAS = ['detail.safetensors', 'styles/ink.safetensors']
