@@ -82,7 +82,7 @@ class Txt2ImgRequestBody(TypedDict):
     restore_faces: bool
     tiling: bool
     refiner_checkpoint: NotRequired[str]
-    refiner_switch_at: NotRequired[int]  # step count
+    refiner_switch_at: NotRequired[float]
 
     # settings and misc. server behavior
     infotext: NotRequired[str]  # metadata string: if provided, it overwrites other parameters
