@@ -155,6 +155,9 @@ The request body is a **node graph**, not JSON fields. This is the most involved
 URL. Its tests (`tests/unit/test_discovery_local.py`) build install layouts in a temporary folder and pass a fake
 `connect`.
 
+`discovery/checkpoint_header.py` identifies a local checkpoint's model family from its safetensors header. It is
+internal and has no caller until a later step of [#216](https://github.com/centuryglass/sd-backend-client/issues/216).
+
 ### Reference data: `reference/`
 
 `reference/data/` holds sourced TOML datasets shipped in the wheel through `pyproject.toml`'s package-data, each with
