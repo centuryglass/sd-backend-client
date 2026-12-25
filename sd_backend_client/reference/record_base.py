@@ -153,6 +153,12 @@ class Scope(StrictModel):
     model_kinds: tuple[ModelKind, ...] = ()
     """Kinds of loaded model it holds for, such as `distilled` for a Turbo checkpoint or an LCM LoRA."""
 
+    def holds(self, server: Server, base_model: ModelFamily, model_kinds: tuple[ModelKind, ...]) -> bool:
+        """Whether one case falls in the scope: a server, the loaded model's family and every kind it is."""
+        return (server in expand_backends(self.backends)
+                and (not self.base_models or base_model in self.base_models)
+                and (not self.model_kinds or not set(model_kinds).isdisjoint(self.model_kinds)))
+
     def overlaps(self, other: 'Scope') -> bool:
         """Whether some case falls in both scopes."""
         if not expand_backends(self.backends) & expand_backends(other.backends):
