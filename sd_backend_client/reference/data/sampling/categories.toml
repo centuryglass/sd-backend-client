@@ -1,0 +1,42 @@
+# Group headers for the solver categories samplers' families name and the categories schedulers name, keyed by
+# category id. `other` heads the names no record has. See README.md, "Classification".
+
+[first_order]
+label = "First-Order"
+applies_to = ["sampler"]
+
+[single_step]
+label = "Single-Step"
+applies_to = ["sampler"]
+
+[multistep]
+label = "Multistep"
+applies_to = ["sampler"]
+
+[adaptive]
+label = "Adaptive"
+applies_to = ["sampler"]
+
+[dispatcher]
+label = "Runs Another Sampler"
+applies_to = ["sampler"]
+
+[basic]
+label = "Basic"
+applies_to = ["scheduler"]
+
+[noise_shaped]
+label = "Noise-Shaped"
+applies_to = ["scheduler"]
+
+[model_tuned]
+label = "Model-Tuned"
+applies_to = ["scheduler"]
+
+[automatic]
+label = "Automatic"
+applies_to = ["scheduler"]
+
+[other]
+label = "Other"
+applies_to = ["sampler", "scheduler"]

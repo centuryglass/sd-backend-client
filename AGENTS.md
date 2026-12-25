@@ -166,8 +166,8 @@ notes and loader they share. `reference/locale_overlay.py` applies translated te
   `controlnet_reference.py` loads them on first use and matches backend names to records (`find_*`). Cross-record
   checks: `scripts/controlnet_data.py`.
 - `data/sampling/`: samplers and schedulers. `sampling_records.py` is the schema, and
-  `sampling_reference.py` loads them on first use and matches backend names to records (`find_*`). Cross-record
-  checks: `scripts/sampling_data.py`.
+  `sampling_reference.py` loads them on first use and matches backend names to records (`find_*`).
+  `sampling_groups.py` orders a server's options for a list. Cross-record checks: `scripts/sampling_data.py`.
 - `data/parameters/`: generation parameters and their fixed choices. `parameter_records.py` is the schema and
   `parameter_reference.py` the internal loader. Cross-record and field coverage checks: `scripts/parameter_data.py`.
 

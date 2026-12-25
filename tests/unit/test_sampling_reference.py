@@ -88,7 +88,7 @@ def test_bundled_data_is_package_data():
     directory = data_dir()
     for kind in ('samplers', 'schedulers'):
         assert any(entry.name.endswith('.toml') for entry in directory.joinpath(kind).iterdir()), kind
-    for name in ('sources', 'tags', 'families', 'variants', 'pairings', 'notes'):
+    for name in ('sources', 'tags', 'families', 'variants', 'pairings', 'notes', 'categories'):
         assert directory.joinpath(f'{name}.toml').is_file(), name
 
 
