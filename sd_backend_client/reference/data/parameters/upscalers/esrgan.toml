@@ -1,0 +1,20 @@
+id = "esrgan"
+label = "ESRGAN"
+summary = "Enlarges images with sharp edges and invented texture; suits clean pictures."
+description = """Use it to make a clean image look sharper and more textured than plain resizing can. It invents plausible detail, \
+such as fur or grass, so expect texture that wasn't in the original, and sometimes a harsh or noisy look. It learned \
+from neatly shrunken images, so blur, noise and JPEG damage in the source tend to come through badly. Try Real-ESRGAN \
+for those."""
+how_it_works = """ESRGAN is a neural network trained on pairs of large images and small copies of them. A second network judged its \
+output during training, asking whether it looked more or less realistic than a real photo. That pushes it to draw \
+convincing texture, where training on pixel accuracy alone gives smooth, blurry results."""
+sources = ["esrgan_paper", "real_esrgan_paper", "a1111_esrgan", "neo_esrgan", "reforge_esrgan", "ipentec_upscaler_comparison", "rundiffusion_upscaling"]
+research_status = "verified"
+backends = ["webui"]
+
+[[variants]]
+id = "x4"
+label = "ESRGAN 4x"
+summary = "The general model that the server downloads when no other ESRGAN model is installed."
+names = ["ESRGAN_4x", "ESRGAN"]
+scale = 4

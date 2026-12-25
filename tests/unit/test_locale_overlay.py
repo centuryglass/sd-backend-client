@@ -15,7 +15,7 @@ from sd_backend_client.reference.controlnet_records import ControlNetModelRecord
     PreprocessorRecord
 from sd_backend_client.reference.locale_overlay import LOCALES_DIR, load_overlay, locale_fallbacks, localize, \
     normalize_locale, source_hash, translatable_texts
-from sd_backend_client.reference.parameter_records import ParameterRecord
+from sd_backend_client.reference.parameter_records import ParameterRecord, UpscalerRecord
 from sd_backend_client.reference.record_base import ReferenceDataError, SourceRecord, TextRecord, Translatable
 from sd_backend_client.reference.sampling_records import FamilyRecord, Pairing, SamplerRecord, SchedulerRecord, \
     SharedNote, TagRecord, VariantTrait
@@ -30,7 +30,8 @@ DATASETS = {
 }
 
 RECORD_MODELS = (ControlTypeRecord, PreprocessorRecord, ControlNetModelRecord, SamplerRecord, SchedulerRecord,
-                 FamilyRecord, VariantTrait, Pairing, TagRecord, SharedNote, ParameterRecord, SourceRecord)
+                 FamilyRecord, VariantTrait, Pairing, TagRecord, SharedNote, ParameterRecord, UpscalerRecord,
+                 SourceRecord)
 
 # Every free-form `str` field that isn't prose for a user: names, files, links, values and research notes. A
 # pattern-constrained string, such as a record id, needs no entry.
@@ -49,7 +50,7 @@ UNTRANSLATED = {
     'SettingBinding.unsupported_choices',
     'SamplingSetting.default', 'SamplingSetting.choices',
     'Origin.source', 'Equivalent.settings', '_SamplingRecord.tier_sources', 'Pairing.sources',
-    'ParameterNames.webui', 'ParameterValue.value',
+    'ParameterNames.webui', 'ParameterValue.value', 'UpscalerVariant.names',
 }
 
 # Translatable text no overlay can address until #222 gives its list entries a key.

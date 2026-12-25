@@ -1,4 +1,4 @@
-"""Cross-record checks, field coverage and a status count for the generation parameter reference data.
+"""Cross-record checks, field coverage and a status count for the parameter and upscaler reference data.
 
 The records are TOML files in `sd_backend_client/reference/data/parameters/` (its README describes the layout and the
 writing rules), with their schema in `sd_backend_client/reference/parameter_records.py`. The `*_errors` functions
@@ -25,7 +25,7 @@ from sd_backend_client.api.shared_data.diffusion_params import DiffusionParams
 from sd_backend_client.api.webui.diffusion_request_body import DiffusionRequestBody
 from sd_backend_client.api.webui.soft_inpainting import SOFT_INPAINTING_PARAMETERS
 from sd_backend_client.reference.parameter_reference import ParameterReference, load_records
-from sd_backend_client.reference.record_base import ReferenceDataError, forbidden_character_errors, \
+from sd_backend_client.reference.record_base import ReferenceDataError, TextRecord, forbidden_character_errors, \
     verified_status_errors
 
 COVERED_MODELS: tuple[type[BaseModel], ...] = (DiffusionParams, DiffusionRequestBody, ComfyUIDiffusionParams,
@@ -142,12 +142,18 @@ def value_errors(data: ParameterReference, models: Iterable[type[BaseModel]] = C
     return errors
 
 
+def _text_records(data: ParameterReference) -> list[tuple[str, TextRecord]]:
+    """Every parameter and upscaler record, with the name errors give it."""
+    return [*((f'parameters/{record_id}', record) for record_id, record in data.parameters.items()),
+            *((f'upscalers/{record_id}', record) for record_id, record in data.upscalers.items())]
+
+
 def reference_errors(data: ParameterReference) -> list[str]:
     """Every source or related id that doesn't resolve, and every `related` link missing its other side."""
-    errors: list[str] = []
+    errors = [f'{owner}: sources names unknown id "{ref}"' for owner, record in _text_records(data)
+              for ref in record.sources if ref not in data.sources]
     for record_id, record in data.parameters.items():
         owner = f'parameters/{record_id}'
-        errors.extend(f'{owner}: sources names unknown id "{ref}"' for ref in record.sources if ref not in data.sources)
         for ref in record.related:
             other = data.parameters.get(ref)
             if other is None:
@@ -159,20 +165,30 @@ def reference_errors(data: ParameterReference) -> list[str]:
 
 def status_errors(data: ParameterReference) -> list[str]:
     """Every `verified` record without a non-tutorial source, or with open questions left."""
-    return [error for record_id, record in data.parameters.items()
-            for error in verified_status_errors(f'parameters/{record_id}', record, data.sources)]
+    return [error for owner, record in _text_records(data)
+            for error in verified_status_errors(owner, record, data.sources)]
 
 
 def text_errors(data: ParameterReference) -> list[str]:
     """Every record whose text contains a character the writing rules exclude."""
-    return [error for record_id, record in data.parameters.items()
-            for error in forbidden_character_errors(f'parameters/{record_id}', record)]
+    return [error for owner, record in _text_records(data) for error in forbidden_character_errors(owner, record)]
+
+
+def upscaler_name_errors(data: ParameterReference) -> list[str]:
+    """Every upscaler name that two records claim, since a name must lead to one record."""
+    owners: dict[str, list[str]] = {}
+    for record_id, record in data.upscalers.items():
+        for variant in record.variants:
+            for name in variant.names:
+                owners.setdefault(name, []).append(record_id)
+    return [f'upscaler name "{name}": claimed by several records: {", ".join(ids)}'
+            for name, ids in owners.items() if len(ids) > 1]
 
 
 def all_errors(data: ParameterReference) -> list[str]:
     """Every error the checks above find."""
     return (coverage_errors(data) + value_errors(data) + reference_errors(data) + status_errors(data)
-            + text_errors(data))
+            + text_errors(data) + upscaler_name_errors(data))
 
 
 def main() -> int:
@@ -183,10 +199,13 @@ def main() -> int:
         print(err)
         return 1
     errors = all_errors(reference)
-    records = reference.parameters.values()
-    counts = ', '.join(f'{sum(1 for record in records if record.research_status == status)} {status}'
-                       for status in ('stub', 'drafted', 'verified'))
-    print('\n'.join([*errors, f'parameters: {len(records)} records, {counts}; sources: {len(reference.sources)}']))
+    lines = list(errors)
+    kinds: dict[str, Mapping[str, TextRecord]] = {'parameters': reference.parameters, 'upscalers': reference.upscalers}
+    for kind, records in kinds.items():
+        counts = ', '.join(f'{sum(1 for record in records.values() if record.research_status == status)} {status}'
+                           for status in ('stub', 'drafted', 'verified'))
+        lines.append(f'{kind}: {len(records)} records, {counts}')
+    print('\n'.join([*lines, f'sources: {len(reference.sources)}']))
     return 1 if errors else 0
 
 if __name__ == '__main__':

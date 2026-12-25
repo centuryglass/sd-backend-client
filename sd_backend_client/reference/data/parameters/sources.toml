@@ -104,6 +104,24 @@ url = "https://arxiv.org/abs/2101.04061"
 kind = "paper"
 accessed = "2026-12-25"
 
+[swinir_paper]
+title = "SwinIR: Image Restoration Using Swin Transformer (Liang et al., 2021)"
+url = "https://arxiv.org/abs/2108.10257"
+kind = "paper"
+accessed = "2026-12-25"
+
+[scunet_paper]
+title = "Practical Blind Image Denoising via Swin-Conv-UNet and Data Synthesis (Zhang et al., 2022)"
+url = "https://arxiv.org/abs/2203.13278"
+kind = "paper"
+accessed = "2026-12-25"
+
+[dat_paper]
+title = "Dual Aggregation Transformer for Image Super-Resolution (Chen et al., 2023)"
+url = "https://arxiv.org/abs/2308.03364"
+kind = "paper"
+accessed = "2026-12-25"
+
 # Model cards
 
 [hf_sd15]
@@ -301,6 +319,18 @@ title = "StableHoudini wiki: How to use ControlNet"
 url = "https://github.com/stassius/StableHoudini/wiki/How-to-use-ControlNet"
 kind = "tutorial"
 accessed = "2026-12-23"
+
+[ipentec_upscaler_comparison]
+title = "Comparison of images upscaled with different upscalers (iPentec, in Japanese)"
+url = "https://www.ipentec.com/document/ai-image/software-stable-diffusion-difference-upscaler"
+kind = "tutorial"
+accessed = "2026-12-25"
+
+[rundiffusion_upscaling]
+title = "Upscaling 101 (RunDiffusion)"
+url = "https://learn.rundiffusion.com/upscaling"
+kind = "tutorial"
+accessed = "2026-12-25"
 
 # Backend code
 
@@ -1014,3 +1044,165 @@ accessed = "2026-12-25"
 project = "stable-diffusion-webui-reForge"
 commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
 path = "modules_forge/forge_util.py"
+
+[a1111_esrgan]
+title = "stable-diffusion-webui ESRGAN upscaler"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/esrgan_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/esrgan_model.py"
+
+[neo_esrgan]
+title = "Forge Neo upscaler models"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/modules/esrgan_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "modules/esrgan_model.py"
+
+[reforge_esrgan]
+title = "reForge ESRGAN upscaler"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/modules/esrgan_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "modules/esrgan_model.py"
+
+[a1111_realesrgan]
+title = "stable-diffusion-webui Real-ESRGAN upscalers"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/realesrgan_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/realesrgan_model.py"
+
+[a1111_dat]
+title = "stable-diffusion-webui DAT upscalers"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/dat_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/dat_model.py"
+
+[a1111_scunet]
+title = "stable-diffusion-webui ScuNET upscaler extension"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/extensions-builtin/ScuNET/scripts/scunet_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "extensions-builtin/ScuNET/scripts/scunet_model.py"
+
+[forge_scunet]
+title = "Stable Diffusion WebUI Forge ScuNET upscaler extension"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/extensions-builtin/ScuNET/scripts/scunet_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "extensions-builtin/ScuNET/scripts/scunet_model.py"
+
+[reforge_scunet]
+title = "reForge ScuNET upscaler extension"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/extensions-builtin/ScuNET/scripts/scunet_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "extensions-builtin/ScuNET/scripts/scunet_model.py"
+
+[a1111_swinir]
+title = "stable-diffusion-webui SwinIR upscaler extension"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/extensions-builtin/SwinIR/scripts/swinir_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "extensions-builtin/SwinIR/scripts/swinir_model.py"
+
+[a1111_ldsr]
+title = "stable-diffusion-webui LDSR upscaler extension"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/extensions-builtin/LDSR/scripts/ldsr_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "extensions-builtin/LDSR/scripts/ldsr_model.py"
+
+[a1111_ldsr_arch]
+title = "stable-diffusion-webui LDSR sampling"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/extensions-builtin/LDSR/ldsr_model_arch.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "extensions-builtin/LDSR/ldsr_model_arch.py"
+
+[real_esrgan_model_zoo]
+title = "Real-ESRGAN model zoo"
+url = "https://github.com/xinntao/Real-ESRGAN/blob/a4abfb2979a7bbff3f69f58f58ae324608821e27/docs/model_zoo.md"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "Real-ESRGAN"
+commit = "a4abfb2979a7bbff3f69f58f58ae324608821e27"
+path = "docs/model_zoo.md"
+
+[real_esrgan_inference]
+title = "Real-ESRGAN inference script"
+url = "https://github.com/xinntao/Real-ESRGAN/blob/a4abfb2979a7bbff3f69f58f58ae324608821e27/inference_realesrgan.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "Real-ESRGAN"
+commit = "a4abfb2979a7bbff3f69f58f58ae324608821e27"
+path = "inference_realesrgan.py"
+
+[swinir_readme]
+title = "SwinIR README"
+url = "https://github.com/JingyunLiang/SwinIR/blob/6545850fbf8df298df73d81f3e8cba638787c8bd/README.md"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "SwinIR"
+commit = "6545850fbf8df298df73d81f3e8cba638787c8bd"
+path = "README.md"
+
+[scunet_readme]
+title = "SCUNet README"
+url = "https://github.com/cszn/SCUNet/blob/52e440a80a655b01e0b41e9dd9bfe599bc11625e/README.md"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "SCUNet"
+commit = "52e440a80a655b01e0b41e9dd9bfe599bc11625e"
+path = "README.md"
+
+[dat_readme]
+title = "DAT README"
+url = "https://github.com/zhengchen1999/DAT/blob/1645c64fad7c94d94abd090bd1319eec1f26f7cc/README.md"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "DAT"
+commit = "1645c64fad7c94d94abd090bd1319eec1f26f7cc"
+path = "README.md"
+
+[ldm_notebook_helpers]
+title = "Latent Diffusion super-resolution demo"
+url = "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/notebook_helpers.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "latent-diffusion"
+commit = "a506df5756472e2ebaf9078affdde2c4f1502cd4"
+path = "notebook_helpers.py"
+
+[pillow_filters]
+title = "Pillow documentation: Concepts, Filters"
+url = "https://github.com/python-pillow/Pillow/blob/40b3f6af4269472d6b18b181d7c5d6b9848951ed/docs/handbook/concepts.rst"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "Pillow"
+commit = "40b3f6af4269472d6b18b181d7c5d6b9848951ed"
+path = "docs/handbook/concepts.rst"

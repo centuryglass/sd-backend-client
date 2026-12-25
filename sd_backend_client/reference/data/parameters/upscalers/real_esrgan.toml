@@ -1,0 +1,59 @@
+id = "real_esrgan"
+label = "Real-ESRGAN"
+summary = "Enlarges and cleans up at once, removing blur, noise and JPEG damage; has an anime version."
+description = """A good first choice for imperfect images, such as old web pictures or compressed photos. Use R-ESRGAN 4x+ for general \
+images and Anime6B for anime and illustrations. It gives clean, sharp outlines, but flat areas can come out looking \
+too smooth. Fine straight lines, as in buildings and interiors, sometimes turn wavy."""
+how_it_works = """It builds on ESRGAN's design and changes what the network learns from. The small training images were damaged \
+artificially, with two rounds of blur, noise, shrinking and JPEG compression, to imitate what happens to real \
+pictures as they are shared and saved again. The network learns to undo that damage while it enlarges. Damage unlike \
+anything it saw in training can stay, or even get stronger."""
+sources = ["real_esrgan_paper", "real_esrgan_model_zoo", "real_esrgan_inference", "a1111_realesrgan", "a1111_shared_options", "ipentec_upscaler_comparison"]
+research_status = "verified"
+backends = ["a1111", "forge", "reforge"]
+
+[[variants]]
+id = "x4plus"
+label = "R-ESRGAN 4x+"
+summary = "The standard model for general images."
+names = ["R-ESRGAN 4x+"]
+scale = 4
+
+[[variants]]
+id = "x4plus_anime"
+label = "R-ESRGAN 4x+ Anime6B"
+summary = "A smaller network tuned for anime and illustrations."
+names = ["R-ESRGAN 4x+ Anime6B"]
+scale = 4
+
+[[variants]]
+id = "x2plus"
+label = "R-ESRGAN 2x+"
+summary = "The general model trained to double the size."
+names = ["R-ESRGAN 2x+"]
+scale = 2
+
+[[variants]]
+id = "general_x4v3"
+label = "R-ESRGAN General 4xV3"
+summary = "A tiny general model that is faster and lighter on memory, with mild blur and noise removal."
+names = ["R-ESRGAN General 4xV3"]
+scale = 4
+
+[[variants]]
+id = "general_wdn_x4v3"
+label = "R-ESRGAN General WDN 4xV3"
+summary = "The General 4xV3 model with weak denoising, so it keeps more of the grain."
+names = ["R-ESRGAN General WDN 4xV3"]
+scale = 4
+
+[[variants]]
+id = "animevideo"
+label = "R-ESRGAN AnimeVideo"
+summary = "A very small model made for frames of anime video."
+names = ["R-ESRGAN AnimeVideo"]
+scale = 4
+
+[[usage.notes]]
+id = "hidden_models"
+text = "Only R-ESRGAN 4x+ and R-ESRGAN 4x+ Anime6B are listed at first. The others appear once they are turned on in the server's upscaling settings."

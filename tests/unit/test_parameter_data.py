@@ -1,25 +1,32 @@
-"""The bundled parameter reference data loads, links up and covers every generation parameter the library exposes.
+"""The bundled parameter reference data loads, links up and covers every generation parameter and default upscaler.
 
 The schema is `sd_backend_client/reference/parameter_records.py` and the checks, field coverage included, are in
-`scripts/parameter_data.py`; this file runs them, and checks that they catch what they are meant to.
+`scripts/parameter_data.py`; this file runs them, and checks that they catch what they are meant to. It also checks the
+upscaler records against `fixtures/recorded/`, so a new recording with an unknown upscaler fails here.
 """
 import dataclasses
+import json
 from typing import Optional
 
 import pytest
 from pydantic import ValidationError
 
 from sd_backend_client.api.shared_data.api_datatypes import DiffusionUpscalingParams
-from sd_backend_client.reference.parameter_records import ParameterRecord
-from sd_backend_client.reference.record_base import ReferenceDataError
+from sd_backend_client.reference.parameter_records import ParameterRecord, UpscalerRecord
+from sd_backend_client.reference.record_base import ReferenceDataError, expand_backends
 from sd_backend_client.reference.parameter_reference import ParameterReference, load_records, parameter_reference
 
+from .recorded_replay import RECORDED_DIR
 from .script_import import load_script
 
 parameter_data = load_script('parameter_data')
 
 STUB = {'id': 'x', 'label': 'X', 'applies_to': ['txt2img'], 'backends': ['webui'],
         'names': {'library': ['DiffusionParams.steps']}}
+UPSCALER = {'id': 'x', 'label': 'X', 'backends': ['webui'],
+            'variants': [{'id': 'a', 'label': 'A', 'summary': 'S.', 'names': ['A 4x']}]}
+# Names a WebUI server lists that are not an upscaler: the no-op entry.
+NOT_UPSCALERS = {'None'}
 
 
 @pytest.fixture(scope='module', name='data')
@@ -40,7 +47,7 @@ def test_every_file_loads(data):
 
 
 @pytest.mark.parametrize('check', ['coverage_errors', 'value_errors', 'reference_errors', 'status_errors',
-                                   'text_errors'])
+                                   'text_errors', 'upscaler_name_errors'])
 def test_cross_record_checks_pass(data, check):
     """Each check in `scripts/parameter_data.py` finds nothing."""
     assert getattr(parameter_data, check)(data) == []
@@ -140,7 +147,51 @@ def test_values_need_a_summary_only_past_stub():
 def test_invalid_record_files_are_reported(tmp_path):
     """A record file that fails validation or doesn't match its file name stops the load, naming the file."""
     (tmp_path / 'parameters').mkdir()
+    (tmp_path / 'upscalers').mkdir()
     (tmp_path / 'sources.toml').write_text('', encoding='utf-8')
     (tmp_path / 'parameters' / 'steps.toml').write_text('id = "other"\nlabel = "Steps"\n', encoding='utf-8')
     with pytest.raises(ReferenceDataError, match='parameters/steps.toml'):
         load_records(tmp_path)
+
+
+def test_recorded_upscalers_have_records(data):
+    """Every upscaler a recorded WebUI server lists belongs to a researched record that names that server.
+
+    ComfyUI lists the user's own model files, which no record claims.
+    """
+    recorded = set()
+    for path in sorted(RECORDED_DIR.glob('*.json')):
+        responses = json.loads(path.read_text(encoding='utf-8'))['responses']
+        recorded.update((path.stem, entry['name']) for entry in responses.get('/sdapi/v1/upscalers', ()))
+    known = {(backend, name) for record in data.upscalers.values() if record.research_status != 'stub'
+             for backend in expand_backends(record.backends) for variant in record.variants for name in variant.names}
+    assert {fork for fork, _ in recorded} == {'a1111', 'forge', 'reforge', 'forge_neo'}
+    assert sorted((fork, name) for fork, name in recorded - known if name not in NOT_UPSCALERS) == []
+
+
+def test_upscaler_name_in_two_records_is_reported(data):
+    """A name that two upscaler records claim is reported."""
+    extra = UpscalerRecord.model_validate({**UPSCALER, 'variants': [{**UPSCALER['variants'][0], 'names': ['LDSR']}]})
+    changed = dataclasses.replace(data, upscalers={**data.upscalers, 'x': extra})
+    assert parameter_data.upscaler_name_errors(changed) == [
+        'upscaler name "LDSR": claimed by several records: ldsr, x']
+
+
+def test_upscaler_sources_are_checked(data):
+    """An upscaler record citing an unknown source is reported, like a parameter record."""
+    changed = data.upscalers['ldsr'].model_copy(update={'sources': ('nope',)})
+    assert parameter_data.reference_errors(dataclasses.replace(data, upscalers={'ldsr': changed})) == [
+        'upscalers/ldsr: sources names unknown id "nope"']
+
+
+@pytest.mark.parametrize('bad, message', [
+    ({'variants': []}, 'at least 1 item'),
+    ({'variants': UPSCALER['variants'] * 2}, 'variants repeats a'),
+    ({'variants': [*UPSCALER['variants'], {**UPSCALER['variants'][0], 'id': 'b'}]}, 'variants.names repeats A 4x'),
+    ({'variants': [{**UPSCALER['variants'][0], 'summary': 'Two\nlines.'}]}, 'single line'),
+    ({'usage': {'notes': [{'id': 'n', 'text': 'T.'}, {'id': 'n', 'text': 'U.'}]}}, 'usage.notes repeats n'),
+])
+def test_invalid_upscaler_records_are_rejected(bad, message):
+    """No variants, repeated variant ids, names or notes, and multi-line text fail validation."""
+    with pytest.raises(ValidationError, match=message):
+        UpscalerRecord.model_validate({**UPSCALER, **bad})

@@ -168,8 +168,9 @@ notes and loader they share. `reference/locale_overlay.py` applies translated te
 - `data/sampling/`: samplers and schedulers. `sampling_records.py` is the schema and `sampling_reference.py` the
   loader, both internal until [#204](https://github.com/centuryglass/sd-backend-client/issues/204) adds the
   lookups. Cross-record checks: `scripts/sampling_data.py`.
-- `data/parameters/`: generation parameters and their fixed choices. `parameter_records.py` is the schema and
-  `parameter_reference.py` the internal loader. Cross-record and field coverage checks: `scripts/parameter_data.py`.
+- `data/parameters/`: generation parameters, their fixed choices, and upscaler architectures. `parameter_records.py`
+  is the schema and `parameter_reference.py` the internal loader. Cross-record and field coverage checks:
+  `scripts/parameter_data.py`.
 
 ### `util/`
 
@@ -246,8 +247,9 @@ comments and docstrings you write or touch, to this file, and to new markdown do
   shows them. A test that saves a new or renamed image needs an entry in that page's `GROUPS`. Write any other test
   output to a temporary directory, never the working tree.
 - **Re-recording `tests/unit/fixtures/recorded/` can fail `tests/unit/test_controlnet_data.py`,
-  `tests/unit/test_controlnet_reference.py` and `tests/unit/test_sampling_data.py`,** which need a record under
-  `sd_backend_client/reference/data/` for every preprocessor, model, sampler and scheduler the recordings list. Each
+  `tests/unit/test_controlnet_reference.py`, `tests/unit/test_sampling_data.py` and
+  `tests/unit/test_parameter_data.py`,** which need a record under `sd_backend_client/reference/data/` for every
+  preprocessor, model, sampler, scheduler and WebUI upscaler the recordings list. Each
   dataset's `README.md` covers adding one.
 - **A new field on a generation parameter model fails `tests/unit/test_parameter_data.py`** until a record under
   `sd_backend_client/reference/data/parameters/` names it, at least as a `stub`, or `scripts/parameter_data.py`'s

@@ -1,4 +1,4 @@
-"""Loads the bundled generation parameter reference records.
+"""Loads the bundled generation parameter and upscaler reference records.
 
 Internal: no public name reads them yet. Nothing is read until the first call to `parameter_reference`, and the
 parsed records are then cached for the life of the process. The records are TOML files in `data/parameters/`, read
@@ -12,16 +12,18 @@ from types import MappingProxyType
 from typing import Mapping, Optional
 
 from sd_backend_client.reference.locale_overlay import localize, normalize_locale
-from sd_backend_client.reference.parameter_records import ParameterRecord
+from sd_backend_client.reference.parameter_records import ParameterRecord, UpscalerRecord
 from sd_backend_client.reference.record_base import ReferenceDataError, SourceRecord, load_keyed_file, \
     load_record_dir
 
 
 @dataclass(frozen=True)
 class ParameterReference:
-    """Every bundled parameter record and cited source, by id."""
+    """Every bundled parameter record, upscaler record and cited source, by id."""
     parameters: Mapping[str, ParameterRecord] = field(default_factory=dict)
     """Parameter records by id."""
+    upscalers: Mapping[str, UpscalerRecord] = field(default_factory=dict)
+    """Upscaler architecture records by id."""
     sources: Mapping[str, SourceRecord] = field(default_factory=dict)
     """Cited sources by id."""
 
@@ -44,14 +46,16 @@ def load_records(directory: Optional[Traversable] = None) -> ParameterReference:
     errors: list[str] = []
     sources = load_keyed_file(directory.joinpath('sources.toml'), SourceRecord, errors)
     parameters = load_record_dir(directory.joinpath('parameters'), ParameterRecord, errors)
+    upscalers = load_record_dir(directory.joinpath('upscalers'), UpscalerRecord, errors)
     if errors:
         raise ReferenceDataError('\n'.join(errors))
-    return ParameterReference(MappingProxyType(parameters), MappingProxyType(sources))
+    return ParameterReference(MappingProxyType(parameters), MappingProxyType(upscalers),
+                              MappingProxyType(sources))
 
 
 @functools.cache
 def parameter_reference() -> ParameterReference:
-    """Every bundled parameter record, loaded on the first call. The same read-only instance on every call."""
+    """Every bundled parameter and upscaler record, loaded on the first call. Always the same read-only instance."""
     return load_records()
 
 

@@ -1,0 +1,21 @@
+id = "swinir"
+label = "SwinIR"
+summary = "Enlarges and cleans up real-world photos, with clear edges and fine detail."
+description = """Consider it for photos and detailed pictures where R-ESRGAN looks too flat. It draws clear edges and brings out small \
+detail, and handles blur, noise and compression in the source. In its authors' test it took about three times as long \
+as an older network of similar size. If you see faint lines in a grid, raise the SwinIR tile overlap in the \
+server's settings."""
+how_it_works = """Older upscalers slide the same small filters over the whole picture. SwinIR uses attention instead: within small \
+windows, it weighs how each spot relates to the others, so the treatment adapts to the content. The windows shift \
+from layer to layer, which lets information travel further. The model used here was trained on artificially damaged \
+photos, faces, manga and text, with a second network pushing it towards realistic results."""
+sources = ["swinir_paper", "swinir_readme", "a1111_swinir", "ipentec_upscaler_comparison", "rundiffusion_upscaling"]
+research_status = "verified"
+backends = ["a1111", "forge", "reforge"]
+
+[[variants]]
+id = "x4"
+label = "SwinIR 4x"
+summary = "The large model for real-world images."
+names = ["SwinIR 4x", "SwinIR_4x"]
+scale = 4
