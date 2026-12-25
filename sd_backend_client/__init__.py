@@ -54,6 +54,7 @@ from sd_backend_client.reference.sampling_records import AutomaticFallback, Floa
     SamplingSetting, SamplingTag, SchedulerRecord, SchedulerUsage, SettingBinding, SharedNote, VariantTrait
 from sd_backend_client.reference.sampling_reference import SamplingReference, find_sampler, find_scheduler, \
     sampling_reference
+from sd_backend_client.reference.sampling_resolver import ResolvedSampler, ResolvedSetting, resolve_sampler
 
 __version__ = importlib.metadata.version('sd-backend-client')
 
@@ -105,7 +106,10 @@ __all__ = [
     'find_sampler',
     'find_scheduler',
     'sampling_reference',
+    'resolve_sampler',
     'SamplingReference',
+    'ResolvedSampler',
+    'ResolvedSetting',
     'SamplerRecord',
     'SchedulerRecord',
     'SamplingNames',
