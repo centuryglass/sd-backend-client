@@ -284,6 +284,9 @@ Each sampler and scheduler option has a one-sentence `description` of when to pi
 reference. [`find_sampler`](https://centuryglass.github.io/sd-backend-client/reference/sampling-reference/#sd_backend_client.find_sampler) and
 [`find_scheduler`](https://centuryglass.github.io/sd-backend-client/reference/sampling-reference/#sd_backend_client.find_scheduler)
 return the whole record for a name: tier, tags, family, usage guidance and settings.
+[`group_samplers`](https://centuryglass.github.io/sd-backend-client/reference/sampling-reference/#sd_backend_client.group_samplers) and
+[`group_schedulers`](https://centuryglass.github.io/sd-backend-client/reference/sampling-reference/#sd_backend_client.group_schedulers)
+arrange a server's full list into labelled groups, recommended choices first.
 
 ## Backend-specific parameters
 

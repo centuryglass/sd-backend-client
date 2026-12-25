@@ -20,6 +20,7 @@ sd_backend_client/reference/data/sampling/
   sources.toml           # every cited source, by id
   tags.toml              # the tag vocabulary, by id
   families.toml          # sampler families: group label and solver category, by id
+  categories.toml        # group headers for sampler and scheduler categories, by id
   variants.toml          # the variant traits samplers combine, by id
   pairings.toml          # suggested sampler-scheduler pairings, by id
   notes.toml             # notes several records share word for word, by id
@@ -85,9 +86,9 @@ lower one.
 - **A sampler's category is its family's,** in `families.toml`: how its solver works (`first_order`, `single_step`
   for several model calls per step, `multistep`, `adaptive`, or `dispatcher` for one that runs another sampler chosen
   by a setting). Convergence, tier and model fit are separate fields, never categories. A scheduler sets its own
-  `category`.
-- **`tier`** sets the order within a list. A tier other than `standard` cites `tier_sources`: a source, or a
-  fixed-seed comparison grid whose script and settings are committed under `scripts/` and that the maintainer has
+  `category`. `categories.toml` labels every category of either kind, and `other`, for names with no record.
+- **`tier`** sets the order within a list: `recommended`, `standard`, `experimental`, then `legacy`. A
+  tier other than `standard` cites `tier_sources`: a source, or a fixed-seed comparison grid whose script and settings are committed under `scripts/` and that the maintainer has
   reviewed. `similar_to` and judgement tags need the same backing.
 - **`base_models` lists the model families the tier and advice were judged on.** Advice that holds only for some
   families is scoped (see "Scopes").
