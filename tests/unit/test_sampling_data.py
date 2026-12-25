@@ -62,8 +62,8 @@ def test_every_file_loads(data):
     assert data.samplers and data.schedulers and data.tags
 
 
-@pytest.mark.parametrize('check', ['reference_errors', 'tag_errors', 'backend_errors', 'overlap_errors',
-                                   'variant_errors', 'tier_errors', 'status_errors', 'text_errors',
+@pytest.mark.parametrize('check', ['reference_errors', 'tag_errors', 'category_errors', 'backend_errors',
+                                   'overlap_errors', 'variant_errors', 'tier_errors', 'status_errors', 'text_errors',
                                    'name_collision_errors'])
 def test_cross_record_checks_pass(data, check):
     """Each cross-record check in `scripts/sampling_data.py` finds nothing."""
@@ -172,6 +172,14 @@ def test_hand_listed_derived_tag_is_reported(data):
     sampler = data.samplers['euler'].model_copy(update={'tags': ('stochastic',)})
     errors = sampling_data.tag_errors(_with(data, samplers={'euler': sampler}))
     assert any('"stochastic" is derived' in error for error in errors)
+
+
+def test_mismatched_categories_are_reported(data):
+    """A category with no label for its kind is reported, and so is a label for an unknown category."""
+    categories = {**data.categories, 'nope': data.categories['basic']}
+    del categories['multistep']
+    assert sampling_data.category_errors(dataclasses.replace(data, categories=categories)) == [
+        'categories.toml: no sampler category "multistep"', 'categories.toml: "nope" is not a scheduler category']
 
 
 def test_unsourced_tier_is_reported(data):

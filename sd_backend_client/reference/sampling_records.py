@@ -366,6 +366,19 @@ class SamplerFamily(StrictModel):
         return check_single_line(value)
 
 
+class SamplingCategory(StrictModel):
+    """One sampler or scheduler category from `categories.toml`, keyed there by id."""
+    label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
+    """Short title-case name for a group header."""
+    applies_to: tuple[TagTarget, ...] = Field(min_length=1)
+    """The record kinds it groups."""
+
+    @field_validator('label')
+    @classmethod
+    def _single_line(cls, value: str) -> str:
+        return check_single_line(value)
+
+
 class VariantTrait(StrictModel):
     """One way a sampler differs from its family's plain form, from `variants.toml`, keyed there by id."""
     label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)

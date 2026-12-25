@@ -49,6 +49,23 @@ if 'steps' in sampler.ignores:
 The WebUI API doesn't say which fork is serving it, and the forks differ. A value that depends on the fork, or on a
 model you didn't describe, is `None` and named in `ResolvedSampler.varies`.
 
+## Listing every option
+
+`group_samplers` and `group_schedulers` arrange a server's options for a menu that shows all of them. Recommended choices
+come first and legacy ones last, and names with no record go in a final "Other" group. Samplers are grouped by family,
+and the families in one category are next to each other:
+
+```python
+from itertools import groupby
+
+from sd_backend_client import group_samplers
+
+for category, groups in groupby(group_samplers(backend.list_samplers()), key=lambda group: group.category):
+    print(reference.categories[category].label)
+    for group in groups:
+        print('  ', group.label, [option.display_name or option.name for option in group.options])
+```
+
 ## Research status
 
 A record's `research_status` is `verified` when every claim is sourced, or `drafted` while `open_questions` remain.
@@ -65,6 +82,12 @@ The text is English only. A field typed `RecordId` or `TranslatableText` holds a
 ::: sd_backend_client.ResolvedSampler
 
 ::: sd_backend_client.ResolvedSetting
+
+::: sd_backend_client.group_samplers
+
+::: sd_backend_client.group_schedulers
+
+::: sd_backend_client.OptionGroup
 
 ::: sd_backend_client.sampling_reference
 
@@ -83,6 +106,8 @@ The text is English only. A field typed `RecordId` or `TranslatableText` holds a
 ## Vocabularies
 
 ::: sd_backend_client.SamplerFamily
+
+::: sd_backend_client.SamplingCategory
 
 ::: sd_backend_client.VariantTrait
 

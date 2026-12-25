@@ -17,8 +17,8 @@ from sd_backend_client.reference.locale_overlay import LOCALES_DIR, load_overlay
     normalize_locale, source_hash, translatable_texts
 from sd_backend_client.reference.parameter_records import ParameterRecord
 from sd_backend_client.reference.record_base import ReferenceDataError, SourceRecord, TextRecord, Translatable
-from sd_backend_client.reference.sampling_records import SamplerFamily, SamplerRecord, SamplingPairing, \
-    SamplingTag, SchedulerRecord, SharedNote, VariantTrait
+from sd_backend_client.reference.sampling_records import SamplerFamily, SamplerRecord, SamplingCategory, \
+    SamplingPairing, SamplingTag, SchedulerRecord, SharedNote, VariantTrait
 
 DATASETS = {
     'controlnet': (controlnet_reference.controlnet_reference, controlnet_reference.data_dir,
@@ -30,7 +30,8 @@ DATASETS = {
 }
 
 RECORD_MODELS = (ControlTypeRecord, PreprocessorRecord, ControlNetModelRecord, SamplerRecord, SchedulerRecord,
-                 SamplerFamily, VariantTrait, SamplingPairing, SamplingTag, SharedNote, ParameterRecord, SourceRecord)
+                 SamplerFamily, VariantTrait, SamplingPairing, SamplingTag, SharedNote, SamplingCategory,
+                 ParameterRecord, SourceRecord)
 
 # Every free-form `str` field that isn't prose for a user: names, files, links, values and research notes. A
 # pattern-constrained string, such as a record id, needs no entry.
