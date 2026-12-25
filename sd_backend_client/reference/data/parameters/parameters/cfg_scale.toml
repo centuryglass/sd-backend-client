@@ -14,7 +14,7 @@ sources = ["cfg_paper", "noise_schedule_flaws_paper", "runware_cfg_guide", "diff
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
-related = ["image_cfg_scale", "negative_prompt", "prompt", "sampler"]
+related = ["image_cfg_scale", "negative_prompt", "prompt", "s_min_uncond", "sampler"]
 
 [names]
 library = ["DiffusionParams.cfg_scale"]

@@ -78,15 +78,24 @@ class DiffusionRequestBody(DiffusionParams):
     """Secondary "variation" seed, blended with the main seed to add variance across generations."""
 
     subseed_strength: Optional[float] = None
-    """How strongly the subseed influences generation, from 0.0 (main seed only) to 1.0 (subseed only)."""
+    """How strongly the subseed influences generation, from 0.0 (main seed only) to 1.0 (subseed only).
+
+    Above 0, every image in the job shares `seed` and only the subseed counts up.
+    """
 
 
     ### Seed resize options: for getting similar results at different resolutions:
     seed_resize_from_h: Optional[int] = None
-    """Source height used to reproduce a seed's results at a different resolution."""
+    """Source height used to reproduce a seed's results at a different resolution.
+
+    Ignored unless `seed_resize_from_w` is also set.
+    """
 
     seed_resize_from_w: Optional[int] = None
-    """Source width used to reproduce a seed's results at a different resolution."""
+    """Source width used to reproduce a seed's results at a different resolution.
+
+    Ignored unless `seed_resize_from_h` is also set.
+    """
 
 
     ### minor extra features:
@@ -94,13 +103,24 @@ class DiffusionRequestBody(DiffusionParams):
     """Whether to run a face restoration model as a post-processing step."""
 
     tiling: bool = False
-    """Whether to generate an image that tiles seamlessly when repeated."""
+    """Whether to generate an image that tiles seamlessly when repeated.
+
+    Forge accepts it but does nothing. Forge Neo applies it only to SD1.5 and SDXL checkpoints.
+    """
 
     refiner_checkpoint: Optional[str] = None
-    """Name of the refiner model used for the final generation steps."""
+    """Name of the refiner model used for the final generation steps.
+
+    Set `refiner_switch_at` with it: Forge Neo skips the refiner without one, and the other servers use the refiner from
+    the first step. With `enable_hr`, Forge Neo skips the refiner, and the other servers run it only in the second pass
+    unless their `hires_fix_refiner_pass` setting says otherwise.
+    """
 
     refiner_switch_at: Optional[float] = None
     """Point at which generation switches to the refiner model, as a fraction from 0.0 to 1.0 (0.8 is 80% through).
+
+    A1111 measures it along the model's full noise schedule, which img2img enters partway, unless the server's
+    `refiner_switch_by_sample_steps` setting is on. Forge and reForge measure it along the steps that run.
 
     Forge Neo compares it with the current sigma (noise level) unless the server's `refiner_use_steps` setting is on. A
     higher value then switches earlier, and values above 1.0 are valid.
@@ -209,13 +229,23 @@ class DiffusionRequestBody(DiffusionParams):
 
     ### Karras(?) sampler parameters (probably don't need to use these)
     eta: Optional[float] = None
-    """Amount of noise added at each sampling step for ancestral/stochastic samplers."""
+    """Amount of noise added at each sampling step for ancestral/stochastic samplers.
+
+    None uses the server's `eta_ddim` setting for DDIM and its `eta_ancestral` setting for other samplers.
+    """
 
     s_min_uncond: Optional[float] = None
-    """Sigma threshold below which the negative prompt is skipped to speed up sampling."""
+    """Sigma threshold below which the negative prompt is skipped on alternate steps to speed up sampling.
+
+    reForge ignores it and reads only its `s_min_uncond` server setting, which `override_settings` can set.
+    """
 
     s_churn: Optional[float] = None
-    """Amount of extra stochastic noise mixed in during sampling."""
+    """Amount of extra stochastic noise mixed in during sampling, for Euler, Heun and DPM2.
+
+    The server setting of the same name wins over this field when it isn't at its default. That holds for `s_tmin`,
+    `s_tmax` and `s_noise` too. Use `override_settings` to set them regardless.
+    """
 
     s_tmax: Optional[float] = None
     """Maximum sigma value at which s_churn noise is applied."""
@@ -224,7 +254,7 @@ class DiffusionRequestBody(DiffusionParams):
     """Minimum sigma value at which s_churn noise is applied."""
 
     s_noise: Optional[float] = None
-    """Scaling factor for the extra noise added by s_churn."""
+    """Scaling factor for the noise that `s_churn`, or an SDE or ancestral sampler, adds during sampling."""
 
     # Probably deprecated, present for compatibility reasons:
     sampler_index: Optional[str] = None

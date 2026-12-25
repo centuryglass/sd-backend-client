@@ -86,6 +86,24 @@ url = "https://arxiv.org/abs/2302.05543"
 kind = "paper"
 accessed = "2026-12-23"
 
+[ddim_paper]
+title = "Denoising Diffusion Implicit Models (Song, Meng and Ermon, 2020)"
+url = "https://arxiv.org/abs/2010.02502"
+kind = "paper"
+accessed = "2026-12-25"
+
+[codeformer_paper]
+title = "Towards Robust Blind Face Restoration with Codebook Lookup Transformer (Zhou et al., 2022)"
+url = "https://arxiv.org/abs/2206.11253"
+kind = "paper"
+accessed = "2026-12-25"
+
+[gfpgan_paper]
+title = "Towards Real-World Blind Face Restoration with Generative Facial Prior (Wang et al., 2021)"
+url = "https://arxiv.org/abs/2101.04061"
+kind = "paper"
+accessed = "2026-12-25"
+
 # Model cards
 
 [hf_sd15]
@@ -135,6 +153,12 @@ title = "diffusers/stable-diffusion-xl-1.0-inpainting-0.1 model card"
 url = "https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1"
 kind = "model_card"
 accessed = "2026-12-22"
+
+[hf_sdxl_refiner]
+title = "Stable Diffusion XL 1.0 refiner model card"
+url = "https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-1.0"
+kind = "model_card"
+accessed = "2026-12-25"
 
 # Documentation
 
@@ -221,6 +245,18 @@ title = "sd-webui-controlnet discussion #2099: About T2I-Adapters-XL"
 url = "https://github.com/Mikubill/sd-webui-controlnet/discussions/2099"
 kind = "official_docs"
 accessed = "2026-12-23"
+
+[diffusers_sdxl]
+title = "Diffusers documentation: Stable Diffusion XL"
+url = "https://github.com/huggingface/diffusers/blob/v0.30.0/docs/source/en/using-diffusers/sdxl.md"
+kind = "official_docs"
+accessed = "2026-12-25"
+
+[ffhq_dataset]
+title = "Flickr-Faces-HQ dataset README"
+url = "https://github.com/NVlabs/ffhq-dataset"
+kind = "official_docs"
+accessed = "2026-12-25"
 
 # Tutorials
 
@@ -789,3 +825,192 @@ accessed = "2026-12-23"
 project = "stable-diffusion-webui-reForge"
 commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
 path = "extensions-builtin/sd_forge_controlnet/lib_controlnet/external_code.py"
+
+[a1111_readme]
+title = "stable-diffusion-webui README"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/README.md"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "README.md"
+
+[a1111_sd_hijack]
+title = "stable-diffusion-webui model patches, including tiling"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_hijack.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_hijack.py"
+
+[a1111_samplers_timesteps]
+title = "stable-diffusion-webui DDIM, PLMS and UniPC sampler setup"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/sd_samplers_timesteps.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/sd_samplers_timesteps.py"
+
+[a1111_face_restoration_utils]
+title = "stable-diffusion-webui face detection and restoration"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/face_restoration_utils.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/face_restoration_utils.py"
+
+[a1111_codeformer_model]
+title = "stable-diffusion-webui CodeFormer restorer"
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/82a973c04367123ae98bd9abdf80d9eda9b910e2/modules/codeformer_model.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui"
+commit = "82a973c04367123ae98bd9abdf80d9eda9b910e2"
+path = "modules/codeformer_model.py"
+
+[kdiff_sampling]
+title = "k-diffusion samplers (the version A1111 pins)"
+url = "https://github.com/crowsonkb/k-diffusion/blob/ab527a9a6d347f364e3d185ba6d714e22d80cb3c/k_diffusion/sampling.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "k-diffusion"
+commit = "ab527a9a6d347f364e3d185ba6d714e22d80cb3c"
+path = "k_diffusion/sampling.py"
+
+[forge_rng]
+title = "Forge noise generation"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/rng.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/rng.py"
+
+[forge_samplers_common]
+title = "Forge shared sampler code, including the refiner switch"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/sd_samplers_common.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/sd_samplers_common.py"
+
+[forge_samplers_kdiffusion]
+title = "Forge k-diffusion sampler setup"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/sd_samplers_kdiffusion.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/sd_samplers_kdiffusion.py"
+
+[forge_cfg_denoiser]
+title = "Forge guidance code"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules/sd_samplers_cfg_denoiser.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules/sd_samplers_cfg_denoiser.py"
+
+[forge_utils]
+title = "Forge utilities, including its disabled tiling"
+url = "https://github.com/lllyasviel/stable-diffusion-webui-forge/blob/dfdcbab685e57677014f05a3309b48cc87383167/modules_forge/utils.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-forge"
+commit = "dfdcbab685e57677014f05a3309b48cc87383167"
+path = "modules_forge/utils.py"
+
+[neo_rng]
+title = "Forge Neo noise generation"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/modules/rng.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "modules/rng.py"
+
+[neo_samplers_common]
+title = "Forge Neo shared sampler code, including the refiner switch"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/modules/sd_samplers_common.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "modules/sd_samplers_common.py"
+
+[neo_samplers_kdiffusion]
+title = "Forge Neo k-diffusion sampler setup"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/modules/sd_samplers_kdiffusion.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "modules/sd_samplers_kdiffusion.py"
+
+[neo_cfg_denoiser]
+title = "Forge Neo guidance code"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/modules/sd_samplers_cfg_denoiser.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "modules/sd_samplers_cfg_denoiser.py"
+
+[neo_utils]
+title = "Forge Neo utilities, including tiling"
+url = "https://github.com/Haoming02/sd-webui-forge-classic/blob/8b582a826d7e8e8f44b668c76305222a9268abf8/modules_forge/utils.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "sd-webui-forge-classic"
+commit = "8b582a826d7e8e8f44b668c76305222a9268abf8"
+path = "modules_forge/utils.py"
+
+[reforge_processing]
+title = "reForge generation pipeline"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/modules/processing.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "modules/processing.py"
+
+[reforge_rng]
+title = "reForge noise generation"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/modules/rng.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "modules/rng.py"
+
+[reforge_samplers_common]
+title = "reForge shared sampler code, including the refiner switch"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/modules/sd_samplers_common.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "modules/sd_samplers_common.py"
+
+[reforge_samplers_kdiffusion]
+title = "reForge k-diffusion sampler setup"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/modules/sd_samplers_kdiffusion.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "modules/sd_samplers_kdiffusion.py"
+
+[reforge_forge_util]
+title = "reForge utilities, including tiling"
+url = "https://github.com/Panchovix/stable-diffusion-webui-reForge/blob/43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c/modules_forge/forge_util.py"
+kind = "local_code"
+accessed = "2026-12-25"
+project = "stable-diffusion-webui-reForge"
+commit = "43f89aa2e3ddb63e632f2e6d7885e08a0f654a8c"
+path = "modules_forge/forge_util.py"

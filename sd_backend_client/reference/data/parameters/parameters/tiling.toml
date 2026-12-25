@@ -1,9 +1,24 @@
 id = "tiling"
 label = "Tiling"
-research_status = "stub"
+summary = "Makes an image whose edges match up, so copies of it repeat side by side without a seam."
+description = """Use it for textures, wallpaper and other repeating patterns. The left edge is matched to the right and the top to \
+the bottom, so the image repeats in both directions. To check the result, place copies next to each other. Leave it \
+off for ordinary pictures, since it lets objects run off one edge and back in at the opposite one. It is unrelated \
+to tiled upscaling and VAE tiling, which split up a big image to save memory."""
+how_it_works = """The model builds a picture with filters that look at each spot together with its neighbors. At the border there is \
+nothing beyond the edge, so that space normally counts as empty. With tiling on, the filters wrap around: the left \
+edge sees the right edge as its neighbor, and the top sees the bottom. The picture is then drawn as if it already \
+repeated in every direction."""
+sources = ["a1111_readme", "a1111_shared_options", "a1111_sd_hijack", "forge_utils", "neo_utils", "reforge_forge_util"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
-backends = ["webui"]
+backends = ["a1111", "reforge", "forge_neo"]
 
 [names]
 library = ["DiffusionRequestBody.tiling"]
 webui = ["tiling"]
+
+[[usage.notes]]
+id = "neo_sd15_sdxl_only"
+text = "Works only with SD 1.5 and SDXL checkpoints."
+backends = ["forge_neo"]

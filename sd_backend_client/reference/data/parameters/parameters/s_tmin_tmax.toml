@@ -1,8 +1,18 @@
 id = "s_tmin_tmax"
 label = "Sigma Churn Range"
-research_status = "stub"
+summary = "The range of noise levels in which sigma churn adds noise; outside it, steps run normally."
+description = """It has no effect unless sigma churn is above 0. Narrow the range if churn costs you detail or shifts the colors. \
+Raising the minimum keeps churn out of the last steps, where fine detail forms, and lowering the maximum keeps it \
+out of the first ones. A maximum of 0 means no upper limit. The values are noise levels and not step numbers: with \
+SD 1.5 and SDXL they run from about 15 at the start down to 0."""
+how_it_works = """At every step the sampler compares the current noise level with this range, and adds churn only when it falls \
+inside. The paper that introduced churn found that adding noise at very high and very low noise levels pushed colors \
+toward oversaturation. Limiting it to the middle avoided much of that."""
+sources = ["edm_paper", "kdiff_sampling", "forge_k_prediction", "a1111_samplers_common", "a1111_shared_options", "forge_samplers_common", "neo_samplers_common", "reforge_samplers_common"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["s_churn"]
 
 [names]
 library = ["DiffusionRequestBody.s_tmin", "DiffusionRequestBody.s_tmax"]

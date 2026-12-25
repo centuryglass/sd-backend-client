@@ -13,7 +13,7 @@ sources = ["a1111_wiki_features", "a1111_processing", "scalecrafter_paper", "com
 research_status = "verified"
 applies_to = ["txt2img"]
 backends = ["webui"]
-related = ["denoising_strength", "hr_prompt", "hr_resize", "hr_sampler", "hr_scale", "hr_second_pass_steps", "hr_upscaler", "image_size"]
+related = ["denoising_strength", "hr_prompt", "hr_resize", "hr_sampler", "hr_scale", "hr_second_pass_steps", "hr_upscaler", "image_size", "refiner_checkpoint"]
 
 [names]
 library = ["DiffusionRequestBody.enable_hr"]

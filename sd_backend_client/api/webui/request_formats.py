@@ -72,7 +72,7 @@ class Txt2ImgRequestBody(TypedDict):
 
     # subseed: also known as "variation seed", sets variance across random generation
     subseed: NotRequired[int]
-    subseed_strength: NotRequired[int]
+    subseed_strength: NotRequired[float]
 
     # Seed resize options: for getting similar results at different resolutions:
     seed_resize_from_h: NotRequired[int]

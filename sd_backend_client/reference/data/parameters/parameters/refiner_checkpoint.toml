@@ -1,9 +1,37 @@
 id = "refiner_checkpoint"
 label = "Refiner"
-research_status = "stub"
+summary = "A second checkpoint that takes over partway through and finishes the image."
+description = """It was designed for SDXL, whose separate refiner model improves detailed backgrounds and faces. The refiner is \
+optional, and the base model gives finished images without it. You can also choose an ordinary checkpoint, so that \
+one model sets the composition and another adds the finish. Pick one from the same family as the main checkpoint. \
+Swapping models partway makes each image take longer."""
+how_it_works = """Early steps settle the layout and late steps add fine detail. The SDXL refiner was trained only on the last, least \
+noisy part of that process, so it is a specialist in finishing. The server runs the main checkpoint first, then \
+loads the refiner and hands it the unfinished latent, the compressed image both models work on. This works only \
+because the two models use the same kind of latent."""
+sources = ["sdxl_paper", "hf_sdxl_refiner", "diffusers_sdxl", "a1111_samplers_common", "forge_samplers_common", "neo_samplers_common", "neo_shared_options", "reforge_samplers_common"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["checkpoint", "enable_hr", "refiner_switch_at"]
 
 [names]
 library = ["DiffusionRequestBody.refiner_checkpoint"]
 webui = ["refiner_checkpoint"]
+
+[[usage.notes]]
+id = "hires_second_pass"
+text = "With hires fix on, the refiner runs only in the second pass by default. A server setting can change that."
+backends = ["a1111", "forge", "reforge"]
+contexts = ["txt2img"]
+
+[[usage.notes]]
+id = "no_hires_neo"
+text = "The refiner is skipped when hires fix is on."
+backends = ["forge_neo"]
+contexts = ["txt2img"]
+
+[[usage.notes]]
+id = "wan_noise_models"
+text = "Forge Neo also uses it to switch between Wan 2.2's high noise and low noise models."
+backends = ["forge_neo"]

@@ -1,8 +1,19 @@
 id = "s_min_uncond"
 label = "Negative Guidance Minimum Sigma"
-research_status = "stub"
+summary = "Speeds up generation by skipping the negative prompt on some late steps; 0 is off."
+description = """Raise it to save time. Late in generation the image is almost finished, so guidance matters less there. The value is \
+a noise level: once the image falls below it, every other step skips the negative prompt. A higher value starts \
+sooner, which is faster but changes the image more. With SD 1.5 and SDXL the levels run from about 15 at the start \
+down to 0. Raise it gradually, and compare with the same seed. It saves nothing at a CFG scale of 1 on servers that \
+already skip the negative prompt there."""
+how_it_works = """Each step normally runs the model's prediction twice, once for the prompt and once for the negative prompt, and \
+compares them. A skipped step runs only the first, as if the CFG scale were 1, so it takes about half the work. By \
+default the server alternates skipped and full steps, and a server setting can skip all of them instead."""
+sources = ["a1111_shared_options", "a1111_cfg_denoiser", "forge_cfg_denoiser", "neo_cfg_denoiser", "neo_shared_options", "reforge_cfg_denoiser", "forge_sampling_function", "neo_sampling_function", "forge_k_prediction", "cfg_paper"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
-backends = ["webui"]
+backends = ["a1111", "forge", "forge_neo"]
+related = ["cfg_scale", "negative_prompt"]
 
 [names]
 library = ["DiffusionRequestBody.s_min_uncond"]

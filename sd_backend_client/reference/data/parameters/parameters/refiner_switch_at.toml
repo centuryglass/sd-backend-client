@@ -1,9 +1,37 @@
 id = "refiner_switch_at"
 label = "Refiner Switch At"
-research_status = "stub"
+summary = "The point in generation where the refiner takes over from the main checkpoint."
+description = """For the SDXL refiner, 0.8 is the usual choice: the main checkpoint does the first 80 percent and the refiner the \
+rest, which is the part it was trained for. A lower value gives the refiner more of the image. With an ordinary \
+checkpoint as the refiner, switch earlier to let it change more, or later to limit it to fine detail. Forge Neo \
+measures the switch point differently, so check the notes before reusing a value there."""
+how_it_works = """At each step the server works out how far generation has come. Once it passes this point, it swaps the models and \
+carries on from the same unfinished image. Servers measure progress differently. A1111 goes by how much noise is \
+left on the model's own scale, Forge and reForge count the steps done, and Forge Neo compares the noise level \
+itself."""
+sources = ["sdxl_paper", "diffusers_sdxl", "a1111_samplers_common", "forge_samplers_common", "forge_k_prediction", "neo_samplers_common", "neo_shared_options", "reforge_samplers_common", "reforge_cfg_denoiser"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["denoising_strength", "refiner_checkpoint", "steps"]
 
 [names]
 library = ["DiffusionRequestBody.refiner_switch_at"]
 webui = ["refiner_switch_at"]
+
+[[usage.notes]]
+id = "neo_noise_level"
+text = "The value is a noise level, so a higher one switches earlier. For the SDXL refiner, about 0.57 matches the usual 0.8. A server setting switches to counting steps instead."
+backends = ["forge_neo"]
+
+[[usage.notes]]
+id = "img2img_starts_late"
+text = "Progress counts from full noise, and a low denoising strength starts partway along. At 0.2 or less, a switch point of 0.8 has already passed, so the refiner does everything."
+backends = ["a1111"]
+contexts = ["img2img", "inpaint"]
+
+[[usage.notes]]
+id = "img2img_counts_run_steps"
+text = "Progress counts only the steps that run, so 0.8 leaves the refiner the last fifth of them at any denoising strength."
+backends = ["forge", "reforge"]
+contexts = ["img2img", "inpaint"]

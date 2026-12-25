@@ -14,7 +14,7 @@ sources = ["sdedit_paper", "diffusers_img2img", "diffusers_inpaint", "rundiffusi
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui", "comfyui"]
-related = ["control_end", "control_start", "enable_hr", "hr_upscaler", "image_cfg_scale", "initial_noise_multiplier", "inpainting_fill", "resize_mode", "steps", "upscale_denoising_strength"]
+related = ["control_end", "control_start", "enable_hr", "hr_upscaler", "image_cfg_scale", "initial_noise_multiplier", "inpainting_fill", "refiner_switch_at", "resize_mode", "steps", "upscale_denoising_strength"]
 
 [names]
 library = ["DiffusionParams.denoising_strength"]
