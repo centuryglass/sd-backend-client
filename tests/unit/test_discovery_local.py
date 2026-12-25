@@ -433,6 +433,17 @@ class BackendDetectorTest(unittest.TestCase):
         _write(self.root / 'my models' / 'model.safetensors')
         self.assertEqual(self._codes(self._only_install(self._detect(roots=[webui]))), set())
 
+    def test_forge_neo_ckpt_dirs(self) -> None:
+        """Models in any of Forge Neo's repeated `--ckpt-dirs` folders count, and `NO_MODELS` lists every folder."""
+        webui = _make_webui(self.root / 'webui', models=False, args='--api --ckpt-dirs ../first --ckpt-dirs=../second')
+        _make_environment(webui / 'venv', 'posix')
+        install = self._only_install(self._detect(roots=[webui]))
+        self.assertEqual(self._codes(install), {FindingCode.NO_MODELS})
+        searched = install.findings[0].details['searched'].split(os.pathsep)
+        self.assertEqual([Path(folder).name for folder in searched], ['Stable-diffusion', 'first', 'second'])
+        _write(self.root / 'second' / 'model.safetensors')
+        self.assertEqual(self._codes(self._only_install(self._detect(roots=[webui]))), set())
+
     def test_no_models(self) -> None:
         """A ComfyUI install with no checkpoint is a warning; models deeper than the search depth don't count."""
         comfyui = _make_comfyui(self.root / 'ComfyUI', models=False)
