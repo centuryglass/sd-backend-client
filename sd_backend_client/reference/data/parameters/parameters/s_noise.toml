@@ -1,9 +1,24 @@
 id = "s_noise"
 label = "Sigma Noise"
-research_status = "stub"
+summary = "Scales the random noise a sampler adds as it works; slightly above 1 can bring back lost detail."
+description = """Leave it at 1 unless you are tuning a sampler that adds noise. A value just over 1 can offset the detail that added \
+noise wears away, and small changes are enough. It does nothing with a sampler that adds no noise. With Euler, Heun \
+and DPM2 that means it works only while sigma churn is above 0. Each sampler's own description says whether it uses \
+a noise scale."""
+how_it_works = """Samplers that add noise mid-way plan on the model removing a matching amount. In practice models tend to remove \
+slightly too much, so the picture gets smoother than it should. Making the added noise a touch stronger than planned \
+makes up for part of that. The setting multiplies the added noise and leaves the starting noise alone."""
+sources = ["edm_paper", "kdiff_sampling", "a1111_samplers_kdiffusion", "a1111_samplers_common", "a1111_shared_options", "forge_samplers_kdiffusion", "neo_samplers_kdiffusion", "reforge_samplers_kdiffusion"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["eta", "s_churn", "sampler"]
 
 [names]
 library = ["DiffusionRequestBody.s_noise"]
 webui = ["s_noise"]
+
+[[usage.notes]]
+id = "not_euler_a"
+text = "Euler a ignores it on A1111 and Forge."
+backends = ["a1111", "forge"]

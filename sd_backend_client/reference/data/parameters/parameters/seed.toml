@@ -13,7 +13,7 @@ sources = ["a1111_rng", "a1111_processing", "a1111_shared_options", "neo_shared_
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
-related = ["batch_count", "batch_size", "image_size", "variation_seed"]
+related = ["batch_count", "batch_size", "image_size", "seed_resize", "variation_seed", "variation_strength"]
 
 [names]
 library = ["DiffusionParams.seed"]

@@ -1,9 +1,23 @@
 id = "eta"
 label = "Eta"
-research_status = "stub"
+summary = "How much fresh noise the sampler adds at each step; 0 adds none, so results settle as steps rise."
+description = """It matters only for samplers that add noise as they go, such as Euler a, the SDE samplers and DDIM. Leave it alone \
+to get each sampler's usual behavior. Lower it for steadier results that change less with the step count, and set it \
+to 0 to turn the added noise off, which makes Euler a behave like Euler. Samplers that add no noise ignore it. Each \
+sampler's own description says how it uses eta."""
+how_it_works = """Some samplers remove a little more noise than a step calls for, then add fresh random noise to get back to the \
+planned level. Eta scales how much is swapped this way. At 0 each step only removes noise, so the starting seed \
+settles the result. At higher values each step brings in new randomness, which keeps altering the picture."""
+sources = ["ddim_paper", "kdiff_sampling", "a1111_samplers_common", "a1111_samplers_timesteps", "a1111_shared_options", "forge_samplers_common", "neo_samplers_common", "reforge_samplers_common"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["s_noise", "sampler"]
 
 [names]
 library = ["DiffusionRequestBody.eta"]
 webui = ["eta"]
+
+[[usage.notes]]
+id = "ddim_default"
+text = "DDIM normally runs at 0 and the other samplers at 1, so the same value can change one and leave the other as it was."

@@ -1,8 +1,19 @@
 id = "s_churn"
 label = "Sigma Churn"
-research_status = "stub"
+summary = "Adds extra noise back at each step with Euler, Heun and DPM2, which otherwise add none; 0 is off."
+description = """Leave it at 0 for ordinary work. Raising it lets these samplers correct mistakes from earlier steps, but too much \
+slowly wipes out detail and can oversaturate colors. The amount is shared out over the steps, so a higher step count \
+needs a higher value for the same effect. It stops growing at about 0.4 times the step count, or 8 at 20 steps. \
+Other samplers mostly ignore it. For a sampler that adds noise by design, try Euler a or an SDE sampler."""
+how_it_works = """Before each step, the sampler adds a little random noise to the picture, raising its noise level slightly. It then \
+removes that noise along with the amount the step was due to remove. This cycle gives the model another chance to \
+fix errors left by earlier steps. Real models remove slightly too much noise each time, which is why detail fades \
+when the cycle is overdone."""
+sources = ["edm_paper", "kdiff_sampling", "a1111_samplers_kdiffusion", "a1111_samplers_common", "a1111_shared_options", "forge_samplers_kdiffusion", "neo_samplers_kdiffusion", "reforge_samplers_kdiffusion"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["s_noise", "s_tmin_tmax", "sampler", "steps"]
 
 [names]
 library = ["DiffusionRequestBody.s_churn"]

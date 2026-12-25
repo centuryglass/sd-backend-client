@@ -1,9 +1,18 @@
 id = "variation_seed"
 label = "Variation Seed"
-research_status = "stub"
+summary = "A second seed whose noise is blended into the main seed's, to get variations on one image."
+description = """Use it when you like an image and want others close to it. Keep the main seed fixed, set a low variation strength \
+and try different variation seeds: each one nudges the picture in its own direction. A random variation seed is fine \
+while exploring. Keep the number of one you like, since you need both seeds and the strength to make that image \
+again. It does nothing while variation strength is 0."""
+how_it_works = """Each seed produces its own pattern of starting noise. The server makes one pattern from the main seed and one from \
+the variation seed, then mixes them in the proportion variation strength sets. Images begin to take shape from that \
+noise, so noise that is mostly the main seed's leads to a picture much like the original."""
+sources = ["a1111_wiki_features", "a1111_readme", "a1111_rng", "a1111_processing", "forge_processing", "neo_processing", "reforge_processing"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
-related = ["seed"]
+related = ["seed", "variation_strength"]
 
 [names]
 library = ["DiffusionRequestBody.subseed"]

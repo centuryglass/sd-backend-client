@@ -1,9 +1,24 @@
 id = "restore_faces"
 label = "Restore Faces"
-research_status = "stub"
+summary = "Repairs faces in the finished image with a separate face restoration model."
+description = """Turn it on when faces come out smeared or distorted. It suits realistic pictures, since its models learned from \
+photos of real people. It can change a person's features, so compare with it off. Side views are harder for it than \
+faces seen from the front. The server's settings choose between two models, CodeFormer and GFPGAN, and set how \
+strongly CodeFormer acts."""
+how_it_works = """After the image is finished, a detector finds each face, crops it out and scales it to a fixed size. The restoration \
+model redraws it, using what it has learned about how real faces look to fill in detail that is missing or damaged. \
+The new face is then scaled back and pasted into the picture. The prompt plays no part, and nothing outside the \
+faces is redrawn."""
+sources = ["a1111_wiki_features", "codeformer_paper", "gfpgan_paper", "ffhq_dataset", "a1111_face_restoration_utils", "a1111_codeformer_model", "a1111_processing", "a1111_shared_options", "forge_processing", "neo_processing", "reforge_processing"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
 
 [names]
 library = ["DiffusionRequestBody.restore_faces"]
 webui = ["restore_faces"]
+
+[[usage.notes]]
+id = "inpaint_masked_only"
+text = "Only the masked area is kept, so faces outside the mask stay as they were."
+contexts = ["inpaint"]

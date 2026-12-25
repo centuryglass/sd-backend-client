@@ -1,8 +1,19 @@
 id = "seed_resize"
 label = "Resize Seed From"
-research_status = "stub"
+summary = "The size an image was first made at, so its seed gives a similar picture at a new size."
+description = """Changing the image size normally changes the whole picture, even with the same seed. To keep the composition, enter \
+the original width and height here and set the new size as the image size. It suits modest changes, such as making a \
+square picture a little wider. Expect a similar image and not an identical one. Both sides must be set, or it does \
+nothing. For a much larger version of the same picture, use hires fix or an upscaler."""
+how_it_works = """Starting noise is laid out to fit the image size, so a new size scrambles the pattern a seed produces. With this \
+set, the server makes the noise at the original size and places it in the center of the new canvas. Any space around \
+it is filled with fresh noise from the same seed, and anything that doesn't fit is cut off. The middle of the \
+picture then starts from the same noise as before."""
+sources = ["a1111_readme", "a1111_rng", "forge_rng", "neo_rng", "reforge_rng", "scalecrafter_paper"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["image_size", "seed"]
 
 [names]
 library = ["DiffusionRequestBody.seed_resize_from_w", "DiffusionRequestBody.seed_resize_from_h"]

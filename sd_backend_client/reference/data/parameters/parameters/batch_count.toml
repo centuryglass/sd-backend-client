@@ -13,7 +13,7 @@ sources = ["a1111_processing"]
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
-related = ["batch_size", "seed"]
+related = ["batch_size", "seed", "variation_strength"]
 
 [names]
 library = ["DiffusionRequestBody.n_iter"]

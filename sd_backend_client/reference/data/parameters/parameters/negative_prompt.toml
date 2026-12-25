@@ -14,7 +14,7 @@ sources = ["a1111_wiki_negative_prompt", "cfg_paper", "negative_prompt_paper", "
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint", "upscale"]
 backends = ["webui", "comfyui"]
-related = ["cfg_scale", "hr_prompt", "prompt", "styles"]
+related = ["cfg_scale", "hr_prompt", "prompt", "s_min_uncond", "styles"]
 
 [names]
 library = ["DiffusionParams.negative_prompt"]

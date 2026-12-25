@@ -1,9 +1,26 @@
 id = "variation_strength"
 label = "Variation Strength"
-research_status = "stub"
+summary = "How far the image moves from the main seed's result toward the variation seed's; 0 turns variations off."
+description = """Start low for small changes to an image you like, and raise it until the variations differ as much as you want. At 0 \
+you get the main seed's image, and at 1 the variation seed's. In between, the picture shares features of both. You \
+can also keep both seeds fixed and step the strength up gradually, to move from one image toward the other."""
+how_it_works = """The starting noise is a blend of two patterns, one from each seed, and this sets the proportions. Plain averaging \
+would weaken the noise, and the model expects noise of a certain strength. The server instead rotates from one \
+pattern toward the other, which keeps the strength about the same at every point in between."""
+sources = ["a1111_wiki_features", "a1111_rng", "a1111_processing", "forge_processing", "neo_processing", "reforge_processing"]
+research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui"]
+related = ["batch_count", "batch_size", "seed", "variation_seed"]
 
 [names]
 library = ["DiffusionRequestBody.subseed_strength"]
 webui = ["subseed_strength"]
+
+[[usage.notes]]
+id = "batch_shares_main_seed"
+text = "Above 0, every image in a job uses the same main seed and its own variation seed, so a batch gives several variations on one picture."
+
+[[usage.notes]]
+id = "ancestral_differs"
+text = "Samplers that add noise at each step, such as Euler a, still draw it from the main seed, so 1 doesn't quite match the variation seed's own image."

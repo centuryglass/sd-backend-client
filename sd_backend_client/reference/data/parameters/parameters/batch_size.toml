@@ -13,7 +13,7 @@ sources = ["a1111_processing", "a1111_rng", "comfyui_nodes", "comfyui_sample", "
 research_status = "verified"
 applies_to = ["txt2img", "img2img", "inpaint"]
 backends = ["webui", "comfyui"]
-related = ["batch_count", "image_size", "seed"]
+related = ["batch_count", "image_size", "seed", "variation_strength"]
 
 [names]
 library = ["DiffusionParams.batch_size"]
