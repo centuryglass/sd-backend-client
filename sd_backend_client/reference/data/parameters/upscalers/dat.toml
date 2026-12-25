@@ -1,0 +1,35 @@
+id = "dat"
+label = "DAT"
+summary = "Enlarges clean images faithfully, with a soft look and little invented texture."
+description = """Pick it for a clean, sharp source that you want enlarged without a change of character. Its results are softer than \
+the sharpest upscalers give, since it isn't pushed to invent texture. It isn't made to repair noise, blur or JPEG \
+damage, so use Real-ESRGAN or SwinIR for those. Choose the variant nearest to the size you want, since the server \
+resizes the result to fit."""
+how_it_works = """DAT, short for Dual Aggregation Transformer, uses attention to decide which parts of its information matter to each \
+other. It alternates between two views: how places in the picture relate, and how the kinds of features it has found \
+relate. It was trained on neatly shrunken images and scored on how closely each pixel matched the original, which \
+favors accuracy over added texture."""
+sources = ["a1111_upscaler", "dat_paper", "dat_readme", "a1111_dat", "ipentec_upscaler_comparison", "esrgan_paper"]
+research_status = "verified"
+backends = ["a1111", "forge", "reforge"]
+
+[[variants]]
+id = "x2"
+label = "DAT x2"
+summary = "Trained to enlarge to twice the size."
+names = ["DAT x2", "DAT_x2"]
+scale = 2
+
+[[variants]]
+id = "x3"
+label = "DAT x3"
+summary = "Trained to enlarge to three times the size."
+names = ["DAT x3", "DAT_x3"]
+scale = 3
+
+[[variants]]
+id = "x4"
+label = "DAT x4"
+summary = "Trained to enlarge to four times the size."
+names = ["DAT x4", "DAT_x4"]
+scale = 4

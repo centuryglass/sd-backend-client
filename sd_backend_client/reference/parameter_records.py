@@ -1,9 +1,12 @@
-"""Schema for the generation parameter reference records bundled in `sd_backend_client/reference/data/parameters/`.
+"""Schema for the parameter and upscaler reference records bundled in `sd_backend_client/reference/data/parameters/`.
 
-A record describes one backend-neutral concept, such as CFG scale or mask blur, for artists and app users, and names
-the library fields and backend inputs that carry it. Records hold no types, defaults or ranges: each field's
-`Field(...)` is their single source. The checks that span records live in `scripts/parameter_data.py`, and the
-dataset's writing rules in its README.
+A parameter record describes one backend-neutral concept, such as CFG scale or mask blur, for artists and app users, and
+names the library fields and backend inputs that carry it. It holds no types, defaults or ranges: each field's
+`Field(...)` is their single source.
+
+An upscaler record describes one architecture behind the names a WebUI server lists as upscalers.
+
+The checks that span records live in `scripts/parameter_data.py`, and the dataset's writing rules in its README.
 """
 from typing import Annotated, ClassVar, Literal, Optional, TypeAlias
 
@@ -102,4 +105,48 @@ class ParameterRecord(TextRecord):
             missing = [str(value.value) for value in self.values if not value.summary]
             if missing:
                 raise ValueError(f'a {self.research_status} record needs a summary on values {", ".join(missing)}')
+        return self
+
+
+class UpscalerVariant(StrictModel):
+    """One trained model or method of an upscaler family, which a server lists as its own choice."""
+    TRANSLATION_KEY: ClassVar[Optional[str]] = 'id'
+
+    id: RecordId
+    """The variant's id within its record."""
+    label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
+    """Short title-case name for UI use, with no trailing period."""
+    summary: TranslatableText = Field(min_length=1, max_length=SUMMARY_MAX_CHARS)
+    """One plain sentence on what sets the variant apart, suited to a tooltip."""
+    names: tuple[str, ...] = Field(min_length=1)
+    """Every name a WebUI server lists it under: the built-in one first, then the names its downloaded file gets."""
+    scale: Optional[int] = Field(None, ge=1)
+    """How many times larger the model's own output is, 1 for one that only cleans up, or None for any size.
+
+    The `scale` a server reports can differ: WebUI gives 4 for every variant with no better value.
+    """
+
+    @field_validator('label', 'summary')
+    @classmethod
+    def _single_line(cls, value: str) -> str:
+        return check_single_line(value)
+
+
+class UpscalerRecord(TextRecord):
+    """One upscaler architecture: what it is good for and how it works, with each variant WebUI servers offer."""
+    backends: tuple[ServerScope, ...] = Field(min_length=1)
+    """Servers whose own code offers it. `webui` stands for every WebUI fork."""
+    variants: tuple[UpscalerVariant, ...] = Field(min_length=1)
+    """Each choice of this architecture the servers offer."""
+    usage: ParameterUsage = ParameterUsage()
+    """Situational advice."""
+
+    @model_validator(mode='after')
+    def _unique_keys(self) -> 'UpscalerRecord':
+        for field_name, keys in (('variants', [variant.id for variant in self.variants]),
+                                 ('variants.names', [name for variant in self.variants for name in variant.names]),
+                                 ('usage.notes', [note.id for note in self.usage.notes])):
+            duplicates = sorted({key for key in keys if keys.count(key) > 1})
+            if duplicates:
+                raise ValueError(f'{field_name} repeats {", ".join(duplicates)}')
         return self

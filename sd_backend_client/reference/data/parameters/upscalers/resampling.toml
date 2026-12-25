@@ -1,0 +1,24 @@
+id = "resampling"
+label = "Simple Resizing"
+summary = "Plain resizing with no AI model: it stays true to the picture but adds no new detail."
+description = """Pick one when you want the picture enlarged without anything being invented or cleaned up. Lanczos gives a smooth \
+result, with softer outlines than the AI upscalers. Nearest leaves the pixels visible as hard-edged blocks. Either \
+can also come before a Stable Diffusion pass that redraws the detail."""
+how_it_works = """Each new pixel is worked out directly from the original ones, with no training involved. Nearest copies the closest \
+original pixel and ignores the rest. Lanczos blends many surrounding pixels, giving each its own weight. Both reach \
+any size in one step."""
+sources = ["pillow_filters", "a1111_upscaler", "ipentec_upscaler_comparison"]
+research_status = "verified"
+backends = ["webui"]
+
+[[variants]]
+id = "lanczos"
+label = "Lanczos"
+summary = "Blends nearby pixels for a smooth enlargement."
+names = ["Lanczos"]
+
+[[variants]]
+id = "nearest"
+label = "Nearest"
+summary = "Copies the closest pixel, so edges stay hard and blocky."
+names = ["Nearest"]

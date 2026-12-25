@@ -1,0 +1,25 @@
+id = "ldsr"
+label = "LDSR"
+summary = "Redraws the picture at 4x with a diffusion model; detailed but very slow."
+description = """Try it on photos when time doesn't matter. It invents believable fine detail, but can also add random noise. It takes \
+100 steps by default, where other upscalers need a single pass, so expect a long wait. Lower the LDSR steps in the \
+server's settings to speed it up."""
+how_it_works = """LDSR stands for latent diffusion super-resolution, and it works much like Stable Diffusion. It starts from random \
+noise in a compressed form of the picture and removes it step by step, guided by the small image in place of a text \
+prompt. The result is then decoded to full size. It was trained on images with varied artificial damage, including \
+blur, noise and JPEG compression."""
+sources = ["ldm_paper", "a1111_ldsr", "a1111_ldsr_arch", "ldm_notebook_helpers", "rundiffusion_upscaling"]
+research_status = "verified"
+backends = ["a1111"]
+
+[[variants]]
+id = "x4"
+label = "LDSR"
+summary = "The general-purpose 4x model."
+names = ["LDSR"]
+scale = 4
+
+[[usage.notes]]
+id = "shrinks_first"
+text = "It always enlarges four times, so for a smaller increase the server shrinks your image first. At 2x it starts from a half-size copy, which loses fine detail."
+backends = ["a1111"]

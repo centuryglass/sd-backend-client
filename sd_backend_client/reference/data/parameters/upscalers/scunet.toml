@@ -1,0 +1,31 @@
+id = "scunet"
+label = "ScuNET"
+summary = "Removes noise and grain, then resizes the picture the ordinary way."
+description = """Choose it for a grainy or noisy picture. It cleans the image but doesn't add detail while enlarging, so the result is \
+smooth, with softer outlines than ESRGAN or SwinIR give. Some pictures come out looking blurry."""
+how_it_works = """ScuNET is a denoiser, not an upscaler. It was trained to turn noisy pictures into clean ones of the same size, using \
+many kinds of artificial noise, including camera sensor noise and JPEG compression. It mixes small filters, which \
+handle local detail, with attention, which compares wider areas. The server runs it at the original size and then \
+enlarges the cleaned picture with Lanczos."""
+sources = ["scunet_paper", "scunet_readme", "a1111_scunet", "forge_scunet", "reforge_scunet", "a1111_upscaler", "ipentec_upscaler_comparison", "rundiffusion_upscaling"]
+research_status = "verified"
+backends = ["a1111", "forge", "reforge"]
+
+[[variants]]
+id = "gan"
+label = "ScuNET GAN"
+summary = "Trained to look good to the eye as well as to remove noise."
+names = ["ScuNET GAN", "ScuNET", "scunet_color_real_gan"]
+scale = 1
+
+[[variants]]
+id = "psnr"
+label = "ScuNET PSNR"
+summary = "Trained only to match the clean original as closely as possible."
+names = ["ScuNET PSNR", "scunet_color_real_psnr"]
+scale = 1
+
+[[usage.notes]]
+id = "psnr_loads_gan"
+text = "The built-in ScuNET PSNR choice loads the GAN model here, so both give the same result. To use the real one, put scunet_color_real_psnr.pth in the ScuNET models folder and pick it by file name."
+backends = ["a1111", "forge"]

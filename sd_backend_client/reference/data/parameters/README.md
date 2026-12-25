@@ -2,7 +2,8 @@
 
 A sourced reference for every generation parameter the library exposes: prompts, steps, CFG, denoising strength,
 mask settings, hires fix, Ultimate SD Upscale, ControlNet unit settings and the rest. It feeds UI text (labels,
-tooltips), usage guidance and the guide's parameter pages.
+tooltips), usage guidance and the guide's parameter pages. It also describes the upscalers WebUI servers offer by
+default (see "Upscalers").
 
 Nothing in the public API reads these records yet.
 
@@ -18,6 +19,7 @@ sd_backend_client/reference/data/parameters/
   README.md                # this file
   sources.toml             # every cited source, by id
   parameters/<id>.toml     # one record per parameter concept
+  upscalers/<id>.toml      # one record per upscaler architecture
   locales/<locale>/...     # translations of the files above
 ```
 
@@ -71,6 +73,21 @@ A parameter with a small fixed set of choices lists each in `values`, with a `la
 optional `description`. A value is keyed by what the library field holds: an enum member's name (`ORIGINAL`), or the
 literal string (`Half Tile`). For an enum or `Literal` field the check requires exactly its choices. A free-form field
 lists only the fixed options every server offers, such as the hires upscaler's latent modes.
+
+## Upscalers
+
+The upscaler parameters take a name from the server's own list. `upscalers/` describes what those names stand for.
+
+- **One record covers one architecture,** with each model or method a server offers as a `variants` entry. The plain
+  resizing methods share the `resampling` record.
+- **A variant's `names` are the names WebUI servers list for it.** A server can rename an upscaler once it has
+  downloaded the file: `SwinIR 4x` becomes `SwinIR_4x`. Both names go in the list.
+- **`backends` names the servers whose code offers the architecture.** A server's list can be shorter, depending on its
+  settings and version.
+- **ComfyUI's upscale models aren't matched to records.** They are files the user installed, and a file name doesn't
+  reliably say which architecture is inside.
+- **Every upscaler in the recorded WebUI fixtures needs a record past `stub`.** `tests/unit/test_parameter_data.py`
+  checks it.
 
 ## Related parameters
 
