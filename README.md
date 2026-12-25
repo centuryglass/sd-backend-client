@@ -280,6 +280,11 @@ params = DiffusionParams(sd_model_name=checkpoints[0], sampler='dpmpp_2m', sched
 Sampler and scheduler names are ComfyUI's (`'euler_ancestral'`, `'dpmpp_2m'`, `'karras'`) on both backends; WebUI
 names such as `'Euler a'` are also accepted.
 
+Each sampler and scheduler option has a one-sentence `description` of when to pick it, from the package's sourced
+reference. [`find_sampler`](https://centuryglass.github.io/sd-backend-client/reference/sampling-reference/#sd_backend_client.find_sampler) and
+[`find_scheduler`](https://centuryglass.github.io/sd-backend-client/reference/sampling-reference/#sd_backend_client.find_scheduler)
+return the whole record for a name: tier, tags, family, usage guidance and settings.
+
 ## Backend-specific parameters
 
 [`DiffusionParams`](https://centuryglass.github.io/sd-backend-client/reference/parameters/#sd_backend_client.DiffusionParams) holds the parameters both backends support. Each backend has a subclass with extra fields, and the

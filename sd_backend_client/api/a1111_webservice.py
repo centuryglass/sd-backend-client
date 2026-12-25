@@ -26,6 +26,7 @@ from sd_backend_client.api.shared_data.controlnet.controlnet_unit import Control
 from sd_backend_client.api.shared_data.diffusion_params import DiffusionParams
 from sd_backend_client.api.shared_data.generation_handle import GenerationHandle
 from sd_backend_client.api.shared_data.parameter_def import ParameterDef
+from sd_backend_client.api.shared_data.sampler_descriptions import describe_sampler, describe_scheduler
 from sd_backend_client.api.shared_data.sampler_names import comfyui_sampler_name, comfyui_scheduler_name
 from sd_backend_client.api.webservice import WebService, DEFAULT_REQUEST_TIMEOUT
 from sd_backend_client.api.webui.controlnet_webui_constants import (ControlNetModelResponse, ControlNetModuleResponse,
@@ -796,7 +797,8 @@ class A1111Webservice(WebService, Backend):
 
     def list_samplers(self) -> list[BackendOption]:
         """List samplers by shared name, implementing `Backend.list_samplers`. `display_name` is the WebUI name."""
-        return [BackendOption(name=comfyui_sampler_name(sampler.name), display_name=sampler.name)
+        return [BackendOption(name=comfyui_sampler_name(sampler.name), display_name=sampler.name,
+                              description=describe_sampler(sampler.name, self.kind))
                 for sampler in self.get_samplers()]
 
     def list_schedulers(self) -> list[BackendOption]:
@@ -807,7 +809,8 @@ class A1111Webservice(WebService, Backend):
         schedulers = self._get_if_present(A1111Webservice.Endpoints.SCHEDULERS)
         if schedulers is None:
             return []
-        return [BackendOption(name=comfyui_scheduler_name(scheduler['name']), display_name=scheduler.get('label'))
+        return [BackendOption(name=comfyui_scheduler_name(scheduler['name']), display_name=scheduler.get('label'),
+                              description=describe_scheduler(scheduler['name'], self.kind))
                 for scheduler in schedulers]
 
     def list_upscalers(self) -> list[BackendOption]:

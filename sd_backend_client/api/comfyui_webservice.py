@@ -48,6 +48,7 @@ from sd_backend_client.api.shared_data.controlnet.controlnet_unit import Control
 from sd_backend_client.api.shared_data.diffusion_params import DiffusionParams
 from sd_backend_client.api.shared_data.generation_handle import GenerationHandle
 from sd_backend_client.api.shared_data.parameter_def import ParameterDef
+from sd_backend_client.api.shared_data.sampler_descriptions import describe_sampler, describe_scheduler
 from sd_backend_client.api.shared_data.sampler_names import SAMPLER_WEBUI_NAMES
 from sd_backend_client.api.webservice import WebService, MULTIPART_FORM_DATA_TYPE, DEFAULT_REQUEST_TIMEOUT
 from sd_backend_client.errors import BackendConnectionError, BackendTimeoutError, ServerError, \
@@ -318,12 +319,14 @@ class ComfyUiWebservice(WebService, Backend):
 
     def list_samplers(self) -> list[BackendOption]:
         """List KSampler's samplers, implementing `Backend.list_samplers`. `display_name` is the WebUI name, if any."""
-        return [BackendOption(name=name, display_name=SAMPLER_WEBUI_NAMES.get(name))
+        return [BackendOption(name=name, display_name=SAMPLER_WEBUI_NAMES.get(name),
+                              description=describe_sampler(name, self.kind))
                 for name in self.get_sampler_names()]
 
     def list_schedulers(self) -> list[BackendOption]:
         """List KSampler's schedulers, implementing `Backend.list_schedulers`."""
-        return [BackendOption(name=name) for name in self.get_scheduler_names()]
+        return [BackendOption(name=name, description=describe_scheduler(name, self.kind))
+                for name in self.get_scheduler_names()]
 
     def list_upscalers(self) -> list[BackendOption]:
         """List upscaling models by file name, implementing `Backend.list_upscalers`."""

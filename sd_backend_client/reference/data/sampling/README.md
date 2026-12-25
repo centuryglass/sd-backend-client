@@ -4,8 +4,8 @@ A sourced reference for every sampler and scheduler the supported backends list.
 tooltips), the tags and categories a client groups choices by, and usage guidance a client can act on: which model a
 sampler needs, which settings it ignores, and what step and CFG ranges it wants.
 
-Nothing in the public API reads these records yet;
-[#204](https://github.com/centuryglass/sd-backend-client/issues/204) adds the lookups.
+The records ship in the wheel, and the package's public lookups (`find_sampler`, `find_scheduler`) match them to
+backend names. `Backend.list_samplers` and `Backend.list_schedulers` fill each option's `description` from `summary`.
 
 This dataset follows the [ControlNet records' README](../controlnet/README.md) wherever this file is silent: its
 [Text tiers](../controlnet/README.md#text-tiers), [Writing rules](../controlnet/README.md#writing-rules),

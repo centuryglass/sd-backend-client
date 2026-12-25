@@ -28,6 +28,13 @@ class BackendOption(BaseModel):
     display_name: Optional[str] = None
     """A label the server gives the option, or None when it gives none and `name` is the label."""
 
+    description: str = ''
+    """One plain sentence on what the option is for, suited to a tooltip, or '' when the library has none.
+
+    Set on samplers and schedulers, from the `summary` that `find_sampler` or `find_scheduler` returns. A name with no
+    record, such as one a custom node adds, has none.
+    """
+
 
 class BackendCapabilities(BaseModel):
     """Optional features a server has, so callers can check before submitting a job that needs one."""
