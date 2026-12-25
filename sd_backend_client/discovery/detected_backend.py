@@ -40,19 +40,39 @@ class FindingSeverity(Enum):
 
 
 class FindingCode(Enum):
-    """What a finding reports. `Finding.severity` gives each code's severity."""
+    """What a finding reports. `Finding.severity` gives each code's severity.
+
+    Each code lists the keys it sets in `Finding.details`. A server linked to an install keeps its own findings, so
+    the same code can appear on both.
+    """
     ENTRY_POINT_MISSING = 'entry_point_missing'
+    """The install has no `main.py` or `launch.py`. Details: `path`, where it was expected."""
     INTERPRETER_MISSING = 'interpreter_missing'
+    """The install's Python environment holds no interpreter. Details: `environment`, its folder."""
     BASE_PYTHON_MISSING = 'base_python_missing'
+    """The Python that the install's environment was made from is gone. Details: `home`, the folder it was in."""
     TORCH_MISSING = 'torch_missing'
+    """The install's environment has no torch. Details: `environment`, the folder searched."""
     INSTALL_INCOMPLETE = 'install_incomplete'
+    """The install's owner recorded that installing it didn't finish. Details: `path`, the file that says so."""
     API_DISABLED = 'api_disabled'
+    """An install's launch arguments lack `--api`, or a server answered as neither backend. Details: `arguments` on an
+    install, `url` on a server."""
     NO_MODELS = 'no_models'
+    """There is no checkpoint or diffusion model to generate with. Details: on an install, `searched`, the folders
+    searched, joined with `os.pathsep`. On a server, `url`: the server lists no checkpoints and, on ComfyUI, no
+    diffusion models."""
     PYTHON_VERSION_MISMATCH = 'python_version_mismatch'
+    """The install's Python isn't a version it supports. Details: `version` and `expected`."""
     CPU_ONLY_TORCH = 'cpu_only_torch'
+    """Torch can't use a GPU. Details: `torch_version`, and on a server also `url`. Only a ComfyUI server reports it,
+    when every device it lists is a CPU. One with a GPU build of torch that was started with `--cpu` doesn't get it."""
     INTERPRETER_UNKNOWN = 'interpreter_unknown'
+    """No Python environment was found for the install. No details."""
     API_FLAG_UNKNOWN = 'api_flag_unknown'
+    """A WebUI install's launch arguments weren't found, so it may lack `--api`. No details."""
     AUTH_REQUIRED = 'auth_required'
+    """The server needs a login. Details: `url`."""
 
 
 FINDING_SEVERITY: dict[FindingCode, FindingSeverity] = {
@@ -108,7 +128,11 @@ class DetectedServer:
     install_path: Path, optional
         The folder holding the `main.py` in `argv`, when that path is absolute.
     findings: list[Finding]
-        Evidence about the server, such as `AUTH_REQUIRED` or `API_DISABLED`.
+        Evidence about the server, such as `AUTH_REQUIRED`, `API_DISABLED` or `NO_MODELS`.
+    pytorch_version: str, optional
+        The version of torch a ComfyUI server runs on, from `/system_stats`.
+    python_version: str, optional
+        A ComfyUI server's `sys.version`, from `/system_stats`. It holds build details after the version number.
     """
     url: str
     kind: Optional[BackendKind]
@@ -116,6 +140,8 @@ class DetectedServer:
     argv: list[str] = field(default_factory=list)
     install_path: Optional[Path] = None
     findings: list[Finding] = field(default_factory=list)
+    pytorch_version: Optional[str] = None
+    python_version: Optional[str] = None
 
 
 @dataclass
@@ -153,6 +179,8 @@ class DetectedInstall:
         Evidence about whether the install works.
     server: DetectedServer, optional
         The running server linked to this install, when `detect` could tell which install it runs from.
+        Its `kind` is None when its API is disabled or needs a login. Such a server is linked to a WebUI install by its
+        port, when the install's launch arguments explain the finding.
     """
     kind: BackendKind
     owner: InstallOwner
