@@ -33,8 +33,23 @@ print([reference.tags[tag].label for tag in sampler.tags])               # ['Sto
 schedulers = [pairing.scheduler for pairing in reference.pairings.values() if pairing.sampler == 'dpmpp_2m']
 ```
 
-A record's values and `tags` are its own, before any `overrides`: `SamplerRecord.overrides` lists the values that differ
-by backend or model.
+## What a sampler does on your server
+
+A record's values and `tags` are its own, before any `overrides` for a backend or model. `resolve_sampler` applies them
+for the connected backend, so a client can disable a control the sampler ignores or offer the range it needs:
+
+```python
+from sd_backend_client import resolve_sampler
+
+sampler = resolve_sampler('dpm_adaptive', backend.kind, base_model='sd15', model_kinds=())
+if 'steps' in sampler.ignores:
+    print('The step count has no effect')
+```
+
+The WebUI API doesn't say which fork is serving it, and the forks differ. A value that depends on the fork, or on a
+model you didn't describe, is `None` and named in `ResolvedSampler.varies`.
+
+## Research status
 
 A record's `research_status` is `verified` when every claim is sourced, or `drafted` while `open_questions` remain.
 The text is English only. A field typed `RecordId` or `TranslatableText` holds a plain `str`.
@@ -44,6 +59,12 @@ The text is English only. A field typed `RecordId` or `TranslatableText` holds a
 ::: sd_backend_client.find_sampler
 
 ::: sd_backend_client.find_scheduler
+
+::: sd_backend_client.resolve_sampler
+
+::: sd_backend_client.ResolvedSampler
+
+::: sd_backend_client.ResolvedSetting
 
 ::: sd_backend_client.sampling_reference
 
