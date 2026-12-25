@@ -179,6 +179,8 @@ class DetectedInstall:
         Evidence about whether the install works.
     server: DetectedServer, optional
         The running server linked to this install, when `detect` could tell which install it runs from.
+        Its `kind` is None when its API is disabled or needs a login. Such a server is linked to a WebUI install by its
+        port, when the install's launch arguments explain the finding.
     """
     kind: BackendKind
     owner: InstallOwner

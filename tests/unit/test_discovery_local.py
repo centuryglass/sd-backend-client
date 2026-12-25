@@ -638,6 +638,50 @@ class BackendDetectorTest(unittest.TestCase):
         result = self._detect(connect=_servers({DEFAULT_WEBUI_URL: AuthError('login')}))
         self.assertEqual([finding.code for finding in result.servers[0].findings], [FindingCode.AUTH_REQUIRED])
 
+    def test_unknown_server_linked_to_webui(self) -> None:
+        """A server that couldn't be classified links to the WebUI on its port whose arguments explain why."""
+        for index, (error, args, code) in enumerate((
+                (UnexpectedResponseError('no api'), '--xformers', FindingCode.API_DISABLED),
+                (AuthError('login'), '--api --api-auth user:secret', FindingCode.AUTH_REQUIRED),
+                (AuthError('login'), '--api --api-auth=user:secret', FindingCode.AUTH_REQUIRED))):
+            with self.subTest(args=args):
+                webui = _make_webui(self.root / str(index), args=f'{args} --port 7861')
+                result = self._detect(roots=[webui], connect=_servers({'http://localhost:7861': error}))
+                server = self._only_install(result).server
+                assert server is not None
+                self.assertIsNone(server.kind)
+                self.assertEqual([finding.code for finding in server.findings], [code])
+                self.assertEqual(result.servers, [])
+
+    def test_unknown_server_unexplained_by_install(self) -> None:
+        """A server that couldn't be classified isn't linked when the install's arguments don't explain its finding."""
+        no_api, login = UnexpectedResponseError('no api'), AuthError('login')
+        for index, (url, error, args) in enumerate((
+                (DEFAULT_WEBUI_URL, no_api, '--api'),
+                (DEFAULT_WEBUI_URL, no_api, None),
+                (DEFAULT_WEBUI_URL, login, '--api'),
+                (DEFAULT_WEBUI_URL, login, '--xformers'),
+                (DEFAULT_WEBUI_URL, login, None),
+                (DEFAULT_COMFYUI_URL, no_api, '--xformers'),
+                ('http://192.168.1.5:7860', no_api, '--xformers'))):
+            with self.subTest(url=url, error=error, args=args):
+                webui = _make_webui(self.root / str(index), args=args)
+                result = self._detect(roots=[webui], connect=_servers({url: error}), extra_urls=[url])
+                self.assertIsNone(self._only_install(result).server)
+                self.assertEqual([server.url for server in result.servers], [url])
+
+    def test_unknown_server_ambiguous(self) -> None:
+        """A server that couldn't be classified isn't linked when two installs could own its port, even if only one
+        explains its finding."""
+        for index, other_args in enumerate(('--xformers', '--api', None)):
+            with self.subTest(other_args=other_args):
+                roots = [_make_webui(self.root / str(index) / 'one', args='--xformers'),
+                         _make_webui(self.root / str(index) / 'two', args=other_args)]
+                result = self._detect(roots=roots, connect=_servers({
+                    DEFAULT_WEBUI_URL: UnexpectedResponseError('no api')}))
+                self.assertEqual([install.server for install in result.installs], [None, None])
+                self.assertEqual([server.url for server in result.servers], [DEFAULT_WEBUI_URL])
+
     def _probe(self, answer: object) -> DetectedServer:
         """Return the one server found, with no installs on disk, when the default ComfyUI URL gives `answer`."""
         servers = self._detect(connect=_servers({DEFAULT_COMFYUI_URL: answer})).servers

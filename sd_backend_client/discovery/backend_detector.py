@@ -54,8 +54,9 @@ COMFYUI_MODEL_FOLDERS = ('models/checkpoints', 'models/diffusion_models', 'model
 COMFYUI_EXTRA_MODEL_KEYS = ('checkpoints', 'diffusion_models', 'unet')
 WEBUI_MODEL_FOLDER = 'models/Stable-diffusion'
 
+API_AUTH_ARG = '--api-auth'
 # WebUI arguments whose values are credentials. `DetectedInstall.launch_args` holds `REDACTED_VALUE` in their place.
-SECRET_ARGS = ('--gradio-auth', '--api-auth')
+SECRET_ARGS = ('--gradio-auth', API_AUTH_ARG)
 REDACTED_VALUE = '<redacted>'
 
 COMFYUI_LAST_USED_PATHS = ('user', 'output', 'temp')
@@ -855,6 +856,9 @@ def link_servers(installs: list[DetectedInstall], servers: list[DetectedServer])
     when ComfyUI was started from its own folder, matches every install whose entry point ends with it; if several
     match, it links to the one whose version is the server's, if exactly one is. A local WebUI server links when
     exactly one WebUI install can be using its port. An install whose launch arguments are unknown could use any port.
+
+    A server of unknown kind links by port in the same way, if the install's own launch arguments explain its finding
+    (see `_explains_finding`). Its `kind` stays None.
     """
     result = DetectionResult(installs=installs)
     for server in servers:
@@ -863,7 +867,10 @@ def link_servers(installs: list[DetectedInstall], servers: list[DetectedServer])
         elif server.kind == BackendKind.WEBUI:
             candidates = _webui_candidates(installs, server.url)
         else:
-            candidates = []
+            candidates = _webui_candidates(installs, server.url)
+            # Checked after counting every install that could own the port, so agreement never breaks a tie.
+            if len(candidates) != 1 or not _explains_finding(candidates[0], server):
+                candidates = []
         candidates = [install for install in candidates if install.server is None]
         if len(candidates) > 1 and server.kind == BackendKind.COMFYUI and server.version is not None:
             candidates = [install for install in candidates if install.version == server.version]
@@ -892,6 +899,19 @@ def _webui_candidates(installs: Sequence[DetectedInstall], url: str) -> list[Det
     port = parts.port or (443 if parts.scheme == 'https' else 80)
     return [install for install in installs if install.kind == BackendKind.WEBUI
             and (install.launch_args is None or (_install_port(install) or DEFAULT_WEBUI_PORT) == port)]
+
+
+def _explains_finding(install: DetectedInstall, server: DetectedServer) -> bool:
+    """Whether a WebUI install's launch arguments account for a server that `probe_server` couldn't classify.
+
+    That is `API_DISABLED` on both, or `--api-auth` in the arguments of a server with `AUTH_REQUIRED`. Another program
+    on the port, or a ComfyUI behind a proxy that needs a login, gets the same findings.
+    """
+    codes = {finding.code for finding in server.findings}
+    if FindingCode.API_DISABLED in codes:
+        return install.has_finding(FindingCode.API_DISABLED)
+    return FindingCode.AUTH_REQUIRED in codes and any(arg.partition('=')[0] == API_AUTH_ARG
+                                                      for arg in install.launch_args or [])
 
 
 # Helpers:
