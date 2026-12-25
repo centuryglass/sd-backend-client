@@ -10,7 +10,7 @@ from typing import Optional, Any, Callable, cast, TYPE_CHECKING
 from typing_extensions import TypedDict
 
 import requests  # type: ignore
-from PIL import Image  # type: ignore
+from PIL import Image, ImageChops  # type: ignore
 from requests import Response
 
 from sd_backend_client.api.shared_data.controlnet.controlnet_category_builder import ControlNetCategoryBuilder
@@ -69,21 +69,29 @@ CHECKPOINT_TITLE_HASH_PATTERN = r' \[[0-9a-fA-F]+\]$'
 def _crop_for_client_inpainting(body: DiffusionRequestBody) -> Optional[PasteBack]:
     """Replace `body`'s image and mask with their crop when `inpaint_crop_points` changes the crop the server would use.
 
-    The server flag is turned off, since the crop is already made. Returns what the results need to be pasted back
-    into the source, or None and `body` unchanged when the server can crop alone or the mask is empty.
+    The crop follows the server's order: invert the mask if `inpainting_mask_invert` is set, blur it, then find the
+    region. Both server flags are turned off, since those steps are already done. Returns what the results need to be
+    pasted back into the source, or None and `body` unchanged when the server can crop alone or the mask, after any
+    invert, is empty.
     """
     if not body.inpaint_full_res or not body.inpaint_crop_points or not body.init_images or body.mask is None:
         return None
     source = body.init_images[0]
-    blurred_mask = blur_mask(body.mask, *body.mask_blur_extents())
+    mask = mask_to_grayscale(body.mask)
+    if body.inpainting_mask_invert:
+        mask = ImageChops.invert(mask)
+    blurred_mask = blur_mask(mask, *body.mask_blur_extents())
     padding = body.inpaint_full_res_padding
     region = compute_crop_region(blurred_mask, INPAINT_FULL_RES_PADDING_DEFAULT if padding is None else padding,
                                  (body.width, body.height), body.inpaint_crop_points)
     if region is None:
         return None
     body.init_images = [source.crop(region)] + body.init_images[1:]
-    body.mask = mask_to_grayscale(body.mask).crop(region)  # The server blurs the crop's mask itself.
+    body.mask = mask.crop(region)  # The server blurs the crop's mask itself.
     body.inpaint_full_res = False
+    if body.inpainting_mask_invert:
+        body.inpainting_mask_invert = None  # Already inverted; the server would invert it back.
+    # The server composites each result inside the crop through the mask it is sent, so the whole crop is pasted.
     return PasteBack(source, Image.new('L', source.size, 255), region)
 
 
