@@ -5,7 +5,7 @@ from unittest.mock import patch
 import pytest
 from PIL import Image
 
-from sd_backend_client.api.a1111_webservice import _crop_for_client_inpainting
+from sd_backend_client.api.a1111_webservice import A1111Webservice, _crop_for_client_inpainting
 from sd_backend_client.api.comfyui.comfyui_types import ImageFileReference, QueueAdditionResponse
 from sd_backend_client.api.comfyui_webservice import ComfyUiWebservice
 from sd_backend_client.api.shared_data.diffusion_params import DiffusionParams
@@ -193,6 +193,86 @@ def test_webui_points_ignored_when_full_res_is_off():
     body = _body(inpaint_crop_points=[(20, 100)])
     assert _crop_for_client_inpainting(body) is None
     assert body.init_images[0].size == (200, 200)
+
+
+def _invert_body(invert: Optional[int], mask: Image.Image, **kwargs: Any) -> DiffusionRequestBody:
+    kwargs = {'mask_blur': 0, 'inpaint_crop_points': [(190, 190)], **kwargs}
+    return DiffusionRequestBody(width=512, height=512, init_images=[Image.new('RGBA', (512, 512), (200, 0, 0, 255))],
+                                mask=mask, inpaint_full_res=True, inpainting_mask_invert=invert, **kwargs)
+
+
+@pytest.mark.parametrize('invert', [None, 0])
+def test_webui_client_crop_without_invert_uses_the_painted_mask(invert):
+    """Without the invert flag, the crop surrounds the painted area and the flag is sent as the caller set it."""
+    mask = _mask((512, 512), (200, 200, 260, 260))
+    body = _invert_body(invert, mask)
+    paste_back = _crop_for_client_inpainting(body)
+    assert paste_back.region == (168, 168, 292, 292)
+    assert body.mask.tobytes() == mask.crop(paste_back.region).tobytes()
+    assert body.to_dict().get('inpainting_mask_invert') == invert
+
+
+def test_webui_client_crop_inverts_the_mask_before_cropping():
+    """An inverted mask crops around the area outside the painted one, and the invert flag isn't sent."""
+    body = _invert_body(1, _mask((512, 512), (200, 200, 260, 260)))
+    paste_back = _crop_for_client_inpainting(body)
+    assert paste_back.region == (0, 0, 512, 512)
+    assert body.mask.getpixel((230, 230)) == 0 and body.mask.getpixel((10, 10)) == 255
+    data = body.to_dict()
+    assert 'inpainting_mask_invert' not in data and data['inpaint_full_res'] is False
+
+
+def test_webui_client_crop_inverts_an_alpha_mask():
+    """A mask painted in the alpha channel is inverted by its alpha."""
+    mask = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
+    mask.paste((0, 0, 0, 255), (200, 200, 260, 260))
+    body = _invert_body(1, mask)
+    assert _crop_for_client_inpainting(body).region == (0, 0, 512, 512)
+    assert body.mask.getpixel((230, 230)) == 0 and body.mask.getpixel((10, 10)) == 255
+
+
+def test_webui_client_crop_blurs_the_inverted_mask():
+    """The blur grows the inverted mask, so the crop reaches further than it does without blur."""
+    mask = Image.new('L', (512, 512), 255)
+    mask.paste(0, (200, 200, 260, 260))
+    options: dict[str, Any] = {'inpaint_full_res_padding': 0, 'inpaint_crop_points': [(230, 230)]}
+    assert _crop_for_client_inpainting(_invert_body(1, mask, **options)).region == (200, 200, 260, 260)
+    left, top, right, bottom = _crop_for_client_inpainting(_invert_body(1, mask, mask_blur=4, **options)).region
+    assert left < 200 and top < 200 and right > 260 and bottom > 260
+
+
+def test_webui_client_crop_leaves_a_mask_that_inverts_to_empty_to_the_server():
+    """A fully painted, inverted mask selects nothing, so the body keeps its mask and flags."""
+    mask = Image.new('L', (512, 512), 255)
+    body = _invert_body(1, mask)
+    assert _crop_for_client_inpainting(body) is None
+    assert body.mask is mask and body.inpainting_mask_invert == 1 and body.inpaint_full_res is True
+
+
+def test_webui_server_crop_keeps_the_invert_flag():
+    """Without extra points the server inverts and crops, so the mask and flag are sent unchanged."""
+    mask = _mask((512, 512), (200, 200, 260, 260))
+    body = _invert_body(1, mask, inpaint_crop_points=None)
+    assert _crop_for_client_inpainting(body) is None
+    assert body.mask is mask and body.to_dict()['inpainting_mask_invert'] == 1
+
+
+def test_webui_submit_inpaint_with_invert_leaves_the_callers_body_unchanged():
+    """The submitted copy is cropped and inverted, results are pasted at its region, and the caller's body is kept."""
+    mask = Image.new('L', (512, 512), 255)
+    mask.paste(0, (200, 200, 260, 260))
+    body = _invert_body(1, mask, inpaint_full_res_padding=0, inpaint_crop_points=[(230, 230)])
+    source, original_mask, original_pixels = body.init_images[0], body.mask, mask.tobytes()
+    service = A1111Webservice('http://localhost:7860')
+    with patch.object(service, '_submit') as submit:
+        service.submit_inpaint(body)
+    _, _, sent, paste_back = submit.call_args.args
+    assert sent.mask.size == (60, 60) and sent.mask.getextrema() == (255, 255)
+    assert sent.inpainting_mask_invert is None
+    result = paste_back.apply(Image.new('RGBA', (512, 512), (0, 0, 200, 255)))
+    assert result.getpixel((230, 230)) == (0, 0, 200, 255) and result.getpixel((190, 190)) == (200, 0, 0, 255)
+    assert body.init_images[0] is source and body.mask is original_mask and mask.tobytes() == original_pixels
+    assert body.inpainting_mask_invert == 1 and body.inpaint_full_res is True
 
 
 @pytest.mark.parametrize('padding', [-1])
