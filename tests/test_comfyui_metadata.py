@@ -6,7 +6,10 @@ authentication, so there is no login/credentials story to test here.
 """
 import pytest
 
-from sd_backend_client.api.comfyui_webservice import ComfyModelType
+from sd_backend_client.api.comfyui.nodes.controlnet.set_union_controlnet_type_node import (
+    SetUnionControlNetTypeNode, UNION_TYPE_NAMES,
+)
+from sd_backend_client.api.comfyui_webservice import ComfyEndpoints, ComfyModelType
 from sd_backend_client.api.shared_data.controlnet.controlnet_preprocessor import PreprocessorParams
 
 pytestmark = pytest.mark.integration
@@ -78,6 +81,17 @@ def test_is_node_available(comfy_service):
     # KSampler is a core node; a made-up name should not be reported as available.
     assert comfy_service.is_node_available('KSampler') is True
     assert comfy_service.is_node_available('NotARealComfyNode_zzz') is False
+
+
+def test_union_control_type_names_exist(comfy_service):
+    """Every type name the workflow builder can send is an option of the server's `SetUnionControlNetType` node."""
+    node_name = SetUnionControlNetTypeNode.CLASS_TYPE
+    node_info = comfy_service.get(f'{ComfyEndpoints.OBJECT_INFO}/{node_name}').json()
+    assert node_name in node_info, f'the server has no {node_name} node'
+    type_input = node_info[node_name]['input']['required']['type']
+    # The options are the first element, or under `options` in the second for a node with a V3 schema.
+    options = type_input[0] if isinstance(type_input[0], list) else type_input[1]['options']
+    assert set(UNION_TYPE_NAMES.values()) <= set(options)
 
 
 def test_get_queue_info(comfy_service):

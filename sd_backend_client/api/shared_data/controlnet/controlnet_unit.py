@@ -39,6 +39,10 @@ class ControlNetUnit(BaseModel):
 
     None works only on WebUI, with a model-free preprocessor (see `ControlNetPreprocessor.model_free`). ComfyUI skips
     and logs a unit with no model.
+
+    On ComfyUI, xinsir's SDXL union models run as the control type `preprocessor` makes maps for. With no preprocessor,
+    or one that doesn't point to a single type the model has, no type is set. Union ProMax gives broken tile and inpaint
+    results in that case.
     """
 
     control_strength: float = Field(default=1.0, ge=0.0, le=2.0)

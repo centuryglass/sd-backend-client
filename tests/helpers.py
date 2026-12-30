@@ -31,6 +31,9 @@ MIN_UPSCALE_DETAIL_RATIO = 0.35
 PREFERRED_CHECKPOINTS = ('deliberate_v3', 'cyberrealistic', 'dreamshaper', 'v1-5', 'sd15', 'sd-v1')
 """Checkpoint name fragments `pick_test_checkpoint` prefers, in order. All are SD1.5 models."""
 
+SDXL_CHECKPOINTS = ('juggernautxl_v7', 'sd_xl_base')
+"""Checkpoint name fragments `pick_sdxl_checkpoint` accepts, in order."""
+
 _PREFERRED_UPSCALERS = ('ultrasharp', 'remacri', 'r-esrgan 4x+', 'esrgan_4x', 'dat x4', 'superscale')
 _RESAMPLER_UPSCALERS = ('none', 'lanczos', 'nearest')
 
@@ -50,6 +53,18 @@ def pick_test_checkpoint(names: Iterable[str]) -> Optional[str]:
     if usable:
         return usable[0]
     return names[0] if names else None
+
+
+def pick_inpainting_checkpoint(names: Iterable[str]) -> Optional[str]:
+    """The inpainting version of the first `PREFERRED_CHECKPOINTS` match, or None if there is none."""
+    inpainting = [name for name in names if 'inpaint' in name.lower()]
+    return next((name for hint in PREFERRED_CHECKPOINTS for name in inpainting if hint in name.lower()), None)
+
+
+def pick_sdxl_checkpoint(names: Iterable[str]) -> Optional[str]:
+    """The first `SDXL_CHECKPOINTS` match, or None. Other names don't show reliably that a checkpoint is SDXL."""
+    names = list(names)
+    return next((name for hint in SDXL_CHECKPOINTS for name in names if hint in name.lower()), None)
 
 
 def pick_upscaler_model(names: Iterable[str]) -> Optional[str]:

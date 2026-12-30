@@ -15,6 +15,7 @@ from sd_backend_client import find_controlnet_model
 from sd_backend_client.api.comfyui.comfyui_diffusion_params import ComfyUIDiffusionParams
 from sd_backend_client.api.comfyui_webservice import AsyncTaskStatus, ComfyModelType, ComfyUiWebservice
 from sd_backend_client.api.shared_data.api_datatypes import DiffusionUpscalingParams
+from sd_backend_client.api.shared_data.controlnet.controlnet_union import UnionControlType, supported_union_types
 from sd_backend_client.api.shared_data.controlnet.controlnet_unit import ControlNetUnit
 
 from .helpers import SD_UPSCALE_DENOISE, SD_UPSCALE_STEPS, UPSCALE_SOURCE_PROMPT, pick_upscaler_model
@@ -105,6 +106,11 @@ def find_canny_model(service: ComfyUiWebservice) -> Optional[str]:
     SD1.5 matches the checkpoints in `helpers.PREFERRED_CHECKPOINTS`.
     """
     return pick_sd15_controlnet_model(service.get_controlnet_models(), 'canny')
+
+
+def pick_promax_controlnet_model(names: Iterable[str]) -> Optional[str]:
+    """The first Union ProMax model in `names`, recognized as the workflow builder does, or None."""
+    return next((name for name in names if UnionControlType.TILE in supported_union_types(name)), None)
 
 
 def find_tile_preprocessor(service: ComfyUiWebservice):

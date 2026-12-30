@@ -8,7 +8,7 @@ runs differ from the runs they are compared with. Whether the patch is finer is 
 `tests/review.html`), because how much detail a patch shows depends more on what the seed draws than on resolution.
 """
 import pytest
-from PIL import Image
+from PIL import Image, ImageChops
 
 from sd_backend_client.api.shared_data.diffusion_params import DiffusionParams
 
@@ -22,6 +22,7 @@ SIZE = 512
 STEPS = 20
 MASK_BOX = (272, 128, 368, 224)        # 96x96, off-center so the crop has to shift
 PADDING = 32                           # crop is then 160x160, rendered at 512x512
+NEAR_POINT = (320, 176)                # inside MASK_BOX, so it selects the client's crop without widening it
 FAR_POINT = (40, 470)                  # context far from the mask, to force a larger crop
 PROMPT = ('an ornate clockwork mechanism, intricate brass gears, tiny screws, fine engraved filigree, '
           'highly detailed macro photograph')
@@ -82,3 +83,36 @@ def test_inpaint_full_res_crop_points_widen_the_crop(backend, request, output_di
 
     _assert_only_the_patch_changed(params.init_images[0], with_point)
     assert region_mean_diff(cropped, with_point, MASK_BOX) >= 10.0, 'the crop point did not change the crop'
+
+
+def test_inverted_mask_with_crop_points_repaints_everything_else(request, output_dir):
+    """WebUI: inverting a mask of the patch keeps the patch and repaints the whole image around it.
+
+    A crop made around the painted patch instead would leave most of the image untouched.
+    """
+    params, result = _inpaint('webui', request, inpaint_full_res=True, inpaint_full_res_padding=PADDING,
+                              inpaint_crop_points=[NEAR_POINT], inpainting_mask_invert=1)
+    save_output(output_dir, 'webui_full_res_invert_outside', result)
+
+    source = params.init_images[0]
+    left, top, right, bottom = MASK_BOX
+    inside = (left + OUTSIDE_MARGIN, top + OUTSIDE_MARGIN, right - OUTSIDE_MARGIN, bottom - OUTSIDE_MARGIN)
+    assert result.size == source.size
+    assert region_mean_diff(source, result, inside) <= 2.0, 'the painted patch changed, though the mask was inverted'
+    # Areas clear of a padded crop around the patch:
+    for box in ((0, 0, left - 2 * PADDING, SIZE), (0, bottom + 2 * PADDING, SIZE, SIZE)):
+        assert region_mean_diff(source, result, box) >= 15.0, f'the area outside the patch barely changed in {box}'
+
+
+def test_inverted_mask_with_crop_points_matches_painting_the_patch(request, output_dir):
+    """WebUI: painting everything but the patch and inverting gives the result of painting the patch itself."""
+    options = {'inpaint_full_res': True, 'inpaint_full_res_padding': PADDING, 'inpaint_crop_points': [NEAR_POINT]}
+    _, painted = _inpaint('webui', request, **options)
+    complement = ImageChops.invert(make_comfy_mask(MASK_BOX, SIZE).convert('L'))
+    params, inverted = _inpaint('webui', request, mask=complement, inpainting_mask_invert=1, **options)
+    save_output(output_dir, 'webui_full_res_invert_painted', painted)
+    save_output(output_dir, 'webui_full_res_invert_patch', inverted)
+
+    _assert_only_the_patch_changed(params.init_images[0], inverted)
+    assert region_mean_diff(painted, inverted, MASK_BOX) <= 2.0, \
+        'the inverted mask was cropped differently from the same area painted directly'

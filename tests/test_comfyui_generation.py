@@ -7,6 +7,7 @@ Results are saved under the output dir for visual fidelity inspection.
 """
 import pytest
 
+from sd_backend_client.api.comfyui.comfyui_diffusion_params import ComfyUIDiffusionParams
 from sd_backend_client.api.comfyui_webservice import ComfyModelType
 from sd_backend_client.api.shared_data.api_datatypes import DiffusionUpscalingParams
 from sd_backend_client.api.shared_data.controlnet.controlnet_model import ControlNetModel
@@ -17,7 +18,8 @@ from .comfy_helpers import (COMFY_SIZE, build_comfy_params, comfy_sd_upscale_par
                             find_tile_preprocessor, make_comfy_mask, wait_for_comfy_images)
 from .helpers import (BASIC_UPSCALE_SOURCE_SIZE, SD_UPSCALE_SIZE, UPSCALE_SOURCE_SIZE,
                       assert_upscale_kept_detail, assert_valid_image, images_differ, make_structured_image,
-                      region_mean_diff, save_output, shrink)
+                      pick_inpainting_checkpoint, region_mean_diff, save_output, shrink)
+from .inpaint_helpers import inpaint_params
 
 pytestmark = [pytest.mark.integration, pytest.mark.generation]
 
@@ -126,6 +128,35 @@ def test_submit_inpaint_pastes_the_result_onto_the_source(comfy_service, comfy_c
     center_box = (COMFY_SIZE // 4 + 8, COMFY_SIZE // 4 + 8, COMFY_SIZE * 3 // 4 - 8, COMFY_SIZE * 3 // 4 - 8)
     assert region_mean_diff(source, result, border_box) <= 1.0, 'the preserved region was not pasted back unchanged'
     assert region_mean_diff(source, result, center_box) >= 20.0, 'the masked region barely changed'
+
+
+def test_inpainting_checkpoint_fills_a_batch(comfy_service, request, output_dir):
+    """`load_as_inpainting_model` returns one distinct result per batch image, each changed only inside the mask."""
+    checkpoint = pick_inpainting_checkpoint(comfy_service.get_sd_checkpoints())
+    if checkpoint is None:
+        pytest.skip('No inpainting version of a helpers.PREFERRED_CHECKPOINTS model installed.')
+    size = 512
+    mask_box = (128, 128, 384, 384)
+    params = inpaint_params('comfyui', request, 'a photograph of a flower', size, 20, 7,
+                            make_comfy_mask(mask_box, size))
+    assert isinstance(params, ComfyUIDiffusionParams)
+    params.sd_model_name = checkpoint
+    params.load_as_inpainting_model = True
+    params.denoising_strength = 1.0
+    params.mask_blur = 0
+    params.batch_size = 2
+    images = comfy_service.submit_inpaint(params).wait(timeout=300).images
+    source = params.init_images[0]
+    save_output(output_dir, 'comfy_inpaint_model_source', source)
+    for index, image in enumerate(images):
+        save_output(output_dir, f'comfy_inpaint_model_batch_{index}', image)
+
+    assert len(images) == 2, f'a batch of two returned {len(images)} image(s)'
+    for image in images:
+        _assert_valid_image(image, size)
+        assert region_mean_diff(source, image, (0, 0, size, 120)) <= 1.0, 'pixels outside the mask changed'
+        assert region_mean_diff(source, image, mask_box) >= 20.0, 'the masked region barely changed'
+    assert region_mean_diff(images[0], images[1], mask_box) >= 5.0, 'both batch images are the same'
 
 
 def test_mask_blur_feathers_the_inpainting_boundary(comfy_service, comfy_checkpoint, output_dir):

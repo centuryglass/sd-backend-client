@@ -50,7 +50,9 @@ RUN_SD_PROCESS=1 pytest tests/
 
 Generation tests run on `deliberate_v3` when the server has it, or on the next SD1.5 checkpoint
 in `helpers.PREFERRED_CHECKPOINTS`, and never on an inpainting checkpoint unless the server has
-nothing else. On the WebUI, the `service` fixture loads that checkpoint for the session and
+nothing else. Two ComfyUI tests choose their own: the inpainting-model test needs the inpainting version
+of one of those checkpoints, and the Union ProMax test needs a checkpoint in `helpers.SDXL_CHECKPOINTS`.
+On the WebUI, the `service` fixture loads that checkpoint for the session and
 restores the server's original checkpoint afterward. The diffusion upscale tests also need a
 model-based upscaler (ESRGAN family, DAT, ...) and skip without one.
 
@@ -135,13 +137,16 @@ workflow builders read from.
 
 - **`test_comfyui_metadata.py`** — read-only accessors (system stats, model types,
   checkpoints, VAE/LoRA/ControlNet/hypernetwork/upscale models, embeddings, extensions,
-  sampler & scheduler names, `is_node_available`, queue info).
+  sampler & scheduler names, `is_node_available`, union control type names, queue info).
 - **`test_comfyui_generation.py`** *(opt-in)* — real round-trips: txt2img (seed echo),
-  img2img, inpaint-with-mask, upscale, Ultimate SD Upscale and its tiled-VAE fallback
+  img2img, inpaint-with-mask, a batch from an inpainting checkpoint (skipped without one), upscale,
+  Ultimate SD Upscale and its tiled-VAE fallback
   (with an optional tile ControlNet unit, skipped when no tile model is installed),
   interrupt.
 - **`test_comfyui_controlnet_generation.py`** *(opt-in)* — Canny preprocessor preview
-  plus the same **silent-failure detector** A/B (with vs. without a control unit).
+  plus the same **silent-failure detector** A/B (with vs. without a control unit). Also checks that a
+  Union ProMax tile unit follows its control image, skipped without an SDXL checkpoint, a ProMax model
+  or the `TilePreprocessor` node.
 
 ### Both backends
 
@@ -149,7 +154,10 @@ workflow builders read from.
   warnings); *(opt-in)* img2img resizes a source to `width` x `height` on both backends, and WebUI applies the
   requested scheduler.
 - **`test_inpaint_full_res.py`** *(opt-in)* - "inpaint only masked" (`inpaint_full_res`) and its crop points leave
-  pixels outside the patch untouched and change the patch.
+  pixels outside the patch untouched and change the patch. On the WebUI it also covers crop points with an
+  inverted mask.
+- **`test_server_probe.py`** - what `discovery` reports about each running server: its kind, ComfyUI's versions, and
+  findings only for problems it has.
 - **`test_soft_inpainting.py`** *(opt-in)* - soft inpainting, with the same **silent-failure detector** A/B (with vs.
   without soft inpainting). On the WebUI it also checks the infotext for the Soft Inpainting script. Skipped on a
   server without soft inpainting.

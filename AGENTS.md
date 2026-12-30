@@ -151,8 +151,8 @@ The request body is a **node graph**, not JSON fields. This is the most involved
 ### Local detection: `discovery/`
 
 `discovery/backend_detector.py`'s `detect` finds installs on disk and probes local ports, returning the
-`discovery/detected_backend.py` result model. It reads files only, and calls `connect_to_backend` to classify each
-URL. Its tests (`tests/unit/test_discovery_local.py`) build install layouts in a temporary folder and pass a fake
+`discovery/detected_backend.py` result model. It reads files only. `discovery/server_probe.py` calls
+`connect_to_backend` to classify each URL, and asks the server it finds about its torch and models. Its tests (`tests/unit/test_discovery_local.py`) build install layouts in a temporary folder and pass a fake
 `connect`.
 
 ### Reference data: `reference/`
