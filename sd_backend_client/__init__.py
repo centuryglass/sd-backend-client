@@ -48,6 +48,12 @@ from sd_backend_client.reference.controlnet_records import AnnotatorFile, Backen
     PreprocessorSetting, SourceRecord
 from sd_backend_client.reference.controlnet_reference import ControlNetReference, controlnet_reference, \
     find_control_type, find_controlnet_model, find_preprocessor
+from sd_backend_client.reference.record_base import UsageNote
+from sd_backend_client.reference.sampling_records import AutomaticFallback, FloatRange, IntRange, SamplerEquivalent, \
+    SamplerFamily, SamplerOverride, SamplerRecord, SamplerUsage, SamplingNames, SamplingOrigin, SamplingPairing, \
+    SamplingSetting, SamplingTag, SchedulerRecord, SchedulerUsage, SettingBinding, SharedNote, VariantTrait
+from sd_backend_client.reference.sampling_reference import SamplingReference, find_sampler, find_scheduler, \
+    sampling_reference
 
 __version__ = importlib.metadata.version('sd-backend-client')
 
@@ -95,6 +101,30 @@ __all__ = [
     'PreprocessorSetting',
     'AnnotatorFile',
     'ModelFile',
+    # Sampler and scheduler reference data
+    'find_sampler',
+    'find_scheduler',
+    'sampling_reference',
+    'SamplingReference',
+    'SamplerRecord',
+    'SchedulerRecord',
+    'SamplingNames',
+    'SamplerUsage',
+    'SchedulerUsage',
+    'SamplerOverride',
+    'SamplerEquivalent',
+    'AutomaticFallback',
+    'SamplingSetting',
+    'SettingBinding',
+    'SamplingOrigin',
+    'UsageNote',
+    'IntRange',
+    'FloatRange',
+    'SamplerFamily',
+    'VariantTrait',
+    'SamplingPairing',
+    'SamplingTag',
+    'SharedNote',
     # Discovery
     'BackendOption',
     'BackendCapabilities',

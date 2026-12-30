@@ -131,7 +131,7 @@ class SamplingSetting(StrictModel):
     TRANSLATION_KEY: ClassVar[Optional[str]] = 'id'
 
     id: RecordId
-    """The setting's id within its record. Translations and `Equivalent.settings` key on it."""
+    """The setting's id within its record. Translations and `SamplerEquivalent.settings` key on it."""
     label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name for UI use."""
     summary: TranslatableText = Field('', max_length=SUMMARY_MAX_CHARS)
@@ -159,7 +159,7 @@ class SamplingSetting(StrictModel):
         return self.backends.get('webui') if backend in WEBUI_FORKS else None
 
 
-class Origin(StrictModel):
+class SamplingOrigin(StrictModel):
     """Where an algorithm first appeared: the paper or pull request that introduced it."""
     source: str
     """Id of the `sources.toml` entry for the paper or pull request."""
@@ -202,7 +202,11 @@ class SchedulerUsage(_Usage):
     """What to do differently with a scheduler."""
 
 
-class Override(Scope):
+_OVERRIDABLE = ('convergent', 'ignores', 'steps', 'cfg', 'automatic_scheduler')
+"""The fields a `SamplerOverride` can replace."""
+
+
+class SamplerOverride(Scope):
     """Structured sampler values that replace the record's own in the cases the scope covers.
 
     Two overrides on one record whose scopes overlap may not set the same field, so their order never matters.
@@ -218,20 +222,18 @@ class Override(Scope):
     automatic_scheduler: Optional[RecordId] = None
     """Replaces `SamplerUsage.automatic_scheduler`."""
 
-    OVERRIDABLE: ClassVar[tuple[str, ...]] = ('convergent', 'ignores', 'steps', 'cfg', 'automatic_scheduler')
-
     def set_fields(self) -> tuple[str, ...]:
         """The fields this override replaces."""
-        return tuple(name for name in self.OVERRIDABLE if getattr(self, name) is not None)
+        return tuple(name for name in _OVERRIDABLE if getattr(self, name) is not None)
 
     @model_validator(mode='after')
-    def _sets_something(self) -> 'Override':
+    def _sets_something(self) -> 'SamplerOverride':
         if not self.set_fields():
             raise ValueError('an override sets at least one field')
         return self
 
 
-class Equivalent(Scope):
+class SamplerEquivalent(Scope):
     """Another sampler, run with some settings or a scheduler, that gives the same results as this one."""
     sampler: RecordId
     """The other sampler's record id."""
@@ -261,12 +263,15 @@ class _SamplingRecord(TextRecord):
     tier_sources: tuple[str, ...] = ()
     """Ids of the sources backing a tier other than `standard`: a citation or a committed comparison grid."""
     tags: tuple[RecordId, ...] = ()
-    """Hand-assigned ids from `tags.toml`. Tags marked `derived` are worked out from traits and never listed here."""
+    """Tag ids from `tags.toml`: the ones its data file lists, then the `derived` ones its own values give it.
+
+    A data file never lists a derived tag; `sampling_reference` adds them.
+    """
     base_models: tuple[ModelFamily, ...] = ()
     """Model families the tier and advice were judged on. Empty until researched."""
     similar_to: tuple[RecordId, ...] = ()
     """Records of the same kind that produce close to the same results. Needs a source, as a tier does."""
-    origin: Optional[Origin] = None
+    origin: Optional[SamplingOrigin] = None
     """Where it first appeared, or None when unrecorded."""
 
     def _missing_past_stub(self) -> list[str]:
@@ -304,9 +309,9 @@ class SamplerRecord(_SamplingRecord):
     `model_calls_per_step`."""
     usage: SamplerUsage = SamplerUsage()
     """What to do differently with it."""
-    overrides: tuple[Override, ...] = ()
+    overrides: tuple[SamplerOverride, ...] = ()
     """Values that differ by backend or model, replacing `convergent` or `usage` fields where their scope holds."""
-    equivalents: tuple[Equivalent, ...] = ()
+    equivalents: tuple[SamplerEquivalent, ...] = ()
     """Other samplers that give the same results with some settings, in the cases each scope covers."""
 
     def _missing_past_stub(self) -> list[str]:
@@ -347,7 +352,7 @@ class SchedulerRecord(_SamplingRecord):
         return self
 
 
-class FamilyRecord(StrictModel):
+class SamplerFamily(StrictModel):
     """One sampler family from `families.toml`, keyed there by id: the group its records share on a list."""
     label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name for a group header."""
@@ -374,7 +379,7 @@ class VariantTrait(StrictModel):
         return check_single_line(value)
 
 
-class Pairing(Scope):
+class SamplingPairing(Scope):
     """A suggested sampler-scheduler pairing from `pairings.toml`, keyed there by id, recorded once."""
     sampler: RecordId
     """The sampler's record id."""
@@ -391,7 +396,7 @@ class Pairing(Scope):
         return check_single_line(value)
 
 
-class TagRecord(StrictModel):
+class SamplingTag(StrictModel):
     """One tag from the fixed vocabulary in `tags.toml`, keyed there by its id."""
     label: TranslatableText = Field(min_length=1, max_length=LABEL_MAX_CHARS)
     """Short title-case name for UI use."""

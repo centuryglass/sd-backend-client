@@ -11,8 +11,8 @@ import pytest
 from pydantic import ValidationError
 
 from sd_backend_client.api.shared_data.sampler_names import SAMPLER_WEBUI_NAMES, SCHEDULER_WEBUI_NAMES
-from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, Equivalent, Override, Pairing, \
-    SamplerRecord, SamplingSetting, SchedulerRecord, SettingBinding, TagRecord, derived_tags
+from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SamplerEquivalent, SamplerOverride, \
+    SamplerRecord, SamplingPairing, SamplingSetting, SamplingTag, SchedulerRecord, SettingBinding, derived_tags
 from sd_backend_client.reference.record_base import SERVERS, ReferenceDataError, Scope, UsageNote, expand_backends
 from sd_backend_client.reference.sampling_reference import SamplingReference, load_records
 
@@ -94,8 +94,9 @@ def test_unknown_references_are_reported(data):
     sampler = base.model_copy(update={
         'family': 'nope', 'variant_traits': ('nope_trait',),
         'usage': base.usage.model_copy(update={'shared_notes': ('nope_note',)}),
-        'equivalents': (Equivalent(sampler='euler', settings={'nope_setting': 1}),)})
-    pairing = Pairing.model_validate({'sampler': 'nope_sampler', 'scheduler': 'karras', 'sources': ['ays_paper']})
+        'equivalents': (SamplerEquivalent(sampler='euler', settings={'nope_setting': 1}),)})
+    pairing = SamplingPairing.model_validate({'sampler': 'nope_sampler', 'scheduler': 'karras',
+                                              'sources': ['ays_paper']})
     errors = '\n'.join(sampling_data.reference_errors(
         _with(data, samplers={'euler_ancestral': sampler}, pairings={'bad': pairing})))
     for unknown in ('"nope"', '"nope_trait"', '"nope_note"', '"nope_setting"', '"nope_sampler"'):
@@ -119,8 +120,10 @@ def test_scope_on_an_unlisted_backend_is_reported(data):
 
 def test_overlapping_overrides_of_one_field_are_reported(data):
     """Two overrides that can hold in one case may not set the same field; disjoint scopes or fields may."""
-    overrides = (Override(backends=('webui',), convergent=False), Override(backends=('reforge',), convergent=True),
-                 Override(backends=('comfyui',), convergent=True), Override(backends=('reforge',), cfg={'max': 2.0}))
+    overrides = (SamplerOverride(backends=('webui',), convergent=False),
+                 SamplerOverride(backends=('reforge',), convergent=True),
+                 SamplerOverride(backends=('comfyui',), convergent=True),
+                 SamplerOverride(backends=('reforge',), cfg={'max': 2.0}))
     sampler = data.samplers['euler'].model_copy(update={'overrides': overrides})
     assert sampling_data.overlap_errors(_with(data, samplers={'euler': sampler})) == [
         'samplers/euler: overrides 0 and 1 overlap and both set convergent']
@@ -246,7 +249,7 @@ def test_usage_notes_are_single_lines_with_known_scopes():
 def test_tags_need_a_target():
     """A tag applies to at least one record kind."""
     with pytest.raises(ValidationError):
-        TagRecord.model_validate({'label': 'T', 'summary': 'S.', 'applies_to': []})
+        SamplingTag.model_validate({'label': 'T', 'summary': 'S.', 'applies_to': []})
 
 
 def test_usage_accepts_structured_guidance():

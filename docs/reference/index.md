@@ -17,6 +17,7 @@ only the public names.
 | [Generation parameters](parameters.md) | `DiffusionParams`, `DiffusionRequestBody`, `ResizeMode`, `InpaintFillOption`, `ScriptRequestData`, `ComfyUIDiffusionParams`, `DiffusionUpscalingParams` |
 | [ControlNet](controlnet.md) | `ControlNetUnit`, `ControlNetModel`, `ControlNetPreprocessor`, `PreprocessorParams`, `ControlTypeDef`, `PREPROCESSOR_NONE`, `CONTROLNET_MODEL_NONE` and the WebUI unit-level setting keys |
 | [ControlNet reference data](controlnet-reference.md) | `find_control_type`, `find_preprocessor`, `find_controlnet_model`, `controlnet_reference`, `ControlNetReference` and the record models |
+| [Sampler and scheduler reference data](sampling-reference.md) | `find_sampler`, `find_scheduler`, `sampling_reference`, `SamplingReference` and the record models |
 | [Discovery](discovery.md) | `BackendKind`, `BackendOption`, `BackendCapabilities`, `ParameterDef` |
 | [Local detection](detection.md) | `detect`, `SearchLocations`, `default_search_locations`, `DetectionResult`, `DetectedInstall`, `DetectedServer`, `Finding`, `FindingCode`, `FindingSeverity`, `InstallOwner` |
 | [Running a local install](launch.md) | `ManagedComfyUI`, `ManagedState`, `ModelSource`, `ModelFolderLayout`, `model_sources`, `write_extra_model_paths`, `has_checkpoints` |

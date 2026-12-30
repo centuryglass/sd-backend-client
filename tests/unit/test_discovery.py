@@ -151,9 +151,32 @@ def test_vaes_list_the_file_name(backend: Backend):
 def test_samplers_use_shared_names_with_webui_labels(backend: Backend):
     """Samplers in `SAMPLER_WEBUI_NAMES` list under their shared name, labelled with the WebUI name."""
     samplers = backend.list_samplers()
-    assert samplers[:2] == [BackendOption(name='euler_ancestral', display_name='Euler a'),
-                            BackendOption(name='dpmpp_2m', display_name='DPM++ 2M')]
+    assert [(sampler.name, sampler.display_name) for sampler in samplers[:2]] == [
+        ('euler_ancestral', 'Euler a'), ('dpmpp_2m', 'DPM++ 2M')]
     assert len(samplers) == 3
+
+
+def test_samplers_and_schedulers_have_descriptions(backend: Backend):
+    """Each sampler and scheduler with a reference record is described by its summary."""
+    options = backend.list_samplers() + backend.list_schedulers()
+    assert all(option.description for option in options), options
+    assert backend.list_samplers()[0].description == 'A fast, simple sampler that adds fresh noise each step; ' \
+                                                     'gives varied results, but the image changes with the step count.'
+
+
+def test_unknown_samplers_and_schedulers_have_no_description():
+    """A name no record has, as a custom node adds, still lists, with an empty description."""
+    comfyui, session = _comfyui()
+    inputs = session.routes[('GET', f'{ComfyEndpoints.OBJECT_INFO}/KSampler')]['KSampler']['input']['required']
+    inputs.update(sampler_name=[['my_sampler']], scheduler=[['my_scheduler']])
+    assert comfyui.list_samplers() == [BackendOption(name='my_sampler')]
+    assert comfyui.list_schedulers() == [BackendOption(name='my_scheduler')]
+
+    webui, session = _webui()
+    session.routes[('GET', A1111Webservice.Endpoints.SAMPLERS)] = [{'name': 'Mine', 'aliases': [], 'options': {}}]
+    session.routes[('GET', A1111Webservice.Endpoints.SCHEDULERS)] = [{'name': 'mine', 'label': 'Mine'}]
+    assert webui.list_samplers() == [BackendOption(name='Mine', display_name='Mine')]
+    assert webui.list_schedulers() == [BackendOption(name='mine', display_name='Mine')]
 
 
 def test_schedulers_use_shared_names(backend: Backend):

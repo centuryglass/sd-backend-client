@@ -119,15 +119,16 @@ class Backend(ABC):
         """List the server's samplers. Each `name` is a valid `DiffusionParams.sampler`.
 
         Names are shared names from `sampler_names` where one exists, so the same sampler has the same name on both
-        backends. `display_name` holds the WebUI name for a sampler that has one.
+        backends. `display_name` holds the WebUI name for a sampler that has one, and `description` says when to pick
+        it.
         """
 
     @abstractmethod
     def list_schedulers(self) -> list[BackendOption]:
         """List the server's noise schedulers. Each `name` is a valid `DiffusionParams.scheduler`.
 
-        Names are shared names from `sampler_names` where one exists. A server that ignores the scheduler (see
-        `BackendCapabilities.scheduler`) lists none.
+        Names are shared names from `sampler_names` where one exists, and `description` says when to pick each.
+        A server that ignores the scheduler (see `BackendCapabilities.scheduler`) lists none.
         """
 
     @abstractmethod
