@@ -5,18 +5,22 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Sequence
 from unittest import mock
 
 from sd_backend_client import A1111Webservice, AuthError, Backend, BackendConnectionError, BackendKind, \
-    ComfyUiWebservice, DetectedInstall, DetectionResult, FindingCode, FindingSeverity, InstallOwner, SearchLocations, \
-    UnexpectedResponseError, default_search_locations, detect
+    BackendOption, BackendTimeoutError, ComfyUiWebservice, DetectedInstall, DetectedServer, DetectionResult, \
+    FindingCode, FindingSeverity, InstallOwner, SearchLocations, UnexpectedResponseError, default_search_locations, \
+    detect
+from sd_backend_client.api.comfyui.comfyui_types import SystemStatResponse
 from sd_backend_client.discovery.backend_detector import parse_extra_model_paths
 from sd_backend_client.discovery.detected_backend import DEFAULT_COMFYUI_URL, DEFAULT_WEBUI_URL
 
 POSIX = 'linux'
 WINDOWS = 'win32'
 CUDA_TORCH = '2.3.1+cu121'
+CPU_TORCH = '2.3.1+cpu'
+SERVER_PYTHON = '3.11.13 (main, Jun  5 2025, 13:12:00) [GCC 11.2.0]'
 
 
 def _link_folder(target: Path, link: Path) -> None:
@@ -92,17 +96,26 @@ def _make_portable(folder: Path) -> Path:
     return folder
 
 
-def _comfyui_backend(argv: list[str], version: str = '0.3.10') -> Backend:
+def _comfyui_backend(argv: list[str], version: str = '0.3.10', torch: str = CUDA_TORCH,
+                     devices: Sequence[str] = ('cuda',), checkpoints: Sequence[str] = ('model.safetensors',),
+                     diffusion_models: Sequence[str] = ()) -> mock.MagicMock:
+    """Return a fake ComfyUI client. `devices` holds the `type` of each device in its system stats."""
     backend = mock.MagicMock(spec=ComfyUiWebservice)
     backend.kind = BackendKind.COMFYUI
-    backend.get_system_stats.return_value.system.comfyui_version = version
-    backend.get_system_stats.return_value.system.argv = argv
+    memory = {'vram_total': 0, 'vram_free': 0, 'torch_vram_total': 0, 'torch_vram_free': 0}
+    backend.get_system_stats.return_value = SystemStatResponse.model_validate({
+        'system': {'os': 'linux', 'ram_total': 0, 'ram_free': 0, 'comfyui_version': version,
+                   'python_version': SERVER_PYTHON, 'pytorch_version': torch, 'embedded_python': False, 'argv': argv},
+        'devices': [{'name': device, 'type': device, 'index': None, **memory} for device in devices]})
+    backend.list_checkpoints.return_value = [BackendOption(name=name) for name in checkpoints]
+    backend.get_models.return_value = list(diffusion_models)
     return backend
 
 
-def _webui_backend() -> Backend:
+def _webui_backend(checkpoints: Sequence[str] = ('model.ckpt',)) -> mock.MagicMock:
     backend = mock.MagicMock(spec=A1111Webservice)
     backend.kind = BackendKind.WEBUI
+    backend.list_checkpoints.return_value = [BackendOption(name=name) for name in checkpoints]
     return backend
 
 
@@ -624,6 +637,131 @@ class BackendDetectorTest(unittest.TestCase):
         """A server requiring a login has `AUTH_REQUIRED`."""
         result = self._detect(connect=_servers({DEFAULT_WEBUI_URL: AuthError('login')}))
         self.assertEqual([finding.code for finding in result.servers[0].findings], [FindingCode.AUTH_REQUIRED])
+
+    def test_unknown_server_linked_to_webui(self) -> None:
+        """A server that couldn't be classified links to the WebUI on its port whose arguments explain why."""
+        for index, (error, args, code) in enumerate((
+                (UnexpectedResponseError('no api'), '--xformers', FindingCode.API_DISABLED),
+                (AuthError('login'), '--api --api-auth user:secret', FindingCode.AUTH_REQUIRED),
+                (AuthError('login'), '--api --api-auth=user:secret', FindingCode.AUTH_REQUIRED))):
+            with self.subTest(args=args):
+                webui = _make_webui(self.root / str(index), args=f'{args} --port 7861')
+                result = self._detect(roots=[webui], connect=_servers({'http://localhost:7861': error}))
+                server = self._only_install(result).server
+                assert server is not None
+                self.assertIsNone(server.kind)
+                self.assertEqual([finding.code for finding in server.findings], [code])
+                self.assertEqual(result.servers, [])
+
+    def test_unknown_server_unexplained_by_install(self) -> None:
+        """A server that couldn't be classified isn't linked when the install's arguments don't explain its finding."""
+        no_api, login = UnexpectedResponseError('no api'), AuthError('login')
+        for index, (url, error, args) in enumerate((
+                (DEFAULT_WEBUI_URL, no_api, '--api'),
+                (DEFAULT_WEBUI_URL, no_api, None),
+                (DEFAULT_WEBUI_URL, login, '--api'),
+                (DEFAULT_WEBUI_URL, login, '--xformers'),
+                (DEFAULT_WEBUI_URL, login, None),
+                (DEFAULT_COMFYUI_URL, no_api, '--xformers'),
+                ('http://192.168.1.5:7860', no_api, '--xformers'))):
+            with self.subTest(url=url, error=error, args=args):
+                webui = _make_webui(self.root / str(index), args=args)
+                result = self._detect(roots=[webui], connect=_servers({url: error}), extra_urls=[url])
+                self.assertIsNone(self._only_install(result).server)
+                self.assertEqual([server.url for server in result.servers], [url])
+
+    def test_unknown_server_ambiguous(self) -> None:
+        """A server that couldn't be classified isn't linked when two installs could own its port, even if only one
+        explains its finding."""
+        for index, other_args in enumerate(('--xformers', '--api', None)):
+            with self.subTest(other_args=other_args):
+                roots = [_make_webui(self.root / str(index) / 'one', args='--xformers'),
+                         _make_webui(self.root / str(index) / 'two', args=other_args)]
+                result = self._detect(roots=roots, connect=_servers({
+                    DEFAULT_WEBUI_URL: UnexpectedResponseError('no api')}))
+                self.assertEqual([install.server for install in result.installs], [None, None])
+                self.assertEqual([server.url for server in result.servers], [DEFAULT_WEBUI_URL])
+
+    def _probe(self, answer: object) -> DetectedServer:
+        """Return the one server found, with no installs on disk, when the default ComfyUI URL gives `answer`."""
+        servers = self._detect(connect=_servers({DEFAULT_COMFYUI_URL: answer})).servers
+        self.assertEqual(len(servers), 1, servers)
+        return servers[0]
+
+    def test_healthy_servers(self) -> None:
+        """A server with a GPU and a checkpoint has no findings, and is sent one request beyond its system stats."""
+        comfyui = _comfyui_backend(['main.py'])
+        server = self._probe(comfyui)
+        self.assertEqual(server.findings, [])
+        self.assertEqual((server.pytorch_version, server.python_version), (CUDA_TORCH, SERVER_PYTHON))
+        comfyui.get_system_stats.assert_called_once_with()
+        comfyui.list_checkpoints.assert_called_once_with()
+        comfyui.get_models.assert_not_called()
+        self.assertEqual(self._probe(_webui_backend()).findings, [])
+
+    def test_server_cpu_only_torch(self) -> None:
+        """A ComfyUI server listing only a CPU has `CPU_ONLY_TORCH`, unless `--cpu` hid the GPU from a GPU build."""
+        for torch, devices, argv, expected in (
+                (CPU_TORCH, ['cpu'], ['main.py'], True),
+                (CPU_TORCH, ['cpu'], ['main.py', '--cpu'], True),
+                ('2.3.1', ['cpu'], ['main.py'], True),
+                (CUDA_TORCH, ['cpu'], ['main.py', '--cpu'], False),
+                (CPU_TORCH, ['privateuseone'], ['main.py', '--directml'], False),
+                (CPU_TORCH, [], ['main.py'], False)):
+            with self.subTest(torch=torch, devices=devices, argv=argv):
+                server = self._probe(_comfyui_backend(argv, torch=torch, devices=devices))
+                self.assertEqual([(finding.code, finding.details) for finding in server.findings],
+                                 [(FindingCode.CPU_ONLY_TORCH, {'torch_version': torch, 'url': DEFAULT_COMFYUI_URL})]
+                                 if expected else [])
+
+    def test_server_no_models(self) -> None:
+        """A server listing no checkpoints has `NO_MODELS`, unless it is a ComfyUI listing diffusion models."""
+        for backend in (_comfyui_backend(['main.py'], checkpoints=()), _webui_backend(checkpoints=())):
+            with self.subTest(kind=backend.kind):
+                server = self._probe(backend)
+                self.assertEqual([(finding.code, finding.details) for finding in server.findings],
+                                 [(FindingCode.NO_MODELS, {'url': DEFAULT_COMFYUI_URL})])
+        diffusion_only = _comfyui_backend(['main.py'], checkpoints=(), diffusion_models=['flux.safetensors'])
+        self.assertEqual(self._probe(diffusion_only).findings, [])
+
+    def test_server_kept_when_model_request_fails(self) -> None:
+        """A failed, slow or malformed model list leaves out `NO_MODELS`, and keeps the rest of what was learned."""
+        for error in (BackendTimeoutError('slow'), AuthError('login'), ValueError('not JSON'), TypeError('null')):
+            with self.subTest(error=error):
+                comfyui = _comfyui_backend(['main.py'], torch=CPU_TORCH, devices=['cpu'])
+                comfyui.list_checkpoints.side_effect = error
+                server = self._probe(comfyui)
+                self.assertEqual((server.kind, server.version), (BackendKind.COMFYUI, '0.3.10'))
+                self.assertEqual([finding.code for finding in server.findings], [FindingCode.CPU_ONLY_TORCH])
+                comfyui.disconnect.assert_called_once_with()
+
+                webui = _webui_backend()
+                webui.list_checkpoints.side_effect = error
+                server = self._probe(webui)
+                self.assertEqual((server.kind, server.findings), (BackendKind.WEBUI, []))
+
+                diffusion_unknown = _comfyui_backend(['main.py'], checkpoints=())
+                diffusion_unknown.get_models.side_effect = error
+                self.assertEqual(self._probe(diffusion_unknown).findings, [])
+
+    def test_server_kept_when_system_stats_fail(self) -> None:
+        """A ComfyUI server whose system stats time out is reported without them, and gets no further requests."""
+        comfyui = _comfyui_backend(['main.py'])
+        comfyui.get_system_stats.side_effect = BackendTimeoutError('slow')
+        server = self._probe(comfyui)
+        self.assertEqual(server, DetectedServer(url=DEFAULT_COMFYUI_URL, kind=BackendKind.COMFYUI))
+        comfyui.list_checkpoints.assert_not_called()
+
+    def test_linked_server_keeps_its_findings(self) -> None:
+        """A finding that holds for both an install and its server is reported on each."""
+        comfyui = _make_comfyui(self.root / 'ComfyUI', models=False)
+        _make_environment(comfyui / 'venv', 'posix', python='3.11', torch=CPU_TORCH)
+        install = self._only_install(self._detect(connect=_servers({DEFAULT_COMFYUI_URL: _comfyui_backend(
+            [str(comfyui / 'main.py')], torch=CPU_TORCH, devices=['cpu'], checkpoints=())})))
+        expected = {FindingCode.CPU_ONLY_TORCH, FindingCode.NO_MODELS}
+        self.assertEqual(self._codes(install), expected)
+        assert install.server is not None
+        self.assertEqual({finding.code for finding in install.server.findings}, expected)
 
     def test_extra_urls_deduplicated(self) -> None:
         """Local host names count as one host, so the same server is probed once."""
