@@ -404,6 +404,19 @@ const GROUPS = [
         },
       },
       {
+        id: 'inpaint-model', title: 'An inpainting checkpoint fills a batch',
+        purpose: 'An inpainting checkpoint with `load_as_inpainting_model` on returns as many images as `batch_size` asks for.',
+        asserted: 'Two images that differ inside the mask; each matches the source outside it.',
+        backends: {
+          [COMFY]: {
+            settings: '512x512, 20 steps, mask_blur=0, batch_size=2', tests: [C + 'test_inpainting_checkpoint_fills_a_batch'],
+            images: [{ file: 'comfy_inpaint_model_source.png', label: 'source' }, { file: 'comfy_inpaint_model_batch_0.png', label: 'image 0' },
+                     { file: 'comfy_inpaint_model_batch_1.png', label: 'image 1' }],
+            checks: ['Each batch image has a different flower in the center square, fully formed and not noisy or gray. Outside the square both match the source.'],
+          },
+        },
+      },
+      {
         id: 'mask-blur', title: 'mask_blur feathers the inpainting boundary',
         purpose: 'A large `mask_blur` blends generated pixels into the source just outside the mask; `mask_blur=0` does not.',
         asserted: '`mask_blur=12` changes pixels just outside the mask; `mask_blur=0` does not.',
@@ -456,6 +469,23 @@ const GROUPS = [
           },
         },
         checks: ['`*_far_point` renders the patch coarser than `*_full_res`, because the far point widened the crop, while still compositing cleanly onto the source with no seam.'],
+      },
+      {
+        id: 'full-res-invert', title: 'inpaint_full_res crop points with an inverted mask',
+        purpose: 'With crop points set, the client inverts the mask before it crops. The first run paints the 96x96 patch and inverts, so everything else is repainted. The other two repaint the patch, once by painting it and once by painting everything else and inverting.',
+        asserted: 'The first run keeps the patch and changes the rest; the other two match, and change only the patch.',
+        backends: {
+          [WEBUI]: {
+            settings: '512x512, 20 steps, 0.85 denoise',
+            tests: [FR + 'test_inverted_mask_with_crop_points_repaints_everything_else', FR + 'test_inverted_mask_with_crop_points_matches_painting_the_patch'],
+            images: [{ file: 'webui_full_res_source.png', label: 'source (from the test above)' }, { file: 'webui_full_res_invert_outside.png', label: 'everything else' },
+                     { file: 'webui_full_res_invert_painted.png', label: 'patch, painted' }, { file: 'webui_full_res_invert_patch.png', label: 'patch, inverted' }],
+          },
+        },
+        checks: [
+          '`webui_full_res_invert_outside.png` keeps the source only in the patch near the top right. Clockwork gears fill the rest, out to every edge.',
+          '`webui_full_res_invert_painted.png` and `webui_full_res_invert_patch.png` look the same: gears in the patch, and the source everywhere else.',
+        ],
       },
       {
         id: 'soft-inpainting', title: 'Soft inpainting blends the change into its surroundings',
@@ -585,6 +615,22 @@ const GROUPS = [
           'The baselines (`*_baseline_no_cn`) show a loose street scene with no visible square or circle structure.',
           'The "with Canny" images follow the edge map, with the square frame, central circle and diagonals plainly visible, typically as a corridor or room seen head-on.',
         ],
+      },
+      {
+        id: 'cn-union-tile', title: 'A Union ProMax tile unit follows its control image',
+        purpose: 'A union model must be told which control type to run as. The typed run gets the tile type from its preprocessor. The untyped run sends the same tile map with no preprocessor, so no type is set. Both prompts describe a different scene from the source.',
+        asserted: 'The typed result is close to the tile map in layout and color, and closer than the untyped one.',
+        backends: {
+          [COMFY]: {
+            settings: '1024x1024, 30 steps, SDXL', tests: [CCN + 'test_union_promax_tile_unit_follows_its_control_image'],
+            images: [{ file: 'comfy_union_tile_source.png', label: 'source' }, { file: 'comfy_union_tile_tile_map.png', label: 'tile map' },
+                     { file: 'comfy_union_tile_typed.png', label: 'typed' }, { file: 'comfy_union_tile_untyped.png', label: 'untyped' }],
+            checks: [
+              '`comfy_union_tile_typed.png` reproduces the composition and colors of `comfy_union_tile_source.png`.',
+              '`comfy_union_tile_untyped.png` ignores the source and follows the prompt instead: an old man on a rainy street at night.',
+            ],
+          },
+        },
       },
     ],
   },
