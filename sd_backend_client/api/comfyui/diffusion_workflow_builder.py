@@ -15,6 +15,9 @@ from sd_backend_client.api.comfyui.nodes.comfy_node_graph import ComfyNodeGraph
 from sd_backend_client.api.comfyui.nodes.controlnet.apply_controlnet_node import ApplyControlNetNode
 from sd_backend_client.api.comfyui.nodes.controlnet.dynamic_preprocessor_node import DynamicPreprocessorNode
 from sd_backend_client.api.comfyui.nodes.controlnet.load_controlnet_node import LoadControlNetNode
+from sd_backend_client.api.comfyui.nodes.controlnet.set_union_controlnet_type_node import (
+    SetUnionControlNetTypeNode, UNION_TYPE_NAMES,
+)
 from sd_backend_client.api.comfyui.nodes.image_scale_node import ImageScaleNode
 from sd_backend_client.api.comfyui.nodes.inpaint_model_conditioning_node import InpaintModelConditioningNode
 from sd_backend_client.api.comfyui.nodes.input.checkpoint_loader_node import CheckpointLoaderNode
@@ -37,6 +40,7 @@ from sd_backend_client.api.comfyui.nodes.vae.vae_encode_node import VAEEncodeNod
 from sd_backend_client.api.comfyui.nodes.vae.vae_encode_tiled_node import VAEEncodeTiledNode
 from sd_backend_client.api.comfyui.workflow_builder_utils import random_seed, image_ref_to_str
 from sd_backend_client.api.shared_data.controlnet.controlnet_preprocessor import PreprocessorParams
+from sd_backend_client.api.shared_data.controlnet.controlnet_union import UnionControlType, infer_union_control_type
 from sd_backend_client.api.shared_data.diffusion_params import DEFAULT_DENOISING_STRENGTH, DiffusionParams
 from sd_backend_client.api.shared_data.sampler_names import comfyui_sampler_name, comfyui_scheduler_name
 from sd_backend_client.util.geometry import Size
@@ -66,6 +70,8 @@ class ControlNetNodeData:
     control_apply_node: ApplyControlNetNode
     preprocessor: Optional[PreprocessorParams]
     control_image: str
+    union_type: Optional[UnionControlType] = None
+    """The control type a union model runs as, or None to load the model without setting one."""
 
 
 class DiffusionWorkflowBuilder:
@@ -354,7 +360,10 @@ class DiffusionWorkflowBuilder:
                             preprocessor: Optional[PreprocessorParams],
                             control_image_ref: Optional[ImageFileReference],
                             strength: float, start_step: float, end_step: float) -> None:
-        """Adds a new ControlNet unit to the workflow."""
+        """Adds a new ControlNet unit to the workflow.
+
+        A unit with a union model gets its control type from its preprocessor (`infer_union_control_type`).
+        """
         control_image_str = '' if control_image_ref is None else image_ref_to_str(control_image_ref)
 
         model_node: Optional[LoadControlNetNode] = None
@@ -375,8 +384,12 @@ class DiffusionWorkflowBuilder:
                                                         has_image_input=preprocessor.typedef.has_image_input,
                                                         has_mask_input=preprocessor.typedef.has_mask_input)
         control_apply_node = ApplyControlNetNode(strength=strength, start_percent=start_step, end_percent=end_step)
+        union_type: Optional[UnionControlType] = None
+        if model_name is not None and preprocessor is not None:
+            union_type = infer_union_control_type(model_name, preprocessor.typedef.name, 'comfyui',
+                                                  preprocessor.parameter_values)
         new_control_unit = ControlNetNodeData(model_node, preprocessor_node, control_apply_node, preprocessor,
-                                               control_image_str)
+                                               control_image_str, union_type)
         self._controlnet_units.append(new_control_unit)
 
     def build_workflow(self) -> ComfyNodeGraph:
@@ -486,7 +499,8 @@ class DiffusionWorkflowBuilder:
         """Connects one ControlNet unit's nodes, and returns the conditioning outputs with the unit applied.
 
         The preprocessor, when present, takes `control_image` (and `mask`, if it has a mask input), and the apply
-        node uses its output. Otherwise the apply node uses `control_image` directly.
+        node uses its output. Otherwise the apply node uses `control_image` directly. A unit with a `union_type` gets
+        its own type node between the loader and the apply node.
         """
         apply_node = unit.control_apply_node
         apply_node.image = control_image
@@ -499,7 +513,11 @@ class DiffusionWorkflowBuilder:
         apply_node.positive = positive
         apply_node.negative = negative
         if unit.model_node is not None:
-            apply_node.control_net = unit.model_node.controlnet_out
+            control_net = unit.model_node.controlnet_out
+            if unit.union_type is not None:
+                control_net = SetUnionControlNetTypeNode(type=UNION_TYPE_NAMES[unit.union_type],
+                                                         control_net=control_net).controlnet_out
+            apply_node.control_net = control_net
         apply_node.vae = vae
         return apply_node.positive_out, apply_node.negative_out
 
