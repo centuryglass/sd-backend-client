@@ -13,18 +13,15 @@ import sys
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable, Iterable, Mapping, Optional, Sequence, TypeAlias
+from typing import Iterable, Mapping, Optional, Sequence
 from urllib.parse import urlsplit
 
-from pydantic import ValidationError
-
-from sd_backend_client.api.comfyui_webservice import ComfyUiWebservice
 from sd_backend_client.api.detect import connect_to_backend
 from sd_backend_client.api.shared_data.backend import Backend
 from sd_backend_client.api.shared_data.backend_options import BackendKind
 from sd_backend_client.discovery.detected_backend import DEFAULT_COMFYUI_URL, DEFAULT_WEBUI_PORT, DEFAULT_WEBUI_URL, \
     DetectedInstall, DetectedServer, DetectionResult, Finding, FindingCode, InstallOwner
-from sd_backend_client.errors import AuthError, SDBackendError, UnexpectedResponseError
+from sd_backend_client.discovery.server_probe import ConnectFunction, argv_main_py, probe_server
 
 # Folders below each candidate root that are checked for installs. An install deeper than this isn't found.
 MAX_SCAN_DEPTH = 3
@@ -71,8 +68,6 @@ _DLL_VERSION_PATTERN = re.compile(r'^python3(\d+)\.(dll|_pth|zip)$', re.IGNORECA
 _LIB_VERSION_PATTERN = re.compile(r'^python3\.(\d+)$')
 _SH_ARGS_PATTERN = re.compile(r'^\s*(?:export\s+)?COMMANDLINE_ARGS=(.*)$')
 _BAT_ARGS_PATTERN = re.compile(r'^\s*set\s+"?COMMANDLINE_ARGS=(.*?)"?\s*$', re.IGNORECASE)
-
-ConnectFunction: TypeAlias = Callable[[str], Backend]
 
 
 def is_windows(platform: str) -> bool:
@@ -189,9 +184,9 @@ def detect(locations: Optional[SearchLocations] = None,
     filters or ranks what it finds. It blocks on disk reads and network probes, so run it off a UI thread.
 
     The probed URLs are ComfyUI's and WebUI's default ports, Krita AI Diffusion's configured server, each WebUI
-    install's `--port`, and `extra_urls`. Each probe times out after `PROBE_TIMEOUT_SECONDS`. A server is attached to
-    `DetectedInstall.server` when it is clear which install it runs from, and listed in `DetectionResult.servers`
-    otherwise.
+    install's `--port`, and `extra_urls`. Each request times out after `PROBE_TIMEOUT_SECONDS`, and a recognized server
+    is sent a few more to learn about its models. A server is attached to `DetectedInstall.server` when it is clear
+    which install it runs from, and listed in `DetectionResult.servers` otherwise.
 
     Parameters
     ----------
@@ -850,37 +845,7 @@ def _last_used(backend_dir: Path, names: Sequence[str]) -> Optional[datetime]:
     return None if newest is None else datetime.fromtimestamp(newest, tz=timezone.utc)
 
 
-# Running servers:
-
-
-def probe_server(url: str, connect: ConnectFunction) -> Optional[DetectedServer]:
-    """Classify the server at `url`, or return `None` if nothing answers there."""
-    try:
-        backend = connect(url)
-    except UnexpectedResponseError:
-        return DetectedServer(url=url, kind=None, findings=[Finding(FindingCode.API_DISABLED, {'url': url})])
-    except AuthError:
-        return DetectedServer(url=url, kind=None, findings=[Finding(FindingCode.AUTH_REQUIRED, {'url': url})])
-    except SDBackendError:
-        return None
-    try:
-        if isinstance(backend, ComfyUiWebservice):
-            server = DetectedServer(url=url, kind=BackendKind.COMFYUI)
-            try:
-                system = backend.get_system_stats().system
-            except (SDBackendError, ValidationError, ValueError):
-                return server
-            server.version = system.comfyui_version
-            server.argv = list(system.argv)
-            main_py = _argv_main_py(server.argv)
-            if main_py is not None and main_py.is_absolute():
-                server.install_path = main_py.parent
-            return server
-        return DetectedServer(url=url, kind=backend.kind)
-    finally:
-        disconnect = getattr(backend, 'disconnect', None)
-        if callable(disconnect):
-            disconnect()
+# Linking servers to installs:
 
 
 def link_servers(installs: list[DetectedInstall], servers: list[DetectedServer]) -> DetectionResult:
@@ -894,7 +859,7 @@ def link_servers(installs: list[DetectedInstall], servers: list[DetectedServer])
     result = DetectionResult(installs=installs)
     for server in servers:
         if server.kind == BackendKind.COMFYUI:
-            candidates = _comfyui_candidates(installs, _argv_main_py(server.argv))
+            candidates = _comfyui_candidates(installs, argv_main_py(server.argv))
         elif server.kind == BackendKind.WEBUI:
             candidates = _webui_candidates(installs, server.url)
         else:
@@ -907,10 +872,6 @@ def link_servers(installs: list[DetectedInstall], servers: list[DetectedServer])
         else:
             result.servers.append(server)
     return result
-
-
-def _argv_main_py(argv: Sequence[str]) -> Optional[Path]:
-    return next((Path(arg) for arg in argv if arg.endswith('main.py')), None)
 
 
 def _comfyui_candidates(installs: Sequence[DetectedInstall], main_py: Optional[Path]) -> list[DetectedInstall]:
