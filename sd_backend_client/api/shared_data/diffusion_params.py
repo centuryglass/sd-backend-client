@@ -72,8 +72,8 @@ class DiffusionParams(BaseModel):
 
     cfg_scale: float = Field(default=7.0, ge=0.0)  # guidance scale
     """
-    How strongly generation follows the text prompt. Typical useful range is model-specific, usually 6-10 for typical
-    models, 1-2 for LCM and Turbo models.
+    How strongly generation follows the text prompt. The useful range is model-specific: usually 5-8 for ordinary
+    checkpoints, and 1-2 for LCM and Turbo models.
     """
 
     width: int = Field(default=512, gt=0)
