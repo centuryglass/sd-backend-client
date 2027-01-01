@@ -8,11 +8,12 @@ Usage: python scripts/sampling_data.py    # load everything and print a status c
 """
 import sys
 from itertools import combinations
-from typing import Iterable, Mapping
+from typing import Iterable, Mapping, get_args
 
 from sd_backend_client.reference.record_base import SERVERS, ReferenceDataError, Scope, forbidden_character_errors, \
     verified_status_errors
-from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SamplerRecord, SamplingRecord
+from sd_backend_client.reference.sampling_records import DERIVED_TAG_RULES, SamplerCategory, SamplerRecord, \
+    SamplingRecord, SchedulerCategory
 from sd_backend_client.reference.sampling_reference import SamplingReference, load_records
 
 # SamplingReference fields holding records, in report order, with the tag target each kind is.
@@ -102,6 +103,20 @@ def tag_errors(data: SamplingReference) -> list[str]:
     return errors
 
 
+def category_errors(data: SamplingReference) -> list[str]:
+    """Every category a sampler family or scheduler can have, and `other`, without a `categories.toml` entry for that
+    kind, and every entry that is none of them."""
+    expected = {'sampler': {*get_args(SamplerCategory), 'other'}, 'scheduler': {*get_args(SchedulerCategory), 'other'}}
+    errors: list[str] = []
+    for target, wanted in expected.items():
+        labelled = {category_id for category_id, category in data.categories.items() if target in category.applies_to}
+        errors.extend(f'categories.toml: no {target} category "{category_id}"'
+                      for category_id in sorted(wanted - labelled))
+        errors.extend(f'categories.toml: "{category_id}" is not a {target} category'
+                      for category_id in sorted(labelled - wanted))
+    return errors
+
+
 def backend_errors(data: SamplingReference) -> list[str]:
     """Every scope or setting binding that names a backend the record isn't on.
 
@@ -184,6 +199,7 @@ def text_errors(data: SamplingReference) -> list[str]:
     entries = [*_all_records(data)]
     for file_name, table in (('tags.toml', data.tags), ('families.toml', data.families),
                              ('variants.toml', data.variants), ('notes.toml', data.notes),
+                             ('categories.toml', data.categories),
                              ('pairings.toml', data.pairings)):
         entries.extend((f'{file_name} [{entry_id}]', entry) for entry_id, entry in table.items())
     return [error for owner, entry in entries for error in forbidden_character_errors(owner, entry)]
@@ -205,8 +221,8 @@ def name_collision_errors(data: SamplingReference) -> list[str]:
 
 def all_errors(data: SamplingReference) -> list[str]:
     """Every cross-record check's errors."""
-    return (reference_errors(data) + tag_errors(data) + backend_errors(data) + overlap_errors(data)
-            + variant_errors(data) + tier_errors(data) + status_errors(data) + text_errors(data)
+    return (reference_errors(data) + tag_errors(data) + category_errors(data) + backend_errors(data)
+            + overlap_errors(data) + variant_errors(data) + tier_errors(data) + status_errors(data) + text_errors(data)
             + name_collision_errors(data))
 
 

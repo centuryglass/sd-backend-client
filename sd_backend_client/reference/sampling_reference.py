@@ -15,8 +15,8 @@ from sd_backend_client.api.shared_data.backend_options import BackendKind
 from sd_backend_client.reference.locale_overlay import localize, normalize_locale
 from sd_backend_client.reference.record_base import SERVERS, WEBUI_FORKS, ReferenceDataError, Server, \
     SourceRecord, load_keyed_file, load_record_dir
-from sd_backend_client.reference.sampling_records import SamplerFamily, SamplerRecord, SamplingPairing, \
-    SamplingTag, SchedulerRecord, SharedNote, VariantTrait, derived_tags
+from sd_backend_client.reference.sampling_records import SamplerFamily, SamplerRecord, SamplingCategory, \
+    SamplingPairing, SamplingTag, SchedulerRecord, SharedNote, VariantTrait, derived_tags
 
 _RecordT = TypeVar('_RecordT', SamplerRecord, SchedulerRecord)
 
@@ -45,6 +45,8 @@ class SamplingReference:
     """Suggested sampler-scheduler pairings by id."""
     notes: Mapping[str, SharedNote] = field(default_factory=dict)
     """Notes several records share, by id."""
+    categories: Mapping[str, SamplingCategory] = field(default_factory=dict)
+    """Labels for sampler and scheduler categories by id, and for `other`, which holds names with no record."""
 
 
 def data_dir() -> Traversable:
@@ -70,13 +72,15 @@ def load_records(directory: Optional[Traversable] = None) -> SamplingReference:
     variants = load_keyed_file(directory.joinpath('variants.toml'), VariantTrait, errors)
     pairings = load_keyed_file(directory.joinpath('pairings.toml'), SamplingPairing, errors)
     notes = load_keyed_file(directory.joinpath('notes.toml'), SharedNote, errors)
+    categories = load_keyed_file(directory.joinpath('categories.toml'), SamplingCategory, errors)
     samplers = load_record_dir(directory.joinpath('samplers'), SamplerRecord, errors)
     schedulers = load_record_dir(directory.joinpath('schedulers'), SchedulerRecord, errors)
     if errors:
         raise ReferenceDataError('\n'.join(errors))
     return SamplingReference(MappingProxyType(samplers), MappingProxyType(schedulers), MappingProxyType(tags),
                              MappingProxyType(sources), MappingProxyType(families), MappingProxyType(variants),
-                             MappingProxyType(pairings), MappingProxyType(notes))
+                             MappingProxyType(pairings), MappingProxyType(notes),
+                             MappingProxyType(categories))
 
 
 @functools.cache

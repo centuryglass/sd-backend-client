@@ -49,9 +49,11 @@ from sd_backend_client.reference.controlnet_records import AnnotatorFile, Backen
 from sd_backend_client.reference.controlnet_reference import ControlNetReference, controlnet_reference, \
     find_control_type, find_controlnet_model, find_preprocessor
 from sd_backend_client.reference.record_base import UsageNote
-from sd_backend_client.reference.sampling_records import AutomaticFallback, FloatRange, IntRange, SamplerEquivalent, \
-    SamplerFamily, SamplerOverride, SamplerRecord, SamplerUsage, SamplingNames, SamplingOrigin, SamplingPairing, \
-    SamplingSetting, SamplingTag, SchedulerRecord, SchedulerUsage, SettingBinding, SharedNote, VariantTrait
+from sd_backend_client.reference.sampling_groups import OptionGroup, group_samplers, group_schedulers
+from sd_backend_client.reference.sampling_records import AutomaticFallback, FloatRange, IntRange, \
+    SamplerEquivalent, SamplerFamily, SamplerOverride, SamplerRecord, SamplerUsage, SamplingCategory, \
+    SamplingNames, SamplingOrigin, SamplingPairing, SamplingSetting, SamplingTag, SchedulerRecord, SchedulerUsage, \
+    SettingBinding, SharedNote, VariantTrait
 from sd_backend_client.reference.sampling_reference import SamplingReference, find_sampler, find_scheduler, \
     sampling_reference
 
@@ -105,6 +107,9 @@ __all__ = [
     'find_sampler',
     'find_scheduler',
     'sampling_reference',
+    'group_samplers',
+    'group_schedulers',
+    'OptionGroup',
     'SamplingReference',
     'SamplerRecord',
     'SchedulerRecord',
@@ -121,6 +126,7 @@ __all__ = [
     'IntRange',
     'FloatRange',
     'SamplerFamily',
+    'SamplingCategory',
     'VariantTrait',
     'SamplingPairing',
     'SamplingTag',
