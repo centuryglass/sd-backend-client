@@ -13,10 +13,12 @@ from importlib.resources.abc import Traversable
 from types import MappingProxyType
 from typing import Mapping, Optional
 
+from sd_backend_client.api.shared_data.backend_options import BackendKind
 from sd_backend_client.reference.controlnet_records import BACKENDS, ControlNetModelRecord, ControlTypeRecord, \
     PreprocessorRecord, ReferenceBackend, Scalar, SourceRecord
 from sd_backend_client.reference.locale_overlay import localize, normalize_locale
-from sd_backend_client.reference.record_base import ReferenceDataError, load_keyed_file, load_record_dir
+from sd_backend_client.reference.record_base import ReferenceDataError, check_backend_kind, load_keyed_file, \
+    load_record_dir
 
 # WebUI ControlNet extensions append ` [<webui_hash>]` to model names. Forge Neo and ComfyUI list file names only.
 _WEBUI_MODEL_NAME = re.compile(r'^(?P<name>.*?)(?: \[(?P<hash>[0-9a-f]{8})\])?$')
@@ -158,7 +160,18 @@ def _pick_by_parameters(records: list[PreprocessorRecord], backend: ReferenceBac
     return next((record for record in records if not record.name_parameters.get(backend)), None)
 
 
-def find_preprocessor(name: str, backend: Optional[ReferenceBackend] = None,
+def reference_backends(backend: Optional[BackendKind]) -> tuple[ReferenceBackend, ...]:
+    """The `BackendNames` fields that hold one API's names, in search order, or all of them for None.
+
+    Raises `ValueError` when `backend` is not a `BackendKind`.
+    """
+    check_backend_kind(backend)
+    if backend is None:
+        return BACKENDS
+    return ('webui', 'forge') if backend == BackendKind.WEBUI else ('comfyui',)
+
+
+def find_preprocessor(name: str, backend: Optional[BackendKind] = None,
                       parameters: Optional[Mapping[str, Scalar]] = None) -> Optional[PreprocessorRecord]:
     """Return the preprocessor record for a backend's preprocessor name, or None when no record matches.
 
@@ -167,9 +180,9 @@ def find_preprocessor(name: str, backend: Optional[ReferenceBackend] = None,
     name : str
         The preprocessor's name as the backend lists it: a WebUI module name or UI label, or a ComfyUI node class
         name. Case matters, since ComfyUI's `Canny` and WebUI's `canny` are different preprocessors.
-    backend : {'webui', 'forge', 'comfyui'}, optional
-        Where the name comes from. `forge` covers Forge, reForge and Forge Neo. When omitted, the backends are
-        searched in that order.
+    backend : BackendKind, optional
+        The kind of backend the name comes from, such as a connected client's `kind`. `WEBUI` covers A1111, Forge,
+        reForge and Forge Neo. When omitted, every backend's names are searched.
     parameters : Mapping[str, str | int | float | bool], optional
         The preprocessor's parameter values. Some ComfyUI nodes cover several preprocessors, chosen by a switch
         (`LineArtPreprocessor` with `coarse = "enable"` is the coarse line art preprocessor), and these values pick
@@ -178,9 +191,14 @@ def find_preprocessor(name: str, backend: Optional[ReferenceBackend] = None,
     Returns
     -------
     PreprocessorRecord or None
+
+    Raises
+    ------
+    ValueError
+        If `backend` is not a `BackendKind`.
     """
     index = _index()
-    for searched in (backend,) if backend is not None else BACKENDS:
+    for searched in reference_backends(backend):
         records = index.preprocessors[searched].get(name)
         if records:
             return _pick_by_parameters(records, searched, parameters or {})

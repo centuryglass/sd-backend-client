@@ -16,7 +16,7 @@ from sd_backend_client import connect_to_backend, find_controlnet_model, find_co
 
 backend = connect_to_backend('http://127.0.0.1:7860')
 for preprocessor in backend.get_controlnet_preprocessors():
-    record = find_preprocessor(preprocessor.name)
+    record = find_preprocessor(preprocessor.name, backend.kind)
     tooltip = record.summary if record is not None else ''
 
 model = find_controlnet_model('control_v11p_sd15_canny [d14c016b]')

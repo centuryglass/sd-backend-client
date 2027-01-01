@@ -10,8 +10,8 @@ from dataclasses import FrozenInstanceError
 import pytest
 from pydantic import ValidationError
 
-from sd_backend_client import ControlNetReference, controlnet_reference, find_control_type, find_controlnet_model, \
-    find_preprocessor
+from sd_backend_client import BackendKind, ControlNetReference, controlnet_reference, find_control_type, \
+    find_controlnet_model, find_preprocessor
 from sd_backend_client.reference.controlnet_reference import ReferenceDataError, data_dir, load_records
 
 from .recorded_replay import RECORDED_DIR
@@ -79,7 +79,7 @@ def test_control_type_lookup_ignores_case_and_takes_ids():
                                            if name not in NOT_PREPROCESSORS])
 def test_recorded_preprocessors_resolve(backend, name):
     """Every preprocessor a recorded server lists has a record, with and without naming the backend."""
-    record = find_preprocessor(name, backend)
+    record = find_preprocessor(name, BackendKind.COMFYUI if backend == 'comfyui' else BackendKind.WEBUI)
     assert record is not None
     assert name in getattr(record.names, backend)
     assert find_preprocessor(name) is not None
@@ -87,10 +87,17 @@ def test_recorded_preprocessors_resolve(backend, name):
 
 def test_preprocessor_names_are_case_sensitive_and_backend_scoped():
     """ComfyUI's `Canny` node and WebUI's `canny` module are looked up on their own backends."""
-    assert find_preprocessor('canny', 'webui').id == 'canny'
-    assert find_preprocessor('canny', 'comfyui') is None
-    assert find_preprocessor('Canny', 'comfyui') is not None
+    assert find_preprocessor('canny', BackendKind.WEBUI).id == 'canny'
+    assert find_preprocessor('canny', BackendKind.COMFYUI) is None
+    assert find_preprocessor('Canny', BackendKind.COMFYUI) is not None
     assert find_preprocessor('no_such_preprocessor') is None
+
+
+@pytest.mark.parametrize('backend', ['webui', 'forge', 'comfyui', ''])
+def test_preprocessor_lookup_rejects_a_backend_string(backend):
+    """A backend that isn't a `BackendKind` raises a `ValueError` that says what to pass."""
+    with pytest.raises(ValueError, match='must be a BackendKind'):
+        find_preprocessor('canny', backend)
 
 
 @pytest.mark.parametrize('parameters, expected', [
@@ -100,14 +107,14 @@ def test_preprocessor_names_are_case_sensitive_and_backend_scoped():
 ])
 def test_shared_comfyui_node_is_split_by_parameters(parameters, expected):
     """`LineArtPreprocessor`'s `coarse` switch picks between two records; without it, the default record wins."""
-    assert find_preprocessor('LineArtPreprocessor', 'comfyui', parameters).id == expected
+    assert find_preprocessor('LineArtPreprocessor', BackendKind.COMFYUI, parameters).id == expected
 
 
 def test_most_specific_parameter_match_wins():
     """With every OpenPose switch given, the record whose `name_parameters` all match is chosen."""
     switches = {'detect_body': 'enable', 'detect_face': 'disable', 'detect_hand': 'enable'}
-    assert find_preprocessor('OpenposePreprocessor', 'comfyui', switches).id == 'openpose_hand'
-    assert find_preprocessor('OpenposePreprocessor', 'comfyui').id == 'openpose_full'
+    assert find_preprocessor('OpenposePreprocessor', BackendKind.COMFYUI, switches).id == 'openpose_hand'
+    assert find_preprocessor('OpenposePreprocessor', BackendKind.COMFYUI).id == 'openpose_full'
 
 
 @pytest.mark.parametrize('name', _recorded_models())

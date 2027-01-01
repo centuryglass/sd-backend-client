@@ -14,7 +14,7 @@ from typing import Mapping, Optional, TypeAlias, TypeVar
 from sd_backend_client.api.shared_data.backend_options import BackendKind
 from sd_backend_client.reference.locale_overlay import localize, normalize_locale
 from sd_backend_client.reference.record_base import SERVERS, WEBUI_FORKS, ReferenceDataError, Server, \
-    SourceRecord, load_keyed_file, load_record_dir
+    SourceRecord, check_backend_kind, load_keyed_file, load_record_dir
 from sd_backend_client.reference.sampling_records import SamplerFamily, SamplerRecord, SamplingPairing, \
     SamplingTag, SchedulerRecord, SharedNote, VariantTrait, derived_tags
 
@@ -132,7 +132,11 @@ def _scheduler_index() -> _NameIndex[SchedulerRecord]:
 
 
 def backend_servers(backend: Optional[BackendKind]) -> tuple[Server, ...]:
-    """The servers the records tell apart that serve one API, or all of them for None."""
+    """The servers the records tell apart that serve one API, or all of them for None.
+
+    Raises `ValueError` when `backend` is not a `BackendKind`.
+    """
+    check_backend_kind(backend)
     if backend is None:
         return SERVERS
     return WEBUI_FORKS if backend == BackendKind.WEBUI else ('comfyui',)
@@ -168,6 +172,11 @@ def find_sampler(name: str, backend: Optional[BackendKind] = None) -> Optional[S
     Returns
     -------
     SamplerRecord or None
+
+    Raises
+    ------
+    ValueError
+        If `backend` is not a `BackendKind`.
     """
     return _find(_sampler_index(), name, backend)
 
@@ -189,5 +198,10 @@ def find_scheduler(name: str, backend: Optional[BackendKind] = None) -> Optional
     Returns
     -------
     SchedulerRecord or None
+
+    Raises
+    ------
+    ValueError
+        If `backend` is not a `BackendKind`.
     """
     return _find(_scheduler_index(), name, backend)

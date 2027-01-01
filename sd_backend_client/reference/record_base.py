@@ -14,6 +14,8 @@ from typing import Annotated, ClassVar, Literal, Mapping, Optional, TypeAlias, T
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, field_validator, \
     model_validator
 
+from sd_backend_client.api.shared_data.backend_options import BackendKind
+
 LABEL_MAX_CHARS = 32
 SUMMARY_MAX_CHARS = 160
 # The README promises "~120 words" for the prose fields; the check allows some slack over that target.
@@ -53,6 +55,13 @@ ServerScope: TypeAlias = Server | Literal['webui']
 
 SERVERS: tuple[Server, ...] = ('a1111', 'forge', 'reforge', 'forge_neo', 'comfyui')
 WEBUI_FORKS: tuple[Server, ...] = ('a1111', 'forge', 'reforge', 'forge_neo')
+
+
+def check_backend_kind(backend: object) -> None:
+    """Raise `ValueError` unless `backend`, a lookup's argument, is a `BackendKind` or None."""
+    if backend is not None and not isinstance(backend, BackendKind):
+        raise ValueError(f'backend must be a BackendKind, such as BackendKind.WEBUI or a client\'s `kind`, '
+                         f'not {backend!r}')
 
 
 def expand_backends(backends: tuple[ServerScope, ...]) -> frozenset[Server]:
