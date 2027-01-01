@@ -5,7 +5,9 @@ description = """\
 An SDXL adapter for Canny edge maps, white edges on black, trained by TencentARC and Hugging Face and released \
 in September 2023. At 79 million parameters and 158 MB it is about 6 percent of the size of the diffusers SDXL \
 Canny ControlNet.\n\n\
-It replaces TencentARC's first SDXL Canny adapter."""
+It replaces TencentARC's first SDXL Canny adapter.\n\n\
+In WebUI, turn Pixel Perfect off and use a preprocessor resolution of 512. The ControlNet extension's maintainer \
+advises this for every SDXL T2I-Adapter."""
 how_it_works = """\
 A T2I-Adapter is a small network, about 77 million parameters, that reads the control map and feeds features \
 into a frozen Stable Diffusion model. It runs once per image rather than at every denoising step, so it costs \
@@ -29,6 +31,7 @@ sources = [
     "t2i_adapter_readme",
     "paper_t2i_adapter",
     "hf_lllyasviel_sd_control_collection",
+    "sdwebui_cn_t2i_xl_discussion",
 ]
 research_status = "verified"
 open_questions = []

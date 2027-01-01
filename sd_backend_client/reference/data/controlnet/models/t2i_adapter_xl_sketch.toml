@@ -6,7 +6,9 @@ TencentARC's first sketch adapter for SDXL, released on 21 August 2023 with Cann
 the original 77 million parameter recipe, and TencentARC noted that, due to limited computing resources, these \
 adapters still needed improvement.\n\n\
 Its successor, TencentARC/t2i-adapter-sketch-sdxl-1.0, came out of a collaboration with Hugging Face in \
-September 2023 and was trained from scratch, so the two are separate networks."""
+September 2023 and was trained from scratch, so the two are separate networks.\n\n\
+In WebUI, turn Pixel Perfect off and use a preprocessor resolution of 512. The ControlNet extension's maintainer \
+advises this for every SDXL T2I-Adapter."""
 how_it_works = """\
 A T2I-Adapter is a small network, about 77 million parameters, that reads the control map and feeds features \
 into a frozen Stable Diffusion model. It runs once per image rather than at every denoising step, so it costs \
@@ -29,6 +31,7 @@ sources = [
     "hf_tencentarc_t2i_adapter",
     "hf_lllyasviel_sd_control_collection",
     "paper_t2i_adapter",
+    "sdwebui_cn_t2i_xl_discussion",
 ]
 research_status = "verified"
 open_questions = []
