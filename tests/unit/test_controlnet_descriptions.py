@@ -11,6 +11,7 @@ from sd_backend_client.api.a1111_webservice import A1111Webservice
 from sd_backend_client.api.comfyui.comfyui_types import NodeInfoResponse
 from sd_backend_client.api.comfyui.controlnet_comfyui_utils import get_all_preprocessors as comfy_preprocessors
 from sd_backend_client.api.comfyui_webservice import ComfyUiWebservice
+from sd_backend_client.api.shared_data.backend_options import BackendKind
 from sd_backend_client.api.shared_data.controlnet.controlnet_descriptions import describe_control_type, \
     describe_model, describe_preprocessor, describe_preprocessor_parameters
 from sd_backend_client.api.shared_data.controlnet.controlnet_model import ControlNetModel
@@ -20,7 +21,7 @@ from sd_backend_client.api.webui.controlnet_webui_constants import CONTROL_MODE_
     RESIZE_MODE_LABEL, RESIZE_MODE_PARAM_KEY
 from sd_backend_client.api.webui.controlnet_webui_utils import get_all_preprocessors as webui_preprocessors
 from sd_backend_client.reference.controlnet_reference import controlnet_reference, find_control_type, \
-    find_preprocessor
+    find_preprocessor, reference_backends
 
 from .recorded_replay import recordings, replay
 from .test_controlnet_data import NOT_PREPROCESSORS
@@ -117,7 +118,7 @@ def test_webui_preprocessors_have_no_display_name():
 
 def _setting_text(name: str, backend: str, key: str) -> tuple[str, str]:
     """(label, summary) of the setting named `key` on `backend` in the record for the preprocessor `name`."""
-    record = find_preprocessor(name, backend)  # type: ignore[arg-type]
+    record = find_preprocessor(name, BackendKind.COMFYUI if backend == 'comfyui' else BackendKind.WEBUI)
     assert record is not None
     setting = next(setting for setting in record.parameters if setting.names.get(backend) == key)
     assert setting.summary
@@ -152,7 +153,7 @@ def test_comfyui_settings_get_record_text_before_the_server_tooltip():
 def test_unrecorded_preprocessor_keeps_server_parameter_text():
     """Parameters of a preprocessor with no record come back unchanged."""
     parameters = [ParameterDef(key='threshold_a', default_value=1, display_name='Server Label')]
-    assert describe_preprocessor_parameters('zzz_unknown', ('webui', 'forge'), parameters) == parameters
+    assert describe_preprocessor_parameters('zzz_unknown', BackendKind.WEBUI, parameters) == parameters
 
 
 def test_records_sharing_a_comfyui_node_share_setting_text():
@@ -178,14 +179,13 @@ def test_records_sharing_a_comfyui_node_share_setting_text():
 @pytest.mark.parametrize('recording', ALL_RECORDINGS)
 def test_recorded_settings_get_record_labels(recording):
     """Every recorded preprocessor setting that a record names carries that setting's label and summary."""
-    backends: tuple = ('comfyui',) if recording['meta']['backend'] == 'comfyui' else ('webui', 'forge')
+    kind = BackendKind(recording['meta']['backend'])
     checked = 0
     for preprocessor in _service(recording).get_controlnet_preprocessors():  # type: ignore[attr-defined]
-        record, backend = next(((found, backend) for backend in backends
-                                if (found := find_preprocessor(preprocessor.name, backend)) is not None),
-                               (None, None))
+        record = find_preprocessor(preprocessor.name, kind)
         if record is None:
             continue
+        backend = next(key for key in reference_backends(kind) if preprocessor.name in getattr(record.names, key))
         settings = {setting.names[backend]: setting for setting in record.parameters if backend in setting.names}
         for parameter in preprocessor.parameters:
             if parameter.key in settings:
@@ -202,24 +202,24 @@ def test_recorded_settings_get_record_labels(recording):
                                                       ('depth_midas', 'MiDaS-DepthMapPreprocessor')])
 def test_preprocessor_description_is_its_record_summary(webui_name, comfyui_name):
     """A preprocessor's WebUI and ComfyUI names both get its record's summary."""
-    summary = find_preprocessor(webui_name, 'webui').summary  # type: ignore[union-attr]
+    summary = find_preprocessor(webui_name, BackendKind.WEBUI).summary  # type: ignore[union-attr]
     assert summary
-    assert describe_preprocessor(webui_name, ('webui', 'forge')) == summary
-    assert describe_preprocessor(comfyui_name, ('comfyui',)) == summary
+    assert describe_preprocessor(webui_name, BackendKind.WEBUI) == summary
+    assert describe_preprocessor(comfyui_name, BackendKind.COMFYUI) == summary
 
 
 def test_shared_comfyui_node_gets_its_default_record():
     """A node covering several records gets the summary of the one for its default settings."""
-    lineart = find_preprocessor('lineart_realistic', 'webui')
+    lineart = find_preprocessor('lineart_realistic', BackendKind.WEBUI)
     assert lineart is not None and lineart.summary
-    assert describe_preprocessor('LineArtPreprocessor', ('comfyui',)) == lineart.summary
+    assert describe_preprocessor('LineArtPreprocessor', BackendKind.COMFYUI) == lineart.summary
 
 
 def test_forge_only_names_are_found():
-    """A WebUI name only the Forge family uses is found by searching `forge` after `webui`."""
-    record = find_preprocessor('inpaint_noobai', 'forge')
-    assert record is not None and find_preprocessor('inpaint_noobai', 'webui') is None
-    assert describe_preprocessor('inpaint_noobai', ('webui', 'forge')) == record.summary
+    """A WebUI name only the Forge family uses is found on the WebUI backend kind."""
+    record = find_preprocessor('inpaint_noobai', BackendKind.WEBUI)
+    assert record is not None and not record.names.webui
+    assert describe_preprocessor('inpaint_noobai', BackendKind.WEBUI) == record.summary
 
 
 def test_control_type_description_is_its_record_summary():
@@ -232,15 +232,15 @@ def test_control_type_description_is_its_record_summary():
 
 def test_unknown_preprocessor_falls_back_to_its_control_type():
     """An unrecorded name that matches a control type pattern gets that type's text; one matching nothing gets ''."""
-    assert describe_preprocessor('depth_newmodel', ('webui', 'forge')) == describe_control_type('Depth')
-    assert describe_preprocessor('zzz_unknown', ('webui', 'forge')) == ''
+    assert describe_preprocessor('depth_newmodel', BackendKind.WEBUI) == describe_control_type('Depth')
+    assert describe_preprocessor('zzz_unknown', BackendKind.WEBUI) == ''
 
 
 def test_unknown_comfyui_node_falls_back_to_its_category():
     """An unrecorded ComfyUI node whose name matches nothing is matched by its category."""
-    assert describe_preprocessor('NewNode', ('comfyui',), 'ControlNet Preprocessors/Normal and Depth Estimators') \
-        == describe_control_type('Depth')
-    assert describe_preprocessor('NewNode', ('comfyui',), 'ControlNet Preprocessors/Others') == ''
+    depth_category = 'ControlNet Preprocessors/Normal and Depth Estimators'
+    assert describe_preprocessor('NewNode', BackendKind.COMFYUI, depth_category) == describe_control_type('Depth')
+    assert describe_preprocessor('NewNode', BackendKind.COMFYUI, 'ControlNet Preprocessors/Others') == ''
 
 
 def test_unknown_model_falls_back_to_its_control_type():

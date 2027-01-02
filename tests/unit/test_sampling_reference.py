@@ -63,6 +63,14 @@ def test_backend_limits_the_lookup_to_what_it_has():
     assert find_scheduler('no_such_scheduler') is None
 
 
+@pytest.mark.parametrize('find, name', [(find_sampler, 'Restart'), (find_scheduler, 'Automatic')])
+@pytest.mark.parametrize('backend', ['webui', 'comfyui', ''])
+def test_lookups_reject_a_backend_string(find, name, backend):
+    """A backend that isn't a `BackendKind` raises a `ValueError`, so a string can't quietly find nothing."""
+    with pytest.raises(ValueError, match='must be a BackendKind'):
+        find(name, backend)
+
+
 def test_webui_lookup_searches_every_fork():
     """A name only one WebUI fork lists is found: reForge's and Forge Neo's names for one record differ."""
     record = find_sampler('Euler Ancestral CFG++', BackendKind.WEBUI)

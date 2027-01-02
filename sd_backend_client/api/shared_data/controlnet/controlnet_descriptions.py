@@ -7,11 +7,11 @@ matches it, so a preprocessor or model the records don't know yet still gets a g
 import re
 from typing import Literal, Sequence
 
+from sd_backend_client.api.shared_data.backend_options import BackendKind
 from sd_backend_client.api.shared_data.controlnet.controlnet_constants import STATIC_CONTROL_TYPE_DEFS
 from sd_backend_client.api.shared_data.parameter_def import ParameterDef
-from sd_backend_client.reference.controlnet_records import ReferenceBackend
 from sd_backend_client.reference.controlnet_reference import find_control_type, find_controlnet_model, \
-    find_preprocessor
+    find_preprocessor, reference_backends
 
 # The catch-all type in STATIC_CONTROL_TYPE_DEFS. Its patterns match everything, and it has no record.
 _ALL_TYPES = 'All'
@@ -42,31 +42,30 @@ def _describe_by_pattern(pattern_key: Literal['preprocessor_pattern', 'model_pat
     return ''
 
 
-def describe_preprocessor(name: str, backends: tuple[ReferenceBackend, ...], category: str = '') -> str:
+def describe_preprocessor(name: str, backend: BackendKind, category: str = '') -> str:
     """Return a preprocessor's record summary, or its control type's when no record matches, or ''.
 
     Parameters
     ----------
     name : str
         The preprocessor's name on the server: a WebUI module name or a ComfyUI node class name.
-    backends : tuple of {'webui', 'forge', 'comfyui'}
-        Reference backends to search for the name, in order.
+    backend : BackendKind
+        The kind of backend that listed the name.
     category : str, optional
         The ComfyUI node category, matched against control type patterns when neither a record nor the name does.
     """
-    for backend in backends:
-        record = find_preprocessor(name, backend)
-        if record is not None and record.summary:
-            return record.summary
+    record = find_preprocessor(name, backend)
+    if record is not None and record.summary:
+        return record.summary
     return _describe_by_pattern('preprocessor_pattern', name, category)
 
 
-def describe_preprocessor_parameters(name: str, backends: tuple[ReferenceBackend, ...],
+def describe_preprocessor_parameters(name: str, backend: BackendKind,
                                     parameters: Sequence[ParameterDef]) -> list[ParameterDef]:
     """Return copies of a preprocessor's parameters with label and tooltip text from its record's settings.
 
-    A parameter whose key is a setting's name on the backend whose record matched takes the setting's `label` as its
-    `display_name`, and its `summary` as its `description`, followed by a blank line and any server tooltip. A
+    A parameter whose key is a setting's name on the backend that lists the preprocessor takes the setting's `label`
+    as its `display_name`, and its `summary` as its `description`, followed by a blank line and any server tooltip. A
     parameter with no matching setting keeps the server's text. A ComfyUI node covering several records uses the one
     for its default settings.
 
@@ -74,18 +73,16 @@ def describe_preprocessor_parameters(name: str, backends: tuple[ReferenceBackend
     ----------
     name : str
         The preprocessor's name on the server: a WebUI module name or a ComfyUI node class name.
-    backends : tuple of {'webui', 'forge', 'comfyui'}
-        Reference backends to search for the name, in order.
+    backend : BackendKind
+        The kind of backend that listed the name.
     parameters : Sequence[ParameterDef]
         The parameters as the server reports them.
     """
-    for backend in backends:
-        record = find_preprocessor(name, backend)
-        if record is not None:
-            break
-    else:
+    record = find_preprocessor(name, backend)
+    if record is None:
         return list(parameters)
-    settings = {setting.names[backend]: setting for setting in record.parameters if backend in setting.names}
+    listed_by = next(key for key in reference_backends(backend) if name in getattr(record.names, key))
+    settings = {setting.names[listed_by]: setting for setting in record.parameters if listed_by in setting.names}
     described: list[ParameterDef] = []
     for parameter in parameters:
         setting = settings.get(parameter.key)
