@@ -49,7 +49,10 @@ class DiffusionRequestBody(DiffusionParams):
     """
 
     image_cfg_scale: Optional[float] = None
-    """How strongly generation follows the image prompt (InstructPix2Pix models only)."""
+    """How strongly generation follows the source image (InstructPix2Pix models only).
+
+    Only A1111 supports it. Forge and Forge Neo ignore it, and reForge may fail with an InstructPix2Pix checkpoint.
+    """
 
     include_init_images: Optional[bool] = None
     """Whether init_images should be sent back with the response."""
