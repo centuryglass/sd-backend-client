@@ -292,6 +292,13 @@ class DiffusionRequestBody(DiffusionParams):
             data.setdefault('inpaint_full_res', False)
             if data['inpaint_full_res']:
                 data.setdefault('inpaint_full_res_padding', INPAINT_FULL_RES_PADDING_DEFAULT)
+        if self.mask_blur is None and (self.mask_blur_x is not None or self.mask_blur_y is not None):
+            # Forge Neo ignores the per-axis keys and would blur by its default, so an equal pair is sent as mask_blur.
+            blur_x, blur_y = self.mask_blur_extents()
+            if blur_x == blur_y:
+                data.pop('mask_blur_x', None)
+                data.pop('mask_blur_y', None)
+                data['mask_blur'] = blur_x
         # The WebUI request schema has no sd_model_name field; the checkpoint is selected through override_settings.
         data.pop('inpaint_crop_points', None)  # client-side only; WebUI has no such field
         data.pop('return_uncomposited', None)  # client-side only; the WebUI always composites

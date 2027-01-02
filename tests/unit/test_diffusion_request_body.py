@@ -8,13 +8,14 @@ refactor; ``DiffusionRequestBody`` is essentially the target params dataclass fo
 import base64
 import io
 
+import pytest
 from PIL import Image
 
 from sd_backend_client.api.comfyui.comfyui_diffusion_params import ComfyUIDiffusionParams
 from sd_backend_client.api.shared_data.controlnet.controlnet_unit import ControlNetUnit
 from sd_backend_client.api.shared_data.diffusion_params import DEFAULT_DENOISING_STRENGTH, DiffusionParams
 from sd_backend_client.api.webui.diffusion_request_body import DiffusionRequestBody
-from sd_backend_client.util.api_defaults import INPAINT_FULL_RES_PADDING_DEFAULT
+from sd_backend_client.util.api_defaults import INPAINT_FULL_RES_PADDING_DEFAULT, MASK_BLUR_DEFAULT
 from sd_backend_client.util.visual.image_utils import BASE_64_PREFIX, image_from_base64, image_to_base64
 
 
@@ -257,3 +258,18 @@ def test_to_dict_replaces_a_caller_soft_inpainting_entry_under_any_spelling():
     assert set(scripts) == {'soft inpainting', 'other'}
     assert scripts['soft inpainting']['args'][0] is True
     assert body.alwayson_scripts == {'Soft Inpainting': {'args': [False]}, 'other': {'args': [1]}}
+
+
+@pytest.mark.parametrize('blur, expected', [
+    ({'mask_blur_x': 20, 'mask_blur_y': 20}, {'mask_blur': 20}),
+    ({'mask_blur_x': 0, 'mask_blur_y': 0}, {'mask_blur': 0}),
+    ({'mask_blur_x': MASK_BLUR_DEFAULT}, {'mask_blur': MASK_BLUR_DEFAULT}),
+    ({'mask_blur_x': 2, 'mask_blur_y': 5}, {'mask_blur_x': 2, 'mask_blur_y': 5}),
+    ({'mask_blur_y': 20}, {'mask_blur_y': 20}),
+    ({'mask_blur': 6}, {'mask_blur': 6}),
+    ({}, {}),
+])
+def test_equal_mask_blur_axes_are_sent_as_mask_blur(blur: dict[str, int], expected: dict[str, int]) -> None:
+    """Forge Neo reads only `mask_blur`, so an equal per-axis pair is sent under that key."""
+    data = DiffusionRequestBody(**blur).to_dict()
+    assert {key: value for key, value in data.items() if key.startswith('mask_blur')} == expected

@@ -146,7 +146,7 @@ def test_webui_body_sends_mask_blur_unchanged():
 
 
 def test_webui_body_sends_x_and_y_unchanged():
-    """The WebUI wire format keeps `mask_blur_x` and `mask_blur_y`."""
+    """The WebUI wire format keeps `mask_blur_x` and `mask_blur_y` when they differ."""
     data = DiffusionRequestBody(mask_blur_x=2, mask_blur_y=5).to_dict()
     assert data['mask_blur_x'] == 2 and data['mask_blur_y'] == 5
     assert 'mask_blur' not in data

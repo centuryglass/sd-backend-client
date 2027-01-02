@@ -136,12 +136,14 @@ class DiffusionParams(BaseModel):
     """Horizontal standard deviation (in pixels) of the mask edge blur. Ignored when `mask_blur` is set.
 
     When only one of `mask_blur_x` and `mask_blur_y` is set, the other axis uses `MASK_BLUR_DEFAULT`.
+    Forge Neo has one blur for both axes: it ignores differing values and uses its own default.
     """
 
     mask_blur_y: Optional[int] = Field(default=None, ge=0)
     """Vertical standard deviation (in pixels) of the mask edge blur. Ignored when `mask_blur` is set.
 
     When only one of `mask_blur_x` and `mask_blur_y` is set, the other axis uses `MASK_BLUR_DEFAULT`.
+    See `mask_blur_x` for Forge Neo's limit.
     """
 
     inpaint_full_res: Optional[bool] = None
