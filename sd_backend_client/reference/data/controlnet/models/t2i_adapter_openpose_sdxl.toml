@@ -6,7 +6,9 @@ An SDXL adapter for OpenPose stick figures from TencentARC, trained with OpenPos
 example runs OpenPose at 512 pixels, scales the result to 1024, and uses an adapter strength of 1.\n\n\
 TencentARC's original-format adapter-xl-openpose.pth holds the same network. Its fp16 copy in \
 sd_control_collection, t2i-adapter_xl_openpose, matches the diffusers copy tensor for tensor, so every file \
-below loads the same weights."""
+below loads the same weights.\n\n\
+In WebUI, turn Pixel Perfect off and use a preprocessor resolution of 512. The ControlNet extension's maintainer \
+advises this for every SDXL T2I-Adapter."""
 how_it_works = """\
 A T2I-Adapter is a small network, about 77 million parameters, that reads the control map and feeds features \
 into a frozen Stable Diffusion model. It runs once per image rather than at every denoising step, so it costs \
@@ -29,6 +31,7 @@ sources = [
     "hf_tencentarc_t2i_adapter",
     "hf_lllyasviel_sd_control_collection",
     "paper_t2i_adapter",
+    "sdwebui_cn_t2i_xl_discussion",
 ]
 research_status = "verified"
 open_questions = []

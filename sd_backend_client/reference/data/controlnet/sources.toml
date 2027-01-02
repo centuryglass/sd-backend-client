@@ -1144,6 +1144,12 @@ url = "https://github.com/guoyww/AnimateDiff/tree/e92bd5671ba62c0d774a32951453e3
 kind = "repo_code"
 accessed = "2026-11-25"
 
+[sdwebui_cn_t2i_xl_discussion]
+title = "sd-webui-controlnet discussion #2099: About T2I-Adapters-XL"
+url = "https://github.com/Mikubill/sd-webui-controlnet/discussions/2099"
+kind = "official_docs"
+accessed = "2027-01-01"
+
 [sdwebui_cn_ipadapter]
 title = "sd-webui-controlnet IP-Adapter presets, model loader and weight types"
 url = "https://github.com/Mikubill/sd-webui-controlnet/tree/56cec5b2958edf3b1807b7e7b2b1b5186dbd2f81/scripts/ipadapter"

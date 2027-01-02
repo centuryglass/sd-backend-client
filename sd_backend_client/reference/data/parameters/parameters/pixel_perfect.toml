@@ -21,7 +21,7 @@ webui = ["pixel_perfect"]
 
 [[usage.notes]]
 id = "t2i_adapter_xl"
-text = "Turn it off for SDXL T2I-Adapters, which weren't trained on full-size maps. Use a preprocessor resolution of 512, or 384 if that still fails."
+text = "Turn it off for SDXL T2I-Adapters, which don't support it, according to the extension's maintainer. Use a preprocessor resolution of 512, or 384 if that still fails."
 base_models = ["sdxl"]
 
 [[usage.notes]]
